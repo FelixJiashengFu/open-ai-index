@@ -1,0 +1,274 @@
+{
+  "generated_at": "2026-12-18T15:56:32Z",
+  "mode": "full",
+  "reclassified": true,
+  "total_repos": 112736,
+  "github_count": 83860,
+  "non_github_count": 28876,
+  "github_before_reclassify": 85370,
+  "github_purged_count": 1510,
+  "carried_over_non_github": 0,
+  "carried_over_purged": 0,
+  "filtered_out_count": 3192,
+  "top_reject_reasons": {
+    "insufficient_evidence": 1437,
+    "no_ai_evidence": 810,
+    "non_github_no_ai_evidence": 744,
+    "awesome_non_ai": 138,
+    "empty_record": 12,
+    "spam:nsfw": 5,
+    "trap:typescript transformer": 5,
+    "spam:captcha solver": 4,
+    "spam:jailbreak prompts": 4,
+    "spam:jailbreak prompt": 3,
+    "trap:json transformer": 3,
+    "spam:ai humanizer": 2,
+    "spam:memecoin": 2,
+    "spam:reverse engineered api": 2,
+    "trap:type inference": 2,
+    "trap:vector drawing": 2,
+    "spam:account generator": 1,
+    "spam:adult content": 1,
+    "spam:aimbot": 1,
+    "spam:free gpt4": 1,
+    "spam:leaked system prompts": 1,
+    "spam:like bot": 1,
+    "spam:pump.fun": 1,
+    "spam:rug pull": 1,
+    "spam:sex chat": 1
+  },
+  "top_dropped_github_samples": [
+    {
+      "full_name": "Snailclimb/JavaGuide",
+      "stars": 159916,
+      "reason": "insufficient_evidence"
+    },
+    {
+      "full_name": "hacksider/Deep-Live-Cam",
+      "stars": 99641,
+      "reason": "no_ai_evidence"
+    },
+    {
+      "full_name": "fighting41love/funNLP",
+      "stars": 85112,
+      "reason": "awesome_non_ai"
+    },
+    {
+      "full_name": "netdata/netdata",
+      "stars": 81950,
+      "reason": "awesome_non_ai"
+    },
+    {
+      "full_name": "Asabeneh/30-Days-Of-Python",
+      "stars": 80932,
+      "reason": "no_ai_evidence"
+    },
+    {
+      "full_name": "thedaviddias/Front-End-Checklist",
+      "stars": 75044,
+      "reason": "insufficient_evidence"
+    },
+    {
+      "full_name": "KeygraphHQ/shannon",
+      "stars": 54791,
+      "reason": "awesome_non_ai"
+    },
+    {
+      "full_name": "jeecgboot/JeecgBoot",
+      "stars": 48829,
+      "reason": "awesome_non_ai"
+    },
+    {
+      "full_name": "gogs/gogs",
+      "stars": 48054,
+      "reason": "awesome_non_ai"
+    },
+    {
+      "full_name": "apache/airflow",
+      "stars": 47980,
+      "reason": "awesome_non_ai"
+    },
+    {
+      "full_name": "Kong/kong",
+      "stars": 44505,
+      "reason": "awesome_non_ai"
+    },
+    {
+      "full_name": "gitroomhq/postiz-app",
+      "stars": 44100,
+      "reason": "insufficient_evidence"
+    },
+    {
+      "full_name": "ShareX/ShareX",
+      "stars": 42375,
+      "reason": "no_ai_evidence"
+    },
+    {
+      "full_name": "anthropics/financial-services",
+      "stars": 41958,
+      "reason": "no_ai_evidence"
+    },
+    {
+      "full_name": "medusajs/medusa",
+      "stars": 37755,
+      "reason": "insufficient_evidence"
+    },
+    {
+      "full_name": "TheAlgorithms/C-Plus-Plus",
+      "stars": 34977,
+      "reason": "insufficient_evidence"
+    },
+    {
+      "full_name": "conductor-oss/conductor",
+      "stars": 32592,
+      "reason": "insufficient_evidence"
+    },
+    {
+      "full_name": "AtsushiSakai/PythonRobotics",
+      "stars": 31136,
+      "reason": "awesome_non_ai"
+    },
+    {
+      "full_name": "kestra-io/kestra",
+      "stars": 30549,
+      "reason": "insufficient_evidence"
+    },
+    {
+      "full_name": "Budibase/budibase",
+      "stars": 28479,
+      "reason": "insufficient_evidence"
+    },
+    {
+      "full_name": "onlook-dev/onlook",
+      "stars": 28379,
+      "reason": "no_ai_evidence"
+    },
+    {
+      "full_name": "OtterMind/Chat2DB",
+      "stars": 28373,
+      "reason": "awesome_non_ai"
+    },
+    {
+      "full_name": "TheAlgorithms/C",
+      "stars": 22717,
+      "reason": "insufficient_evidence"
+    },
+    {
+      "full_name": "ahmedkhaleel2004/gitdiagram",
+      "stars": 20287,
+      "reason": "awesome_non_ai"
+    },
+    {
+      "full_name": "keploy/keploy",
+      "stars": 20265,
+      "reason": "awesome_non_ai"
+    },
+    {
+      "full_name": "nukeop/nuclear",
+      "stars": 19185,
+      "reason": "awesome_non_ai"
+    },
+    {
+      "full_name": "larksuite/cli",
+      "stars": 18444,
+      "reason": "insufficient_evidence"
+    },
+    {
+      "full_name": "Tracer-Cloud/opensre",
+      "stars": 18430,
+      "reason": "awesome_non_ai"
+    },
+    {
+      "full_name": "playcanvas/engine",
+      "stars": 17516,
+      "reason": "no_ai_evidence"
+    },
+    {
+      "full_name": "kubesphere/kubesphere",
+      "stars": 17108,
+      "reason": "awesome_non_ai"
+    }
+  ],
+  "hygiene": {
+    "unspecified_license_count": 35606,
+    "unspecified_license_pct": 31.58,
+    "other_language_count": 14344,
+    "other_language_pct": 12.72,
+    "malformed_homepage_count": 0,
+    "case_duplicate_licenses": 2,
+    "case_duplicate_languages": 0,
+    "unique_full_names": 112736
+  },
+  "platforms": {
+    "github": 83860,
+    "huggingface": 13994,
+    "hf-datasets": 4988,
+    "hf-spaces": 1998,
+    "model-hubs": 1093,
+    "pypi": 2376,
+    "packages": 2381,
+    "gitlab": 1254,
+    "zenodo": 787,
+    "academic-web": 5
+  },
+  "domains": {
+    "llm-foundation": 26507,
+    "inference-serving": 16156,
+    "agents-apps": 27522,
+    "dl-frameworks": 16395,
+    "classical-ml": 7911,
+    "computer-vision": 16316,
+    "generative-media": 12075,
+    "speech-audio": 5969,
+    "nlp": 8442,
+    "rl-robotics": 5934,
+    "mlops-data": 4565,
+    "evaluation-safety": 6047,
+    "datasets-data": 6963,
+    "graph-science-ml": 4383,
+    "general-education": 25433
+  },
+  "thinnest_subcategories": [
+    {
+      "id": "feature-stores-versioning",
+      "count": 191
+    },
+    {
+      "id": "instruction-preference-data",
+      "count": 329
+    },
+    {
+      "id": "data-collection-tools",
+      "count": 352
+    },
+    {
+      "id": "scientific-ml",
+      "count": 402
+    },
+    {
+      "id": "distributed-training",
+      "count": 419
+    },
+    {
+      "id": "synthetic-data-generation",
+      "count": 444
+    },
+    {
+      "id": "data-labeling",
+      "count": 497
+    },
+    {
+      "id": "voice-agents-realtime",
+      "count": 519
+    },
+    {
+      "id": "game-ai-multiagent",
+      "count": 604
+    },
+    {
+      "id": "vision-multimodal-datasets",
+      "count": 605
+    }
+  ],
+  "repos_json_bytes": 38521620
+}

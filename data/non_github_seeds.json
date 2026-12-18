@@ -1,0 +1,914 @@
+[
+ {
+  "id": "hf:meta-llama/llama-3.1-8b-instruct",
+  "full_name": "hf:meta-llama/Llama-3.1-8B-Instruct",
+  "platform": "huggingface",
+  "source": "huggingface",
+  "url": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
+  "github_url": "",
+  "description": "Instruction-tuned 8B Llama 3.1 text generation model",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Python",
+  "license": "llama3.1",
+  "topics": [
+   "pipeline-text-generation",
+   "llama"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "hf download meta-llama/Llama-3.1-8B-Instruct",
+  "is_peer_reviewed": false,
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "open-weight-llms"
+  ]
+ },
+ {
+  "id": "hf:qwen/qwen3-8b",
+  "full_name": "hf:Qwen/Qwen3-8B",
+  "platform": "huggingface",
+  "source": "huggingface",
+  "url": "https://huggingface.co/Qwen/Qwen3-8B",
+  "github_url": "https://github.com/QwenLM/Qwen3",
+  "description": "Qwen3 8B dense language model with thinking and non-thinking modes",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Python",
+  "license": "apache-2.0",
+  "topics": [
+   "pipeline-text-generation",
+   "qwen3"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "hf download Qwen/Qwen3-8B",
+  "is_peer_reviewed": false,
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "open-weight-llms"
+  ]
+ },
+ {
+  "id": "hf:deepseek-ai/deepseek-r1",
+  "full_name": "hf:deepseek-ai/DeepSeek-R1",
+  "platform": "huggingface",
+  "source": "huggingface",
+  "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1",
+  "github_url": "",
+  "description": "DeepSeek-R1 reasoning model weights",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Python",
+  "license": "mit",
+  "topics": [
+   "pipeline-text-generation",
+   "deepseek"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "hf download deepseek-ai/DeepSeek-R1",
+  "is_peer_reviewed": false,
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "open-weight-llms"
+  ]
+ },
+ {
+  "id": "hf:mistralai/mistral-7b-instruct-v0.3",
+  "full_name": "hf:mistralai/Mistral-7B-Instruct-v0.3",
+  "platform": "huggingface",
+  "source": "huggingface",
+  "url": "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3",
+  "github_url": "",
+  "description": "Instruction-tuned Mistral 7B model with function calling",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Python",
+  "license": "apache-2.0",
+  "topics": [
+   "pipeline-text-generation",
+   "mistral"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "hf download mistralai/Mistral-7B-Instruct-v0.3",
+  "is_peer_reviewed": false,
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "open-weight-llms"
+  ]
+ },
+ {
+  "id": "hf:google/gemma-3-4b-it",
+  "full_name": "hf:google/gemma-3-4b-it",
+  "platform": "huggingface",
+  "source": "huggingface",
+  "url": "https://huggingface.co/google/gemma-3-4b-it",
+  "github_url": "",
+  "description": "Instruction-tuned Gemma 3 4B multimodal model",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Python",
+  "license": "gemma",
+  "topics": [
+   "pipeline-image-text-to-text",
+   "gemma3"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "hf download google/gemma-3-4b-it",
+  "is_peer_reviewed": false,
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "multimodal-vlms"
+  ]
+ },
+ {
+  "id": "hf:openai/whisper-large-v3",
+  "full_name": "hf:openai/whisper-large-v3",
+  "platform": "huggingface",
+  "source": "huggingface",
+  "url": "https://huggingface.co/openai/whisper-large-v3",
+  "github_url": "https://github.com/openai/whisper",
+  "description": "Whisper large-v3 multilingual speech recognition model",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Python",
+  "license": "apache-2.0",
+  "topics": [
+   "pipeline-automatic-speech-recognition",
+   "whisper"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "hf download openai/whisper-large-v3",
+  "is_peer_reviewed": false,
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "speech-recognition"
+  ]
+ },
+ {
+  "id": "hf:sentence-transformers/all-minilm-l6-v2",
+  "full_name": "hf:sentence-transformers/all-MiniLM-L6-v2",
+  "platform": "huggingface",
+  "source": "huggingface",
+  "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
+  "github_url": "",
+  "description": "Compact sentence embedding model for semantic search",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Python",
+  "license": "apache-2.0",
+  "topics": [
+   "pipeline-sentence-similarity",
+   "sentence-transformers"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "hf download sentence-transformers/all-MiniLM-L6-v2",
+  "is_peer_reviewed": false,
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "embeddings-rerankers"
+  ]
+ },
+ {
+  "id": "hf:baai/bge-m3",
+  "full_name": "hf:BAAI/bge-m3",
+  "platform": "huggingface",
+  "source": "huggingface",
+  "url": "https://huggingface.co/BAAI/bge-m3",
+  "github_url": "https://github.com/FlagOpen/FlagEmbedding",
+  "description": "Multilingual embedding model with dense, sparse and multi-vector retrieval",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Python",
+  "license": "mit",
+  "topics": [
+   "pipeline-sentence-similarity",
+   "embeddings"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "hf download BAAI/bge-m3",
+  "is_peer_reviewed": false,
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "embeddings-rerankers"
+  ]
+ },
+ {
+  "id": "hf:google-bert/bert-base-uncased",
+  "full_name": "hf:google-bert/bert-base-uncased",
+  "platform": "huggingface",
+  "source": "huggingface",
+  "url": "https://huggingface.co/google-bert/bert-base-uncased",
+  "github_url": "https://github.com/google-research/bert",
+  "description": "BERT base model pretrained on English text",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Python",
+  "license": "apache-2.0",
+  "topics": [
+   "pipeline-fill-mask",
+   "bert"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "hf download google-bert/bert-base-uncased",
+  "is_peer_reviewed": false,
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "pretraining-architectures"
+  ]
+ },
+ {
+  "id": "hf:stabilityai/stable-diffusion-xl-base-1.0",
+  "full_name": "hf:stabilityai/stable-diffusion-xl-base-1.0",
+  "platform": "huggingface",
+  "source": "huggingface",
+  "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
+  "github_url": "",
+  "description": "SDXL base text-to-image diffusion model",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Python",
+  "license": "openrail++",
+  "topics": [
+   "pipeline-text-to-image",
+   "stable-diffusion"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "hf download stabilityai/stable-diffusion-xl-base-1.0",
+  "is_peer_reviewed": false,
+  "domains": [
+   "generative-media"
+  ],
+  "subcategories": [
+   "image-diffusion-models"
+  ]
+ },
+ {
+  "id": "hf:black-forest-labs/flux.1-dev",
+  "full_name": "hf:black-forest-labs/FLUX.1-dev",
+  "platform": "huggingface",
+  "source": "huggingface",
+  "url": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
+  "github_url": "https://github.com/black-forest-labs/flux",
+  "description": "FLUX.1 dev text-to-image model with non-commercial weights",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Python",
+  "license": "other",
+  "topics": [
+   "pipeline-text-to-image",
+   "flux"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "hf download black-forest-labs/FLUX.1-dev",
+  "is_peer_reviewed": false,
+  "domains": [
+   "generative-media"
+  ],
+  "subcategories": [
+   "image-diffusion-models"
+  ]
+ },
+ {
+  "id": "hf:facebook/sam2-hiera-large",
+  "full_name": "hf:facebook/sam2-hiera-large",
+  "platform": "huggingface",
+  "source": "huggingface",
+  "url": "https://huggingface.co/facebook/sam2-hiera-large",
+  "github_url": "https://github.com/facebookresearch/sam2",
+  "description": "SAM 2 large checkpoint for image and video segmentation",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Python",
+  "license": "apache-2.0",
+  "topics": [
+   "pipeline-mask-generation",
+   "sam2"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "hf download facebook/sam2-hiera-large",
+  "is_peer_reviewed": false,
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "detection-segmentation"
+  ]
+ },
+ {
+  "id": "hf-datasets:huggingfacefw/fineweb",
+  "full_name": "hf-datasets:HuggingFaceFW/fineweb",
+  "platform": "hf-datasets",
+  "source": "hfdatasets",
+  "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb",
+  "github_url": "https://github.com/huggingface/datatrove",
+  "description": "FineWeb: cleaned and deduplicated English web text for pretraining",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "",
+  "license": "odc-by",
+  "topics": [
+   "task-text-generation",
+   "dataset"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "hf download HuggingFaceFW/fineweb --repo-type dataset",
+  "is_peer_reviewed": false,
+  "domains": [
+   "datasets-data"
+  ],
+  "subcategories": [
+   "pretraining-corpora"
+  ]
+ },
+ {
+  "id": "hf-datasets:allenai/c4",
+  "full_name": "hf-datasets:allenai/c4",
+  "platform": "hf-datasets",
+  "source": "hfdatasets",
+  "url": "https://huggingface.co/datasets/allenai/c4",
+  "github_url": "",
+  "description": "Colossal Clean Crawled Corpus (C4) for language model pretraining",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "",
+  "license": "odc-by",
+  "topics": [
+   "task-text-generation",
+   "dataset"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "hf download allenai/c4 --repo-type dataset",
+  "is_peer_reviewed": false,
+  "domains": [
+   "datasets-data"
+  ],
+  "subcategories": [
+   "pretraining-corpora"
+  ]
+ },
+ {
+  "id": "hf-datasets:tatsu-lab/alpaca",
+  "full_name": "hf-datasets:tatsu-lab/alpaca",
+  "platform": "hf-datasets",
+  "source": "hfdatasets",
+  "url": "https://huggingface.co/datasets/tatsu-lab/alpaca",
+  "github_url": "https://github.com/tatsu-lab/stanford_alpaca",
+  "description": "52K instruction-following examples generated for Alpaca",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "",
+  "license": "cc-by-nc-4.0",
+  "topics": [
+   "task-text-generation",
+   "instruction-tuning",
+   "dataset"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "hf download tatsu-lab/alpaca --repo-type dataset",
+  "is_peer_reviewed": false,
+  "domains": [
+   "datasets-data"
+  ],
+  "subcategories": [
+   "instruction-preference-data"
+  ]
+ },
+ {
+  "id": "hf-datasets:openai/gsm8k",
+  "full_name": "hf-datasets:openai/gsm8k",
+  "platform": "hf-datasets",
+  "source": "hfdatasets",
+  "url": "https://huggingface.co/datasets/openai/gsm8k",
+  "github_url": "",
+  "description": "Grade-school math word problems for evaluating reasoning",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "",
+  "license": "mit",
+  "topics": [
+   "task-text-generation",
+   "math",
+   "dataset"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "hf download openai/gsm8k --repo-type dataset",
+  "is_peer_reviewed": false,
+  "domains": [
+   "evaluation-safety"
+  ],
+  "subcategories": [
+   "benchmarks-evals"
+  ]
+ },
+ {
+  "id": "hf-datasets:cais/mmlu",
+  "full_name": "hf-datasets:cais/mmlu",
+  "platform": "hf-datasets",
+  "source": "hfdatasets",
+  "url": "https://huggingface.co/datasets/cais/mmlu",
+  "github_url": "https://github.com/hendrycks/test",
+  "description": "MMLU multitask multiple-choice knowledge benchmark",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "",
+  "license": "mit",
+  "topics": [
+   "task-question-answering",
+   "benchmark",
+   "dataset"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "hf download cais/mmlu --repo-type dataset",
+  "is_peer_reviewed": false,
+  "domains": [
+   "evaluation-safety"
+  ],
+  "subcategories": [
+   "benchmarks-evals"
+  ]
+ },
+ {
+  "id": "hf-datasets:ilsvrc/imagenet-1k",
+  "full_name": "hf-datasets:ILSVRC/imagenet-1k",
+  "platform": "hf-datasets",
+  "source": "hfdatasets",
+  "url": "https://huggingface.co/datasets/ILSVRC/imagenet-1k",
+  "github_url": "",
+  "description": "ImageNet-1k image classification dataset (gated access)",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "",
+  "license": "other",
+  "topics": [
+   "task-image-classification",
+   "dataset"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "hf download ILSVRC/imagenet-1k --repo-type dataset",
+  "is_peer_reviewed": false,
+  "domains": [
+   "datasets-data"
+  ],
+  "subcategories": [
+   "vision-multimodal-datasets"
+  ]
+ },
+ {
+  "id": "hf-datasets:mozilla-foundation/common_voice_17_0",
+  "full_name": "hf-datasets:mozilla-foundation/common_voice_17_0",
+  "platform": "hf-datasets",
+  "source": "hfdatasets",
+  "url": "https://huggingface.co/datasets/mozilla-foundation/common_voice_17_0",
+  "github_url": "",
+  "description": "Common Voice crowd-sourced multilingual speech dataset",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "",
+  "license": "cc0-1.0",
+  "topics": [
+   "task-automatic-speech-recognition",
+   "dataset"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "hf download mozilla-foundation/common_voice_17_0 --repo-type dataset",
+  "is_peer_reviewed": false,
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "speech-recognition"
+  ]
+ },
+ {
+  "id": "hf-spaces:open-llm-leaderboard/open_llm_leaderboard",
+  "full_name": "hf-spaces:open-llm-leaderboard/open_llm_leaderboard",
+  "platform": "hf-spaces",
+  "source": "hfspaces",
+  "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard",
+  "github_url": "",
+  "description": "Open LLM Leaderboard comparing open models on standard benchmarks",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Python",
+  "license": "apache-2.0",
+  "topics": [
+   "leaderboard",
+   "space"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "",
+  "is_peer_reviewed": false,
+  "domains": [
+   "evaluation-safety"
+  ],
+  "subcategories": [
+   "benchmarks-evals"
+  ]
+ },
+ {
+  "id": "hf-spaces:mteb/leaderboard",
+  "full_name": "hf-spaces:mteb/leaderboard",
+  "platform": "hf-spaces",
+  "source": "hfspaces",
+  "url": "https://huggingface.co/spaces/mteb/leaderboard",
+  "github_url": "https://github.com/embeddings-benchmark/mteb",
+  "description": "MTEB leaderboard for text embedding models",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Python",
+  "license": "",
+  "topics": [
+   "leaderboard",
+   "embeddings",
+   "space"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "",
+  "is_peer_reviewed": false,
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "embeddings-rerankers"
+  ]
+ },
+ {
+  "id": "ollama:llama3.1",
+  "full_name": "ollama:llama3.1",
+  "platform": "model-hubs",
+  "source": "ollama",
+  "url": "https://ollama.com/library/llama3.1",
+  "github_url": "",
+  "description": "Llama 3.1 models packaged for local use with Ollama",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "",
+  "license": "llama3.1",
+  "topics": [
+   "tools",
+   "ollama",
+   "local-llm"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "ollama run llama3.1",
+  "is_peer_reviewed": false,
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "local-llm-runtimes"
+  ]
+ },
+ {
+  "id": "ollama:qwen3",
+  "full_name": "ollama:qwen3",
+  "platform": "model-hubs",
+  "source": "ollama",
+  "url": "https://ollama.com/library/qwen3",
+  "github_url": "",
+  "description": "Qwen3 models packaged for local use with Ollama",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "",
+  "license": "apache-2.0",
+  "topics": [
+   "tools",
+   "thinking",
+   "ollama",
+   "local-llm"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "ollama run qwen3",
+  "is_peer_reviewed": false,
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "local-llm-runtimes"
+  ]
+ },
+ {
+  "id": "ollama:nomic-embed-text",
+  "full_name": "ollama:nomic-embed-text",
+  "platform": "model-hubs",
+  "source": "ollama",
+  "url": "https://ollama.com/library/nomic-embed-text",
+  "github_url": "",
+  "description": "Nomic text embedding model packaged for Ollama",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "",
+  "license": "apache-2.0",
+  "topics": [
+   "embedding",
+   "ollama",
+   "local-llm"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "ollama pull nomic-embed-text",
+  "is_peer_reviewed": false,
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "embeddings-rerankers"
+  ]
+ },
+ {
+  "id": "kaggle:google/gemma",
+  "full_name": "kaggle:google/gemma",
+  "platform": "model-hubs",
+  "source": "kaggle",
+  "url": "https://www.kaggle.com/models/google/gemma",
+  "github_url": "",
+  "description": "Gemma open models hosted on Kaggle Models",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "",
+  "license": "gemma",
+  "topics": [
+   "kaggle-models",
+   "jax",
+   "pytorch"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "kagglehub.model_download(\"google/gemma\")",
+  "is_peer_reviewed": false,
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "open-weight-llms"
+  ]
+ },
+ {
+  "id": "academic:weka",
+  "full_name": "academic:Weka",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://ml.cms.waikato.ac.nz/weka/",
+  "github_url": "",
+  "description": "Java workbench of machine learning algorithms for data mining",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Java",
+  "license": "GPL-3.0",
+  "topics": [
+   "machine-learning",
+   "data-mining",
+   "java"
+  ],
+  "homepage": "https://ml.cms.waikato.ac.nz/weka/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "",
+  "is_peer_reviewed": false,
+  "domains": [
+   "classical-ml"
+  ],
+  "subcategories": [
+   "ml-libraries"
+  ]
+ },
+ {
+  "id": "academic:svmlight",
+  "full_name": "academic:SVMlight",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://www.cs.cornell.edu/people/tj/svm_light/",
+  "github_url": "",
+  "description": "Support vector machine implementation for classification and ranking",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "Other",
+  "topics": [
+   "svm",
+   "machine-learning"
+  ],
+  "homepage": "https://www.cs.cornell.edu/people/tj/svm_light/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "",
+  "is_peer_reviewed": false,
+  "domains": [
+   "classical-ml"
+  ],
+  "subcategories": [
+   "ml-libraries"
+  ]
+ },
+ {
+  "id": "academic:word2vec",
+  "full_name": "academic:word2vec (original C release)",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://code.google.com/archive/p/word2vec/",
+  "github_url": "",
+  "description": "Original C tool for learning word vectors with CBOW and skip-gram",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "Apache-2.0",
+  "topics": [
+   "word2vec",
+   "word-embeddings",
+   "nlp"
+  ],
+  "homepage": "https://code.google.com/archive/p/word2vec/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "",
+  "is_peer_reviewed": false,
+  "domains": [
+   "nlp"
+  ],
+  "subcategories": [
+   "nlp-toolkits"
+  ]
+ },
+ {
+  "id": "academic:srilm",
+  "full_name": "academic:SRILM",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://www.sri.com/platform/srilm/",
+  "github_url": "",
+  "description": "Toolkit for building and applying statistical language models",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "Other",
+  "topics": [
+   "language-model",
+   "speech-recognition",
+   "n-gram"
+  ],
+  "homepage": "https://www.sri.com/platform/srilm/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "",
+  "is_peer_reviewed": false,
+  "domains": [
+   "nlp"
+  ],
+  "subcategories": [
+   "nlp-toolkits"
+  ]
+ },
+ {
+  "id": "academic:moses-smt",
+  "full_name": "academic:Moses SMT",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://www2.statmt.org/moses/",
+  "github_url": "https://github.com/moses-smt/mosesdecoder",
+  "description": "Statistical machine translation system",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "LGPL-2.1",
+  "topics": [
+   "machine-translation",
+   "nlp"
+  ],
+  "homepage": "https://www2.statmt.org/moses/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "",
+  "is_peer_reviewed": false,
+  "domains": [
+   "nlp"
+  ],
+  "subcategories": [
+   "machine-translation"
+  ]
+ }
+]

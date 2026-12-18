@@ -1,0 +1,30 @@
+name: Bug Report / Classification Issue
+description: Report a UI bug, search issue, false positive (e.g. a general developer tool, LoRa radio firmware, a crypto signal bot, a re-quantized model mirror), or domain misclassification.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Area
+      options:
+        - Web Atlas UI / Search / Bilingual Display
+        - False Positive / Spam (non-AI or low-quality item in catalog)
+        - Domain / Subcategory Misclassification
+        - Missing Important Project / Ranking Looks Wrong
+        - Cross-Platform Deduplication / Broken URL
+        - Crawler / GitHub Actions Workflow
+    validations:
+      required: true
+  - type: input
+    id: item
+    attributes:
+      label: Affected Repository / Entry (if applicable)
+      placeholder: owner/repo or platform:name
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened & expected behavior
+      placeholder: Describe the issue, browser/OS (if UI), or why the classification/entry should be corrected.
+    validations:
+      required: true

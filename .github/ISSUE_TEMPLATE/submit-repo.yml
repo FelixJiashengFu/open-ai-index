@@ -1,0 +1,62 @@
+name: Submit an AI Project / Model / Dataset
+description: Recommend an open-source AI project, model or dataset from any of the 10 supported platforms (GitHub, Hugging Face models / datasets / Spaces, Ollama / Kaggle, PyPI / conda-forge, npm / crates.io / CRAN / Julia, GitLab / Codeberg / SourceForge, Zenodo, papers and project websites).
+title: "[Submit] <platform/name>"
+labels: ["submission", "enhancement"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Source Platform
+      options:
+        - GitHub (github.com/owner/repo)
+        - Hugging Face Model
+        - Hugging Face Dataset
+        - Hugging Face Space
+        - Ollama / Kaggle Models
+        - PyPI / conda-forge
+        - npm / crates.io / CRAN / Julia
+        - GitLab / Codeberg / SourceForge
+        - Zenodo Archive
+        - Paper Code / Project Website (arXiv, HF Papers, JOSS ...)
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: Canonical URL or Repository Slug
+      description: "Example: vllm-project/vllm, https://huggingface.co/Qwen/Qwen2.5-7B-Instruct, or https://pypi.org/project/peft/"
+      placeholder: owner/repo or https://...
+    validations:
+      required: true
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Primary AI Domain
+      options:
+        - LLMs & Foundation Models
+        - Inference, Serving & Acceleration
+        - Agents & LLM Applications
+        - Deep Learning Frameworks & Training
+        - Classical ML & Data Science
+        - Computer Vision
+        - Generative Image & Video
+        - Speech & Audio
+        - Natural Language Processing
+        - Reinforcement Learning & Robotics
+        - MLOps & AI Infrastructure
+        - Evaluation, Interpretability & Safety
+        - Datasets & Data Engineering
+        - Graph ML & AI for Science
+        - General, Learning & Paper Code
+    validations:
+      required: true
+  - type: input
+    id: zh_summary
+    attributes:
+      label: Optional Chinese Summary (中文简介，可选)
+      placeholder: 一句话概括该项目的核心功能与适用场景
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional Notes (Optional)
+      placeholder: What it does, the paper it accompanies, license of weights or data, or why it belongs in OpenAIIndex

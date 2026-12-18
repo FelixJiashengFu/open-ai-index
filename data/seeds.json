@@ -1,0 +1,4162 @@
+[
+ {
+  "repo": "meta-llama/llama-models",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "open-weight-llms"
+  ],
+  "note": "Reference code and model cards for Meta's Llama models"
+ },
+ {
+  "repo": "meta-llama/llama",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "open-weight-llms"
+  ],
+  "note": "Original inference code for Llama 2 models"
+ },
+ {
+  "repo": "QwenLM/Qwen3",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "open-weight-llms"
+  ],
+  "note": "Qwen3 open-weight language model series from Alibaba Cloud"
+ },
+ {
+  "repo": "QwenLM/Qwen2.5-VL",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "multimodal-vlms"
+  ],
+  "note": "Qwen2.5-VL vision-language model series"
+ },
+ {
+  "repo": "deepseek-ai/DeepSeek-V3",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "open-weight-llms"
+  ],
+  "note": "DeepSeek-V3 mixture-of-experts language model"
+ },
+ {
+  "repo": "deepseek-ai/DeepSeek-R1",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "open-weight-llms"
+  ],
+  "note": "DeepSeek-R1 reasoning models trained with reinforcement learning"
+ },
+ {
+  "repo": "mistralai/mistral-inference",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "open-weight-llms"
+  ],
+  "note": "Official inference library for Mistral models"
+ },
+ {
+  "repo": "google-deepmind/gemma",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "open-weight-llms"
+  ],
+  "note": "JAX library and reference code for Google's Gemma open models"
+ },
+ {
+  "repo": "THUDM/ChatGLM-6B",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "open-weight-llms"
+  ],
+  "note": "ChatGLM-6B bilingual Chinese-English dialogue language model"
+ },
+ {
+  "repo": "zai-org/GLM-4.5",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "open-weight-llms"
+  ],
+  "note": "GLM-4.5 agent-oriented open language models"
+ },
+ {
+  "repo": "01-ai/Yi",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "open-weight-llms"
+  ],
+  "note": "Yi series of bilingual open language models"
+ },
+ {
+  "repo": "OpenBMB/MiniCPM",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "open-weight-llms"
+  ],
+  "note": "MiniCPM small language models for edge devices"
+ },
+ {
+  "repo": "OpenBMB/MiniCPM-V",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "multimodal-vlms"
+  ],
+  "note": "MiniCPM-V multimodal models for phones"
+ },
+ {
+  "repo": "allenai/OLMo",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "open-weight-llms"
+  ],
+  "note": "OLMo fully open language model with training code and data"
+ },
+ {
+  "repo": "EleutherAI/gpt-neox",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "pretraining-architectures"
+  ],
+  "note": "Library for training large autoregressive transformers on GPUs"
+ },
+ {
+  "repo": "karpathy/nanoGPT",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "pretraining-architectures"
+  ],
+  "note": "Minimal codebase for training and fine-tuning medium-sized GPT models"
+ },
+ {
+  "repo": "karpathy/llm.c",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "pretraining-architectures"
+  ],
+  "note": "LLM training in plain C and CUDA"
+ },
+ {
+  "repo": "karpathy/minGPT",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "pretraining-architectures"
+  ],
+  "note": "Minimal PyTorch re-implementation of GPT training"
+ },
+ {
+  "repo": "BlinkDL/RWKV-LM",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "pretraining-architectures"
+  ],
+  "note": "RWKV recurrent language model with transformer-level performance"
+ },
+ {
+  "repo": "state-spaces/mamba",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "pretraining-architectures"
+  ],
+  "note": "Mamba selective state space model architecture"
+ },
+ {
+  "repo": "haotian-liu/LLaVA",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "multimodal-vlms"
+  ],
+  "note": "Large Language and Vision Assistant, visual instruction tuning"
+ },
+ {
+  "repo": "OpenGVLab/InternVL",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "multimodal-vlms"
+  ],
+  "note": "InternVL open multimodal large language model family"
+ },
+ {
+  "repo": "Vision-CAIR/MiniGPT-4",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "multimodal-vlms"
+  ],
+  "note": "Vision-language model aligning a visual encoder with an LLM"
+ },
+ {
+  "repo": "openai/CLIP",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "multimodal-vlms"
+  ],
+  "note": "Contrastive image-text pretraining model from OpenAI"
+ },
+ {
+  "repo": "mlfoundations/open_clip",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "multimodal-vlms"
+  ],
+  "note": "Open-source implementation of CLIP with many pretrained models"
+ },
+ {
+  "repo": "salesforce/LAVIS",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "multimodal-vlms"
+  ],
+  "note": "Library for language-vision intelligence including BLIP models"
+ },
+ {
+  "repo": "hiyouga/LLaMA-Factory",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "llm-finetuning-alignment"
+  ],
+  "note": "Unified fine-tuning of 100+ LLMs and VLMs"
+ },
+ {
+  "repo": "unslothai/unsloth",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "llm-finetuning-alignment"
+  ],
+  "note": "Faster and memory-efficient LLM fine-tuning"
+ },
+ {
+  "repo": "huggingface/trl",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "llm-finetuning-alignment"
+  ],
+  "note": "Transformer reinforcement learning: SFT, DPO, GRPO and PPO trainers"
+ },
+ {
+  "repo": "huggingface/peft",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "llm-finetuning-alignment"
+  ],
+  "note": "Parameter-efficient fine-tuning methods such as LoRA"
+ },
+ {
+  "repo": "axolotl-ai-cloud/axolotl",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "llm-finetuning-alignment"
+  ],
+  "note": "Config-driven fine-tuning for many LLM architectures"
+ },
+ {
+  "repo": "OpenRLHF/OpenRLHF",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "llm-finetuning-alignment"
+  ],
+  "note": "Scalable RLHF framework built on Ray and vLLM"
+ },
+ {
+  "repo": "volcengine/verl",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "llm-finetuning-alignment"
+  ],
+  "note": "Reinforcement learning library for LLM post-training"
+ },
+ {
+  "repo": "artidoro/qlora",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "llm-finetuning-alignment"
+  ],
+  "note": "Efficient fine-tuning of quantized LLMs"
+ },
+ {
+  "repo": "microsoft/LoRA",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "llm-finetuning-alignment"
+  ],
+  "note": "Reference implementation of low-rank adaptation"
+ },
+ {
+  "repo": "huggingface/alignment-handbook",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "llm-finetuning-alignment"
+  ],
+  "note": "Recipes for aligning language models with human preferences"
+ },
+ {
+  "repo": "UKPLab/sentence-transformers",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "embeddings-rerankers"
+  ],
+  "note": "Text and image embeddings, rerankers and semantic search"
+ },
+ {
+  "repo": "FlagOpen/FlagEmbedding",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "embeddings-rerankers"
+  ],
+  "note": "BGE embedding and reranker models for retrieval"
+ },
+ {
+  "repo": "facebookresearch/faiss",
+  "domains": [
+   "mlops-data"
+  ],
+  "subcategories": [
+   "vector-databases"
+  ],
+  "note": "Library for efficient similarity search of dense vectors"
+ },
+ {
+  "repo": "vllm-project/vllm",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "llm-serving-engines"
+  ],
+  "note": "High-throughput, memory-efficient LLM inference and serving engine"
+ },
+ {
+  "repo": "sgl-project/sglang",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "llm-serving-engines"
+  ],
+  "note": "Fast serving framework for language and vision models"
+ },
+ {
+  "repo": "huggingface/text-generation-inference",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "llm-serving-engines"
+  ],
+  "note": "Toolkit for deploying and serving LLMs"
+ },
+ {
+  "repo": "NVIDIA/TensorRT-LLM",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "llm-serving-engines"
+  ],
+  "note": "TensorRT library for optimized LLM inference on NVIDIA GPUs"
+ },
+ {
+  "repo": "InternLM/lmdeploy",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "llm-serving-engines"
+  ],
+  "note": "Toolkit for compressing, deploying and serving LLMs"
+ },
+ {
+  "repo": "kvcache-ai/ktransformers",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "llm-serving-engines"
+  ],
+  "note": "Framework for heterogeneous CPU/GPU LLM inference optimizations"
+ },
+ {
+  "repo": "ggml-org/llama.cpp",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "local-llm-runtimes"
+  ],
+  "note": "LLM inference in C/C++ with GGUF quantized models"
+ },
+ {
+  "repo": "ollama/ollama",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "local-llm-runtimes"
+  ],
+  "note": "Run open language models locally with a simple CLI and API"
+ },
+ {
+  "repo": "ggml-org/whisper.cpp",
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "speech-recognition"
+  ],
+  "note": "Port of OpenAI's Whisper speech recognition in C/C++"
+ },
+ {
+  "repo": "ggml-org/ggml",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "compilers-runtimes"
+  ],
+  "note": "Tensor library for machine learning in C"
+ },
+ {
+  "repo": "mudler/LocalAI",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "local-llm-runtimes"
+  ],
+  "note": "Self-hosted OpenAI-compatible API for local models"
+ },
+ {
+  "repo": "nomic-ai/gpt4all",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "local-llm-runtimes"
+  ],
+  "note": "Desktop app and library for running local LLMs privately"
+ },
+ {
+  "repo": "menloresearch/jan",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "local-llm-runtimes"
+  ],
+  "note": "Offline desktop app for running local AI models"
+ },
+ {
+  "repo": "oobabooga/text-generation-webui",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "chat-uis-assistants"
+  ],
+  "note": "Gradio web UI for running large language models"
+ },
+ {
+  "repo": "LostRuins/koboldcpp",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "local-llm-runtimes"
+  ],
+  "note": "Single-file local LLM runner built on llama.cpp"
+ },
+ {
+  "repo": "mlc-ai/mlc-llm",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "edge-mobile-ai"
+  ],
+  "note": "Compile and deploy LLMs on phones, browsers and GPUs"
+ },
+ {
+  "repo": "mlc-ai/web-llm",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "edge-mobile-ai"
+  ],
+  "note": "In-browser LLM inference with WebGPU"
+ },
+ {
+  "repo": "ml-explore/mlx",
+  "domains": [
+   "dl-frameworks"
+  ],
+  "subcategories": [
+   "dl-frameworks-core"
+  ],
+  "note": "Array framework for machine learning on Apple silicon"
+ },
+ {
+  "repo": "ml-explore/mlx-examples",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "edge-mobile-ai"
+  ],
+  "note": "Examples for running and training models with MLX"
+ },
+ {
+  "repo": "AutoGPTQ/AutoGPTQ",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "quantization-compression"
+  ],
+  "note": "GPTQ-based LLM quantization package"
+ },
+ {
+  "repo": "casper-hansen/AutoAWQ",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "quantization-compression"
+  ],
+  "note": "AWQ 4-bit quantization for LLMs"
+ },
+ {
+  "repo": "bitsandbytes-foundation/bitsandbytes",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "quantization-compression"
+  ],
+  "note": "8-bit and 4-bit quantization for PyTorch"
+ },
+ {
+  "repo": "mit-han-lab/llm-awq",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "quantization-compression"
+  ],
+  "note": "Activation-aware weight quantization for LLMs"
+ },
+ {
+  "repo": "openvinotoolkit/openvino",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "compilers-runtimes"
+  ],
+  "note": "Toolkit for optimizing and deploying AI inference"
+ },
+ {
+  "repo": "microsoft/onnxruntime",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "compilers-runtimes"
+  ],
+  "note": "Cross-platform inference and training accelerator for ONNX models"
+ },
+ {
+  "repo": "onnx/onnx",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "compilers-runtimes"
+  ],
+  "note": "Open standard format for machine learning models"
+ },
+ {
+  "repo": "apache/tvm",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "compilers-runtimes"
+  ],
+  "note": "Machine learning compiler framework for CPUs, GPUs and accelerators"
+ },
+ {
+  "repo": "triton-lang/triton",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "gpu-kernels"
+  ],
+  "note": "Language and compiler for writing GPU kernels"
+ },
+ {
+  "repo": "Dao-AILab/flash-attention",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "gpu-kernels"
+  ],
+  "note": "Fast and memory-efficient exact attention kernels"
+ },
+ {
+  "repo": "NVIDIA/cutlass",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "gpu-kernels"
+  ],
+  "note": "CUDA templates for high-performance linear algebra"
+ },
+ {
+  "repo": "deepseek-ai/DeepGEMM",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "gpu-kernels"
+  ],
+  "note": "FP8 GEMM kernels with fine-grained scaling"
+ },
+ {
+  "repo": "BerriAI/litellm",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "llm-gateways"
+  ],
+  "note": "Proxy and SDK to call 100+ LLM APIs in OpenAI format"
+ },
+ {
+  "repo": "songquanpeng/one-api",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "llm-gateways"
+  ],
+  "note": "LLM API management and key distribution gateway"
+ },
+ {
+  "repo": "Tencent/ncnn",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "edge-mobile-ai"
+  ],
+  "note": "High-performance neural network inference for mobile"
+ },
+ {
+  "repo": "alibaba/MNN",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "edge-mobile-ai"
+  ],
+  "note": "Lightweight deep learning inference engine for devices"
+ },
+ {
+  "repo": "google-ai-edge/mediapipe",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "edge-mobile-ai"
+  ],
+  "note": "Cross-platform on-device ML solutions for live media"
+ },
+ {
+  "repo": "tensorflow/tflite-micro",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "edge-mobile-ai"
+  ],
+  "note": "TensorFlow Lite for microcontrollers"
+ },
+ {
+  "repo": "langchain-ai/langchain",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "agent-frameworks"
+  ],
+  "note": "Framework for building applications with LLMs"
+ },
+ {
+  "repo": "langchain-ai/langgraph",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "agent-frameworks"
+  ],
+  "note": "Library for stateful multi-actor agent graphs"
+ },
+ {
+  "repo": "microsoft/autogen",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "agent-frameworks"
+  ],
+  "note": "Framework for multi-agent conversational applications"
+ },
+ {
+  "repo": "crewAIInc/crewAI",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "agent-frameworks"
+  ],
+  "note": "Framework for orchestrating role-playing autonomous agents"
+ },
+ {
+  "repo": "agno-agi/agno",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "agent-frameworks"
+  ],
+  "note": "Framework for building multi-agent systems with memory and tools"
+ },
+ {
+  "repo": "Significant-Gravitas/AutoGPT",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "agent-frameworks"
+  ],
+  "note": "Platform for building and running autonomous AI agents"
+ },
+ {
+  "repo": "openai/openai-agents-python",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "agent-frameworks"
+  ],
+  "note": "Lightweight SDK for multi-agent workflows"
+ },
+ {
+  "repo": "huggingface/smolagents",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "agent-frameworks"
+  ],
+  "note": "Small library for agents that think in code"
+ },
+ {
+  "repo": "pydantic/pydantic-ai",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "agent-frameworks"
+  ],
+  "note": "Agent framework built around type-safe Pydantic models"
+ },
+ {
+  "repo": "microsoft/semantic-kernel",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "agent-frameworks"
+  ],
+  "note": "SDK to integrate LLMs into C#, Python and Java apps"
+ },
+ {
+  "repo": "FoundationAgents/MetaGPT",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "agent-frameworks"
+  ],
+  "note": "Multi-agent framework that assigns software-company roles"
+ },
+ {
+  "repo": "camel-ai/camel",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "agent-frameworks"
+  ],
+  "note": "Framework for studying communicative multi-agent systems"
+ },
+ {
+  "repo": "langgenius/dify",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "agent-frameworks"
+  ],
+  "note": "Platform for building LLM apps and agent workflows"
+ },
+ {
+  "repo": "FlowiseAI/Flowise",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "agent-frameworks"
+  ],
+  "note": "Drag-and-drop UI for building LLM flows"
+ },
+ {
+  "repo": "langflow-ai/langflow",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "agent-frameworks"
+  ],
+  "note": "Visual builder for agents and RAG pipelines"
+ },
+ {
+  "repo": "mem0ai/mem0",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "agent-frameworks"
+  ],
+  "note": "Memory layer for AI agents and assistants"
+ },
+ {
+  "repo": "All-Hands-AI/OpenHands",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "coding-agents"
+  ],
+  "note": "Platform for software development agents"
+ },
+ {
+  "repo": "SWE-agent/SWE-agent",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "coding-agents"
+  ],
+  "note": "Agent that resolves GitHub issues with language models"
+ },
+ {
+  "repo": "Aider-AI/aider",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "coding-agents"
+  ],
+  "note": "AI pair programming in the terminal"
+ },
+ {
+  "repo": "cline/cline",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "coding-agents"
+  ],
+  "note": "Autonomous coding agent for VS Code"
+ },
+ {
+  "repo": "continuedev/continue",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "coding-agents"
+  ],
+  "note": "Open-source AI code assistant for IDEs"
+ },
+ {
+  "repo": "TabbyML/tabby",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "coding-agents"
+  ],
+  "note": "Self-hosted AI coding assistant"
+ },
+ {
+  "repo": "openai/codex",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "coding-agents"
+  ],
+  "note": "Lightweight coding agent that runs in the terminal"
+ },
+ {
+  "repo": "google-gemini/gemini-cli",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "coding-agents"
+  ],
+  "note": "Command-line AI agent for Gemini models"
+ },
+ {
+  "repo": "anthropics/claude-code",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "coding-agents"
+  ],
+  "note": "Agentic coding tool that runs in the terminal"
+ },
+ {
+  "repo": "run-llama/llama_index",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "rag-knowledge"
+  ],
+  "note": "Data framework for connecting LLMs to private data"
+ },
+ {
+  "repo": "deepset-ai/haystack",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "rag-knowledge"
+  ],
+  "note": "Framework for building RAG and search pipelines"
+ },
+ {
+  "repo": "infiniflow/ragflow",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "rag-knowledge"
+  ],
+  "note": "RAG engine based on deep document understanding"
+ },
+ {
+  "repo": "microsoft/graphrag",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "rag-knowledge"
+  ],
+  "note": "Graph-based retrieval-augmented generation"
+ },
+ {
+  "repo": "HKUDS/LightRAG",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "rag-knowledge"
+  ],
+  "note": "Simple and fast graph-enhanced RAG"
+ },
+ {
+  "repo": "chatchat-space/Langchain-Chatchat",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "rag-knowledge"
+  ],
+  "note": "Local knowledge-base question answering with LangChain"
+ },
+ {
+  "repo": "stanford-oval/storm",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "rag-knowledge"
+  ],
+  "note": "LLM system that writes Wikipedia-style articles from research"
+ },
+ {
+  "repo": "modelcontextprotocol/servers",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "mcp-tool-use"
+  ],
+  "note": "Reference servers for the Model Context Protocol"
+ },
+ {
+  "repo": "modelcontextprotocol/python-sdk",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "mcp-tool-use"
+  ],
+  "note": "Official Python SDK for the Model Context Protocol"
+ },
+ {
+  "repo": "modelcontextprotocol/typescript-sdk",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "mcp-tool-use"
+  ],
+  "note": "Official TypeScript SDK for the Model Context Protocol"
+ },
+ {
+  "repo": "jlowin/fastmcp",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "mcp-tool-use"
+  ],
+  "note": "Pythonic framework for building MCP servers and clients"
+ },
+ {
+  "repo": "microsoft/playwright-mcp",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "mcp-tool-use"
+  ],
+  "note": "MCP server for browser automation with Playwright"
+ },
+ {
+  "repo": "github/github-mcp-server",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "mcp-tool-use"
+  ],
+  "note": "GitHub's official MCP server"
+ },
+ {
+  "repo": "dottxt-ai/outlines",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "prompting-structured-output"
+  ],
+  "note": "Structured text generation with regex, JSON and grammars"
+ },
+ {
+  "repo": "guidance-ai/guidance",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "prompting-structured-output"
+  ],
+  "note": "Language for controlling large language models"
+ },
+ {
+  "repo": "567-labs/instructor",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "prompting-structured-output"
+  ],
+  "note": "Structured outputs from LLMs with Pydantic"
+ },
+ {
+  "repo": "stanfordnlp/dspy",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "prompting-structured-output"
+  ],
+  "note": "Framework for programming rather than prompting LMs"
+ },
+ {
+  "repo": "dair-ai/Prompt-Engineering-Guide",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "courses-tutorials"
+  ],
+  "note": "Guides and resources for prompt engineering"
+ },
+ {
+  "repo": "f/awesome-chatgpt-prompts",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "prompting-structured-output"
+  ],
+  "note": "Curated collection of ChatGPT prompts"
+ },
+ {
+  "repo": "browser-use/browser-use",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "browser-computer-use"
+  ],
+  "note": "Library that lets AI agents control web browsers"
+ },
+ {
+  "repo": "microsoft/OmniParser",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "browser-computer-use"
+  ],
+  "note": "Screen parsing for vision-based GUI agents"
+ },
+ {
+  "repo": "open-webui/open-webui",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "chat-uis-assistants"
+  ],
+  "note": "Self-hosted web interface for local and remote LLMs"
+ },
+ {
+  "repo": "lobehub/lobe-chat",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "chat-uis-assistants"
+  ],
+  "note": "Open-source chat UI supporting many LLM providers"
+ },
+ {
+  "repo": "mckaywrigley/chatbot-ui",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "chat-uis-assistants"
+  ],
+  "note": "Open-source ChatGPT-style chat interface"
+ },
+ {
+  "repo": "ChatGPTNextWeb/NextChat",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "chat-uis-assistants"
+  ],
+  "note": "Cross-platform ChatGPT and Gemini client"
+ },
+ {
+  "repo": "CherryHQ/cherry-studio",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "chat-uis-assistants"
+  ],
+  "note": "Desktop client for multiple LLM providers"
+ },
+ {
+  "repo": "SillyTavern/SillyTavern",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "chat-uis-assistants"
+  ],
+  "note": "LLM front end for character chat and role-play"
+ },
+ {
+  "repo": "pytorch/pytorch",
+  "domains": [
+   "dl-frameworks"
+  ],
+  "subcategories": [
+   "dl-frameworks-core"
+  ],
+  "note": "Tensors and dynamic neural networks with GPU acceleration"
+ },
+ {
+  "repo": "tensorflow/tensorflow",
+  "domains": [
+   "dl-frameworks"
+  ],
+  "subcategories": [
+   "dl-frameworks-core"
+  ],
+  "note": "End-to-end open-source machine learning platform"
+ },
+ {
+  "repo": "jax-ml/jax",
+  "domains": [
+   "dl-frameworks"
+  ],
+  "subcategories": [
+   "autodiff-numerics"
+  ],
+  "note": "Composable transformations of NumPy programs: grad, jit, vmap"
+ },
+ {
+  "repo": "keras-team/keras",
+  "domains": [
+   "dl-frameworks"
+  ],
+  "subcategories": [
+   "dl-frameworks-core"
+  ],
+  "note": "Multi-backend deep learning API for JAX, TensorFlow and PyTorch"
+ },
+ {
+  "repo": "PaddlePaddle/Paddle",
+  "domains": [
+   "dl-frameworks"
+  ],
+  "subcategories": [
+   "dl-frameworks-core"
+  ],
+  "note": "PaddlePaddle deep learning platform from Baidu"
+ },
+ {
+  "repo": "mindspore-ai/mindspore",
+  "domains": [
+   "dl-frameworks"
+  ],
+  "subcategories": [
+   "dl-frameworks-core"
+  ],
+  "note": "MindSpore deep learning framework"
+ },
+ {
+  "repo": "apache/mxnet",
+  "domains": [
+   "dl-frameworks"
+  ],
+  "subcategories": [
+   "dl-frameworks-core"
+  ],
+  "note": "Scalable deep learning framework (retired Apache project)"
+ },
+ {
+  "repo": "google/flax",
+  "domains": [
+   "dl-frameworks"
+  ],
+  "subcategories": [
+   "dl-frameworks-core"
+  ],
+  "note": "Neural network library for JAX"
+ },
+ {
+  "repo": "patrick-kidger/equinox",
+  "domains": [
+   "dl-frameworks"
+  ],
+  "subcategories": [
+   "dl-frameworks-core"
+  ],
+  "note": "Neural networks in JAX as callable PyTrees"
+ },
+ {
+  "repo": "tinygrad/tinygrad",
+  "domains": [
+   "dl-frameworks"
+  ],
+  "subcategories": [
+   "dl-frameworks-core"
+  ],
+  "note": "Small deep learning framework with a minimal op set"
+ },
+ {
+  "repo": "huggingface/candle",
+  "domains": [
+   "dl-frameworks"
+  ],
+  "subcategories": [
+   "dl-frameworks-core"
+  ],
+  "note": "Minimalist ML framework for Rust"
+ },
+ {
+  "repo": "tracel-ai/burn",
+  "domains": [
+   "dl-frameworks"
+  ],
+  "subcategories": [
+   "dl-frameworks-core"
+  ],
+  "note": "Deep learning framework written in Rust"
+ },
+ {
+  "repo": "karpathy/micrograd",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "courses-tutorials"
+  ],
+  "note": "Tiny scalar-valued autograd engine for teaching"
+ },
+ {
+  "repo": "deepspeedai/DeepSpeed",
+  "domains": [
+   "dl-frameworks"
+  ],
+  "subcategories": [
+   "distributed-training"
+  ],
+  "note": "Optimization library for large-scale distributed training"
+ },
+ {
+  "repo": "NVIDIA/Megatron-LM",
+  "domains": [
+   "dl-frameworks"
+  ],
+  "subcategories": [
+   "distributed-training"
+  ],
+  "note": "Research framework for training transformers at scale"
+ },
+ {
+  "repo": "hpcaitech/ColossalAI",
+  "domains": [
+   "dl-frameworks"
+  ],
+  "subcategories": [
+   "distributed-training"
+  ],
+  "note": "System for large-scale parallel training"
+ },
+ {
+  "repo": "horovod/horovod",
+  "domains": [
+   "dl-frameworks"
+  ],
+  "subcategories": [
+   "distributed-training"
+  ],
+  "note": "Distributed training framework for TensorFlow, Keras and PyTorch"
+ },
+ {
+  "repo": "pytorch/torchtitan",
+  "domains": [
+   "dl-frameworks"
+  ],
+  "subcategories": [
+   "distributed-training"
+  ],
+  "note": "PyTorch-native platform for large-scale model pretraining"
+ },
+ {
+  "repo": "huggingface/accelerate",
+  "domains": [
+   "dl-frameworks"
+  ],
+  "subcategories": [
+   "training-utilities"
+  ],
+  "note": "Run PyTorch training on any device and distributed setup"
+ },
+ {
+  "repo": "Lightning-AI/pytorch-lightning",
+  "domains": [
+   "dl-frameworks"
+  ],
+  "subcategories": [
+   "training-utilities"
+  ],
+  "note": "High-level framework for organizing PyTorch training"
+ },
+ {
+  "repo": "huggingface/transformers",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "open-weight-llms"
+  ],
+  "note": "Model definitions for text, vision, audio and multimodal models"
+ },
+ {
+  "repo": "huggingface/datasets",
+  "domains": [
+   "datasets-data"
+  ],
+  "subcategories": [
+   "data-collection-tools"
+  ],
+  "note": "Library for loading and processing ML datasets"
+ },
+ {
+  "repo": "huggingface/tokenizers",
+  "domains": [
+   "nlp"
+  ],
+  "subcategories": [
+   "nlp-toolkits"
+  ],
+  "note": "Fast tokenizers for research and production"
+ },
+ {
+  "repo": "google/sentencepiece",
+  "domains": [
+   "nlp"
+  ],
+  "subcategories": [
+   "nlp-toolkits"
+  ],
+  "note": "Unsupervised text tokenizer for neural text processing"
+ },
+ {
+  "repo": "openai/tiktoken",
+  "domains": [
+   "nlp"
+  ],
+  "subcategories": [
+   "nlp-toolkits"
+  ],
+  "note": "Fast BPE tokenizer for OpenAI models"
+ },
+ {
+  "repo": "huggingface/safetensors",
+  "domains": [
+   "dl-frameworks"
+  ],
+  "subcategories": [
+   "training-utilities"
+  ],
+  "note": "Safe and fast tensor serialization format"
+ },
+ {
+  "repo": "optuna/optuna",
+  "domains": [
+   "dl-frameworks"
+  ],
+  "subcategories": [
+   "automl-hpo"
+  ],
+  "note": "Hyperparameter optimization framework"
+ },
+ {
+  "repo": "autogluon/autogluon",
+  "domains": [
+   "dl-frameworks"
+  ],
+  "subcategories": [
+   "automl-hpo"
+  ],
+  "note": "AutoML for tabular, text, image and time series data"
+ },
+ {
+  "repo": "keras-team/keras-tuner",
+  "domains": [
+   "dl-frameworks"
+  ],
+  "subcategories": [
+   "automl-hpo"
+  ],
+  "note": "Hyperparameter tuning for Keras"
+ },
+ {
+  "repo": "microsoft/nni",
+  "domains": [
+   "dl-frameworks"
+  ],
+  "subcategories": [
+   "automl-hpo"
+  ],
+  "note": "Toolkit for AutoML, NAS and model compression"
+ },
+ {
+  "repo": "scikit-learn/scikit-learn",
+  "domains": [
+   "classical-ml"
+  ],
+  "subcategories": [
+   "ml-libraries"
+  ],
+  "note": "Machine learning in Python built on NumPy and SciPy"
+ },
+ {
+  "repo": "dmlc/xgboost",
+  "domains": [
+   "classical-ml"
+  ],
+  "subcategories": [
+   "gradient-boosting-tabular"
+  ],
+  "note": "Scalable gradient boosting library"
+ },
+ {
+  "repo": "microsoft/LightGBM",
+  "domains": [
+   "classical-ml"
+  ],
+  "subcategories": [
+   "gradient-boosting-tabular"
+  ],
+  "note": "Fast gradient boosting framework based on decision trees"
+ },
+ {
+  "repo": "catboost/catboost",
+  "domains": [
+   "classical-ml"
+  ],
+  "subcategories": [
+   "gradient-boosting-tabular"
+  ],
+  "note": "Gradient boosting with native categorical feature support"
+ },
+ {
+  "repo": "PriorLabs/TabPFN",
+  "domains": [
+   "classical-ml"
+  ],
+  "subcategories": [
+   "gradient-boosting-tabular"
+  ],
+  "note": "Foundation model for small tabular datasets"
+ },
+ {
+  "repo": "mlr-org/mlr3",
+  "domains": [
+   "classical-ml"
+  ],
+  "subcategories": [
+   "ml-libraries"
+  ],
+  "note": "Object-oriented machine learning framework for R"
+ },
+ {
+  "repo": "tidymodels/tidymodels",
+  "domains": [
+   "classical-ml"
+  ],
+  "subcategories": [
+   "ml-libraries"
+  ],
+  "note": "Collection of R packages for modeling with tidyverse principles"
+ },
+ {
+  "repo": "JuliaAI/MLJ.jl",
+  "domains": [
+   "classical-ml"
+  ],
+  "subcategories": [
+   "ml-libraries"
+  ],
+  "note": "Machine learning framework for Julia"
+ },
+ {
+  "repo": "FluxML/Flux.jl",
+  "domains": [
+   "dl-frameworks"
+  ],
+  "subcategories": [
+   "dl-frameworks-core"
+  ],
+  "note": "Machine learning library for Julia"
+ },
+ {
+  "repo": "rapidsai/cuml",
+  "domains": [
+   "classical-ml"
+  ],
+  "subcategories": [
+   "ml-libraries"
+  ],
+  "note": "GPU-accelerated machine learning algorithms"
+ },
+ {
+  "repo": "facebook/prophet",
+  "domains": [
+   "classical-ml"
+  ],
+  "subcategories": [
+   "time-series-forecasting"
+  ],
+  "note": "Forecasting procedure for time series with seasonality"
+ },
+ {
+  "repo": "sktime/sktime",
+  "domains": [
+   "classical-ml"
+  ],
+  "subcategories": [
+   "time-series-forecasting"
+  ],
+  "note": "Unified framework for machine learning with time series"
+ },
+ {
+  "repo": "unit8co/darts",
+  "domains": [
+   "classical-ml"
+  ],
+  "subcategories": [
+   "time-series-forecasting"
+  ],
+  "note": "Time series forecasting and anomaly detection library"
+ },
+ {
+  "repo": "Nixtla/statsforecast",
+  "domains": [
+   "classical-ml"
+  ],
+  "subcategories": [
+   "time-series-forecasting"
+  ],
+  "note": "Fast statistical forecasting models"
+ },
+ {
+  "repo": "Nixtla/neuralforecast",
+  "domains": [
+   "classical-ml"
+  ],
+  "subcategories": [
+   "time-series-forecasting"
+  ],
+  "note": "Neural network models for time series forecasting"
+ },
+ {
+  "repo": "thuml/Time-Series-Library",
+  "domains": [
+   "classical-ml"
+  ],
+  "subcategories": [
+   "time-series-forecasting"
+  ],
+  "note": "Benchmark library of deep time series models"
+ },
+ {
+  "repo": "amazon-science/chronos-forecasting",
+  "domains": [
+   "classical-ml"
+  ],
+  "subcategories": [
+   "time-series-forecasting"
+  ],
+  "note": "Pretrained foundation models for time series forecasting"
+ },
+ {
+  "repo": "google-research/timesfm",
+  "domains": [
+   "classical-ml"
+  ],
+  "subcategories": [
+   "time-series-forecasting"
+  ],
+  "note": "TimesFM pretrained time series foundation model"
+ },
+ {
+  "repo": "microsoft/recommenders",
+  "domains": [
+   "classical-ml"
+  ],
+  "subcategories": [
+   "recommender-systems"
+  ],
+  "note": "Best practices and examples for recommendation systems"
+ },
+ {
+  "repo": "pytorch/torchrec",
+  "domains": [
+   "classical-ml"
+  ],
+  "subcategories": [
+   "recommender-systems"
+  ],
+  "note": "PyTorch domain library for large-scale recommendation"
+ },
+ {
+  "repo": "shenweichen/DeepCTR",
+  "domains": [
+   "classical-ml"
+  ],
+  "subcategories": [
+   "recommender-systems"
+  ],
+  "note": "Deep-learning-based CTR prediction models"
+ },
+ {
+  "repo": "RUCAIBox/RecBole",
+  "domains": [
+   "classical-ml"
+  ],
+  "subcategories": [
+   "recommender-systems"
+  ],
+  "note": "Unified framework for recommendation algorithms"
+ },
+ {
+  "repo": "pymc-devs/pymc",
+  "domains": [
+   "classical-ml"
+  ],
+  "subcategories": [
+   "probabilistic-causal"
+  ],
+  "note": "Probabilistic programming and Bayesian modeling in Python"
+ },
+ {
+  "repo": "pyro-ppl/pyro",
+  "domains": [
+   "classical-ml"
+  ],
+  "subcategories": [
+   "probabilistic-causal"
+  ],
+  "note": "Deep universal probabilistic programming on PyTorch"
+ },
+ {
+  "repo": "stan-dev/stan",
+  "domains": [
+   "classical-ml"
+  ],
+  "subcategories": [
+   "probabilistic-causal"
+  ],
+  "note": "Probabilistic programming language for statistical inference"
+ },
+ {
+  "repo": "py-why/dowhy",
+  "domains": [
+   "classical-ml"
+  ],
+  "subcategories": [
+   "probabilistic-causal"
+  ],
+  "note": "Library for causal inference"
+ },
+ {
+  "repo": "uber/causalml",
+  "domains": [
+   "classical-ml"
+  ],
+  "subcategories": [
+   "probabilistic-causal"
+  ],
+  "note": "Uplift modeling and causal inference with machine learning"
+ },
+ {
+  "repo": "cornellius-gp/gpytorch",
+  "domains": [
+   "classical-ml"
+  ],
+  "subcategories": [
+   "probabilistic-causal"
+  ],
+  "note": "Gaussian processes in PyTorch"
+ },
+ {
+  "repo": "yzhao062/pyod",
+  "domains": [
+   "classical-ml"
+  ],
+  "subcategories": [
+   "anomaly-detection"
+  ],
+  "note": "Python library for outlier and anomaly detection"
+ },
+ {
+  "repo": "open-edge-platform/anomalib",
+  "domains": [
+   "classical-ml"
+  ],
+  "subcategories": [
+   "anomaly-detection"
+  ],
+  "note": "Deep learning library for visual anomaly detection"
+ },
+ {
+  "repo": "pandas-dev/pandas",
+  "domains": [
+   "classical-ml"
+  ],
+  "subcategories": [
+   "feature-engineering-dataprep"
+  ],
+  "note": "Data analysis and manipulation library for Python"
+ },
+ {
+  "repo": "pola-rs/polars",
+  "domains": [
+   "classical-ml"
+  ],
+  "subcategories": [
+   "feature-engineering-dataprep"
+  ],
+  "note": "Fast DataFrame library written in Rust"
+ },
+ {
+  "repo": "feature-engine/feature_engine",
+  "domains": [
+   "classical-ml"
+  ],
+  "subcategories": [
+   "feature-engineering-dataprep"
+  ],
+  "note": "Feature engineering transformers for scikit-learn pipelines"
+ },
+ {
+  "repo": "ultralytics/ultralytics",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "detection-segmentation"
+  ],
+  "note": "YOLO models for detection, segmentation, pose and tracking"
+ },
+ {
+  "repo": "ultralytics/yolov5",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "detection-segmentation"
+  ],
+  "note": "YOLOv5 object detection in PyTorch"
+ },
+ {
+  "repo": "facebookresearch/detectron2",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "detection-segmentation"
+  ],
+  "note": "Detection and segmentation platform from Meta AI"
+ },
+ {
+  "repo": "open-mmlab/mmdetection",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "detection-segmentation"
+  ],
+  "note": "OpenMMLab detection toolbox and benchmark"
+ },
+ {
+  "repo": "facebookresearch/segment-anything",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "detection-segmentation"
+  ],
+  "note": "Segment Anything model for promptable segmentation"
+ },
+ {
+  "repo": "facebookresearch/sam2",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "detection-segmentation"
+  ],
+  "note": "Segment Anything 2 for images and videos"
+ },
+ {
+  "repo": "IDEA-Research/GroundingDINO",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "detection-segmentation"
+  ],
+  "note": "Open-set object detection grounded by text"
+ },
+ {
+  "repo": "roboflow/supervision",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "cv-libraries"
+  ],
+  "note": "Reusable computer vision utilities for detection pipelines"
+ },
+ {
+  "repo": "THU-MIG/yolov10",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "detection-segmentation"
+  ],
+  "note": "YOLOv10 real-time end-to-end object detection"
+ },
+ {
+  "repo": "WongKinYiu/yolov7",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "detection-segmentation"
+  ],
+  "note": "YOLOv7 real-time object detector"
+ },
+ {
+  "repo": "huggingface/pytorch-image-models",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "vision-backbones"
+  ],
+  "note": "Image models, scripts and pretrained weights (timm)"
+ },
+ {
+  "repo": "facebookresearch/dinov2",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "vision-backbones"
+  ],
+  "note": "Self-supervised visual features with DINOv2"
+ },
+ {
+  "repo": "google-research/vision_transformer",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "vision-backbones"
+  ],
+  "note": "Reference Vision Transformer and MLP-Mixer models"
+ },
+ {
+  "repo": "open-mmlab/mmpretrain",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "vision-backbones"
+  ],
+  "note": "OpenMMLab pretraining and image classification toolbox"
+ },
+ {
+  "repo": "open-mmlab/mmaction2",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "video-understanding"
+  ],
+  "note": "OpenMMLab video understanding toolbox"
+ },
+ {
+  "repo": "facebookresearch/pytorchvideo",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "video-understanding"
+  ],
+  "note": "Deep learning library for video understanding"
+ },
+ {
+  "repo": "nerfstudio-project/nerfstudio",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "3d-vision"
+  ],
+  "note": "Modular framework for neural radiance fields"
+ },
+ {
+  "repo": "graphdeco-inria/gaussian-splatting",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "3d-vision"
+  ],
+  "note": "Reference implementation of 3D Gaussian Splatting"
+ },
+ {
+  "repo": "isl-org/Open3D",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "3d-vision"
+  ],
+  "note": "Library for 3D data processing"
+ },
+ {
+  "repo": "facebookresearch/pytorch3d",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "3d-vision"
+  ],
+  "note": "PyTorch library for 3D deep learning"
+ },
+ {
+  "repo": "DepthAnything/Depth-Anything-V2",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "3d-vision"
+  ],
+  "note": "Monocular depth estimation foundation model"
+ },
+ {
+  "repo": "PaddlePaddle/PaddleOCR",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "ocr-document-ai"
+  ],
+  "note": "Multilingual OCR and document parsing toolkit"
+ },
+ {
+  "repo": "JaidedAI/EasyOCR",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "ocr-document-ai"
+  ],
+  "note": "Ready-to-use OCR with 80+ languages"
+ },
+ {
+  "repo": "tesseract-ocr/tesseract",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "ocr-document-ai"
+  ],
+  "note": "Open-source OCR engine"
+ },
+ {
+  "repo": "docling-project/docling",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "ocr-document-ai"
+  ],
+  "note": "Document conversion for generative AI applications"
+ },
+ {
+  "repo": "opendatalab/MinerU",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "ocr-document-ai"
+  ],
+  "note": "Converts PDFs to Markdown and JSON for LLM use"
+ },
+ {
+  "repo": "datalab-to/marker",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "ocr-document-ai"
+  ],
+  "note": "Convert PDF to Markdown quickly and accurately"
+ },
+ {
+  "repo": "Unstructured-IO/unstructured",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "ocr-document-ai"
+  ],
+  "note": "Preprocess documents for LLM ingestion"
+ },
+ {
+  "repo": "microsoft/markitdown",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "ocr-document-ai"
+  ],
+  "note": "Convert files and Office documents to Markdown"
+ },
+ {
+  "repo": "deepinsight/insightface",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "face-pose-human"
+  ],
+  "note": "2D and 3D face analysis toolkit"
+ },
+ {
+  "repo": "CMU-Perceptual-Computing-Lab/openpose",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "face-pose-human"
+  ],
+  "note": "Real-time multi-person keypoint detection"
+ },
+ {
+  "repo": "ageitgey/face_recognition",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "face-pose-human"
+  ],
+  "note": "Face recognition library for Python"
+ },
+ {
+  "repo": "opencv/opencv",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "cv-libraries"
+  ],
+  "note": "Open Source Computer Vision Library"
+ },
+ {
+  "repo": "kornia/kornia",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "cv-libraries"
+  ],
+  "note": "Differentiable computer vision library for PyTorch"
+ },
+ {
+  "repo": "albumentations-team/albumentations",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "cv-libraries"
+  ],
+  "note": "Fast image augmentation library"
+ },
+ {
+  "repo": "CompVis/stable-diffusion",
+  "domains": [
+   "generative-media"
+  ],
+  "subcategories": [
+   "image-diffusion-models"
+  ],
+  "note": "Latent text-to-image diffusion model"
+ },
+ {
+  "repo": "Stability-AI/generative-models",
+  "domains": [
+   "generative-media"
+  ],
+  "subcategories": [
+   "image-diffusion-models"
+  ],
+  "note": "Generative models from Stability AI, including SDXL"
+ },
+ {
+  "repo": "black-forest-labs/flux",
+  "domains": [
+   "generative-media"
+  ],
+  "subcategories": [
+   "image-diffusion-models"
+  ],
+  "note": "Inference code for FLUX image models"
+ },
+ {
+  "repo": "huggingface/diffusers",
+  "domains": [
+   "generative-media"
+  ],
+  "subcategories": [
+   "image-diffusion-models"
+  ],
+  "note": "Library for pretrained diffusion models for image, video and audio"
+ },
+ {
+  "repo": "openai/guided-diffusion",
+  "domains": [
+   "generative-media"
+  ],
+  "subcategories": [
+   "image-diffusion-models"
+  ],
+  "note": "Diffusion models with classifier guidance"
+ },
+ {
+  "repo": "comfyanonymous/ComfyUI",
+  "domains": [
+   "generative-media"
+  ],
+  "subcategories": [
+   "image-gen-uis-workflows"
+  ],
+  "note": "Node-based GUI and backend for diffusion models"
+ },
+ {
+  "repo": "AUTOMATIC1111/stable-diffusion-webui",
+  "domains": [
+   "generative-media"
+  ],
+  "subcategories": [
+   "image-gen-uis-workflows"
+  ],
+  "note": "Web UI for Stable Diffusion"
+ },
+ {
+  "repo": "lllyasviel/Fooocus",
+  "domains": [
+   "generative-media"
+  ],
+  "subcategories": [
+   "image-gen-uis-workflows"
+  ],
+  "note": "Simplified image generation software built on SDXL"
+ },
+ {
+  "repo": "invoke-ai/InvokeAI",
+  "domains": [
+   "generative-media"
+  ],
+  "subcategories": [
+   "image-gen-uis-workflows"
+  ],
+  "note": "Creative engine and UI for Stable Diffusion models"
+ },
+ {
+  "repo": "ltdrdata/ComfyUI-Manager",
+  "domains": [
+   "generative-media"
+  ],
+  "subcategories": [
+   "image-gen-uis-workflows"
+  ],
+  "note": "Extension manager for ComfyUI custom nodes"
+ },
+ {
+  "repo": "lllyasviel/ControlNet",
+  "domains": [
+   "generative-media"
+  ],
+  "subcategories": [
+   "image-editing-control"
+  ],
+  "note": "Adding spatial conditioning controls to diffusion models"
+ },
+ {
+  "repo": "tencent-ailab/IP-Adapter",
+  "domains": [
+   "generative-media"
+  ],
+  "subcategories": [
+   "image-editing-control"
+  ],
+  "note": "Image prompt adapter for text-to-image diffusion models"
+ },
+ {
+  "repo": "TencentARC/GFPGAN",
+  "domains": [
+   "generative-media"
+  ],
+  "subcategories": [
+   "image-editing-control"
+  ],
+  "note": "Blind face restoration with generative priors"
+ },
+ {
+  "repo": "xinntao/Real-ESRGAN",
+  "domains": [
+   "generative-media"
+  ],
+  "subcategories": [
+   "image-editing-control"
+  ],
+  "note": "Practical image and video super-resolution"
+ },
+ {
+  "repo": "Wan-Video/Wan2.1",
+  "domains": [
+   "generative-media"
+  ],
+  "subcategories": [
+   "video-generation"
+  ],
+  "note": "Open video generation foundation models"
+ },
+ {
+  "repo": "hpcaitech/Open-Sora",
+  "domains": [
+   "generative-media"
+  ],
+  "subcategories": [
+   "video-generation"
+  ],
+  "note": "Open-source video generation model and training code"
+ },
+ {
+  "repo": "Tencent-Hunyuan/HunyuanVideo",
+  "domains": [
+   "generative-media"
+  ],
+  "subcategories": [
+   "video-generation"
+  ],
+  "note": "Large video generation model from Tencent"
+ },
+ {
+  "repo": "guoyww/AnimateDiff",
+  "domains": [
+   "generative-media"
+  ],
+  "subcategories": [
+   "video-generation"
+  ],
+  "note": "Animate personalized text-to-image models without tuning"
+ },
+ {
+  "repo": "Lightricks/LTX-Video",
+  "domains": [
+   "generative-media"
+  ],
+  "subcategories": [
+   "video-generation"
+  ],
+  "note": "Real-time DiT-based video generation model"
+ },
+ {
+  "repo": "Tencent-Hunyuan/Hunyuan3D-2",
+  "domains": [
+   "generative-media"
+  ],
+  "subcategories": [
+   "3d-avatar-generation"
+  ],
+  "note": "High-resolution 3D asset generation"
+ },
+ {
+  "repo": "OpenTalker/SadTalker",
+  "domains": [
+   "generative-media"
+  ],
+  "subcategories": [
+   "3d-avatar-generation"
+  ],
+  "note": "Audio-driven single-image talking face animation"
+ },
+ {
+  "repo": "deepfakes/faceswap",
+  "domains": [
+   "generative-media"
+  ],
+  "subcategories": [
+   "3d-avatar-generation"
+  ],
+  "note": "Deep learning face swapping software"
+ },
+ {
+  "repo": "openai/whisper",
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "speech-recognition"
+  ],
+  "note": "Robust speech recognition via large-scale weak supervision"
+ },
+ {
+  "repo": "SYSTRAN/faster-whisper",
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "speech-recognition"
+  ],
+  "note": "Faster Whisper transcription with CTranslate2"
+ },
+ {
+  "repo": "m-bain/whisperX",
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "speech-recognition"
+  ],
+  "note": "Whisper with word-level timestamps and diarization"
+ },
+ {
+  "repo": "k2-fsa/sherpa-onnx",
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "speech-recognition"
+  ],
+  "note": "Offline speech recognition and synthesis with ONNX Runtime"
+ },
+ {
+  "repo": "modelscope/FunASR",
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "speech-recognition"
+  ],
+  "note": "Speech recognition toolkit from Alibaba DAMO Academy"
+ },
+ {
+  "repo": "espnet/espnet",
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "speech-recognition"
+  ],
+  "note": "End-to-end speech processing toolkit"
+ },
+ {
+  "repo": "speechbrain/speechbrain",
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "speech-recognition"
+  ],
+  "note": "PyTorch toolkit for conversational AI and speech"
+ },
+ {
+  "repo": "NVIDIA/NeMo",
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "speech-recognition"
+  ],
+  "note": "Framework for speech, LLM and multimodal models"
+ },
+ {
+  "repo": "pyannote/pyannote-audio",
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "audio-processing"
+  ],
+  "note": "Neural speaker diarization toolkit"
+ },
+ {
+  "repo": "coqui-ai/TTS",
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "tts-voice-cloning"
+  ],
+  "note": "Deep learning toolkit for text-to-speech"
+ },
+ {
+  "repo": "2noise/ChatTTS",
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "tts-voice-cloning"
+  ],
+  "note": "Generative speech model for daily dialogue"
+ },
+ {
+  "repo": "RVC-Boss/GPT-SoVITS",
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "tts-voice-cloning"
+  ],
+  "note": "Few-shot voice cloning and TTS WebUI"
+ },
+ {
+  "repo": "FunAudioLLM/CosyVoice",
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "tts-voice-cloning"
+  ],
+  "note": "Multilingual speech generation model"
+ },
+ {
+  "repo": "myshell-ai/OpenVoice",
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "tts-voice-cloning"
+  ],
+  "note": "Instant voice cloning"
+ },
+ {
+  "repo": "fishaudio/fish-speech",
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "tts-voice-cloning"
+  ],
+  "note": "Multilingual text-to-speech model"
+ },
+ {
+  "repo": "hexgrad/kokoro",
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "tts-voice-cloning"
+  ],
+  "note": "Small open-weight text-to-speech model"
+ },
+ {
+  "repo": "suno-ai/bark",
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "tts-voice-cloning"
+  ],
+  "note": "Transformer-based text-to-audio model"
+ },
+ {
+  "repo": "RVC-Project/Retrieval-based-Voice-Conversion-WebUI",
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "tts-voice-cloning"
+  ],
+  "note": "Retrieval-based voice conversion WebUI"
+ },
+ {
+  "repo": "facebookresearch/audiocraft",
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "music-audio-generation"
+  ],
+  "note": "Audio generation library including MusicGen"
+ },
+ {
+  "repo": "facebookresearch/demucs",
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "music-audio-generation"
+  ],
+  "note": "Music source separation"
+ },
+ {
+  "repo": "pipecat-ai/pipecat",
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "voice-agents-realtime"
+  ],
+  "note": "Framework for voice and multimodal conversational agents"
+ },
+ {
+  "repo": "livekit/agents",
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "voice-agents-realtime"
+  ],
+  "note": "Framework for realtime voice AI agents"
+ },
+ {
+  "repo": "librosa/librosa",
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "audio-processing"
+  ],
+  "note": "Python library for audio and music analysis"
+ },
+ {
+  "repo": "pytorch/audio",
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "audio-processing"
+  ],
+  "note": "Audio and signal processing library for PyTorch"
+ },
+ {
+  "repo": "explosion/spaCy",
+  "domains": [
+   "nlp"
+  ],
+  "subcategories": [
+   "nlp-toolkits"
+  ],
+  "note": "Industrial-strength natural language processing"
+ },
+ {
+  "repo": "nltk/nltk",
+  "domains": [
+   "nlp"
+  ],
+  "subcategories": [
+   "nlp-toolkits"
+  ],
+  "note": "Natural Language Toolkit for Python"
+ },
+ {
+  "repo": "stanfordnlp/stanza",
+  "domains": [
+   "nlp"
+  ],
+  "subcategories": [
+   "nlp-toolkits"
+  ],
+  "note": "Stanford NLP library for many human languages"
+ },
+ {
+  "repo": "flairNLP/flair",
+  "domains": [
+   "nlp"
+  ],
+  "subcategories": [
+   "text-classification-ner"
+  ],
+  "note": "Framework for state-of-the-art NLP"
+ },
+ {
+  "repo": "piskvorky/gensim",
+  "domains": [
+   "nlp"
+  ],
+  "subcategories": [
+   "nlp-toolkits"
+  ],
+  "note": "Topic modeling and document similarity"
+ },
+ {
+  "repo": "fxsjy/jieba",
+  "domains": [
+   "nlp"
+  ],
+  "subcategories": [
+   "nlp-toolkits"
+  ],
+  "note": "Chinese word segmentation"
+ },
+ {
+  "repo": "hankcs/HanLP",
+  "domains": [
+   "nlp"
+  ],
+  "subcategories": [
+   "nlp-toolkits"
+  ],
+  "note": "Multilingual NLP toolkit for production"
+ },
+ {
+  "repo": "MaartenGr/BERTopic",
+  "domains": [
+   "nlp"
+  ],
+  "subcategories": [
+   "text-classification-ner"
+  ],
+  "note": "Topic modeling with transformers and c-TF-IDF"
+ },
+ {
+  "repo": "google-research/bert",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "pretraining-architectures"
+  ],
+  "note": "TensorFlow code and pretrained BERT models"
+ },
+ {
+  "repo": "facebookresearch/fairseq",
+  "domains": [
+   "nlp"
+  ],
+  "subcategories": [
+   "machine-translation"
+  ],
+  "note": "Sequence modeling toolkit for translation and language modeling"
+ },
+ {
+  "repo": "OpenNMT/OpenNMT-py",
+  "domains": [
+   "nlp"
+  ],
+  "subcategories": [
+   "machine-translation"
+  ],
+  "note": "Open-source neural machine translation in PyTorch"
+ },
+ {
+  "repo": "argosopentech/argos-translate",
+  "domains": [
+   "nlp"
+  ],
+  "subcategories": [
+   "machine-translation"
+  ],
+  "note": "Offline open-source translation library"
+ },
+ {
+  "repo": "LibreTranslate/LibreTranslate",
+  "domains": [
+   "nlp"
+  ],
+  "subcategories": [
+   "machine-translation"
+  ],
+  "note": "Self-hosted machine translation API"
+ },
+ {
+  "repo": "urchade/GLiNER",
+  "domains": [
+   "nlp"
+  ],
+  "subcategories": [
+   "information-extraction-kg"
+  ],
+  "note": "Generalist named entity recognition model"
+ },
+ {
+  "repo": "google/langextract",
+  "domains": [
+   "nlp"
+  ],
+  "subcategories": [
+   "information-extraction-kg"
+  ],
+  "note": "Extract structured information from text with LLMs"
+ },
+ {
+  "repo": "openai/baselines",
+  "domains": [
+   "rl-robotics"
+  ],
+  "subcategories": [
+   "rl-algorithms"
+  ],
+  "note": "Reference implementations of reinforcement learning algorithms"
+ },
+ {
+  "repo": "DLR-RM/stable-baselines3",
+  "domains": [
+   "rl-robotics"
+  ],
+  "subcategories": [
+   "rl-algorithms"
+  ],
+  "note": "Reliable PyTorch implementations of RL algorithms"
+ },
+ {
+  "repo": "vwxyzjn/cleanrl",
+  "domains": [
+   "rl-robotics"
+  ],
+  "subcategories": [
+   "rl-algorithms"
+  ],
+  "note": "Single-file implementations of deep RL algorithms"
+ },
+ {
+  "repo": "thu-ml/tianshou",
+  "domains": [
+   "rl-robotics"
+  ],
+  "subcategories": [
+   "rl-algorithms"
+  ],
+  "note": "Modular PyTorch reinforcement learning library"
+ },
+ {
+  "repo": "ray-project/ray",
+  "domains": [
+   "mlops-data"
+  ],
+  "subcategories": [
+   "ml-pipelines-orchestration"
+  ],
+  "note": "Distributed compute engine for AI workloads, including RLlib"
+ },
+ {
+  "repo": "google-deepmind/mujoco",
+  "domains": [
+   "rl-robotics"
+  ],
+  "subcategories": [
+   "rl-environments-sims"
+  ],
+  "note": "Physics engine for robotics and RL research"
+ },
+ {
+  "repo": "Farama-Foundation/Gymnasium",
+  "domains": [
+   "rl-robotics"
+  ],
+  "subcategories": [
+   "rl-environments-sims"
+  ],
+  "note": "Standard API for reinforcement learning environments"
+ },
+ {
+  "repo": "Farama-Foundation/PettingZoo",
+  "domains": [
+   "rl-robotics"
+  ],
+  "subcategories": [
+   "rl-environments-sims"
+  ],
+  "note": "Multi-agent reinforcement learning environments"
+ },
+ {
+  "repo": "google-deepmind/open_spiel",
+  "domains": [
+   "rl-robotics"
+  ],
+  "subcategories": [
+   "game-ai-multiagent"
+  ],
+  "note": "Environments and algorithms for RL and search in games"
+ },
+ {
+  "repo": "isaac-sim/IsaacLab",
+  "domains": [
+   "rl-robotics"
+  ],
+  "subcategories": [
+   "rl-environments-sims"
+  ],
+  "note": "Robot learning framework on NVIDIA Isaac Sim"
+ },
+ {
+  "repo": "Genesis-Embodied-AI/Genesis",
+  "domains": [
+   "rl-robotics"
+  ],
+  "subcategories": [
+   "rl-environments-sims"
+  ],
+  "note": "Physics simulation platform for embodied AI"
+ },
+ {
+  "repo": "huggingface/lerobot",
+  "domains": [
+   "rl-robotics"
+  ],
+  "subcategories": [
+   "robot-learning-vla"
+  ],
+  "note": "Models, datasets and tools for real-world robot learning"
+ },
+ {
+  "repo": "openvla/openvla",
+  "domains": [
+   "rl-robotics"
+  ],
+  "subcategories": [
+   "robot-learning-vla"
+  ],
+  "note": "Open-source vision-language-action model for robot manipulation"
+ },
+ {
+  "repo": "Physical-Intelligence/openpi",
+  "domains": [
+   "rl-robotics"
+  ],
+  "subcategories": [
+   "robot-learning-vla"
+  ],
+  "note": "Open models from Physical Intelligence for robot control"
+ },
+ {
+  "repo": "real-stanford/diffusion_policy",
+  "domains": [
+   "rl-robotics"
+  ],
+  "subcategories": [
+   "robot-learning-vla"
+  ],
+  "note": "Visuomotor policy learning via action diffusion"
+ },
+ {
+  "repo": "commaai/openpilot",
+  "domains": [
+   "rl-robotics"
+  ],
+  "subcategories": [
+   "autonomous-driving"
+  ],
+  "note": "Open-source driver assistance system"
+ },
+ {
+  "repo": "ApolloAuto/apollo",
+  "domains": [
+   "rl-robotics"
+  ],
+  "subcategories": [
+   "autonomous-driving"
+  ],
+  "note": "Autonomous driving platform from Baidu"
+ },
+ {
+  "repo": "carla-simulator/carla",
+  "domains": [
+   "rl-robotics"
+  ],
+  "subcategories": [
+   "autonomous-driving"
+  ],
+  "note": "Open-source simulator for autonomous driving research"
+ },
+ {
+  "repo": "OpenDriveLab/UniAD",
+  "domains": [
+   "rl-robotics"
+  ],
+  "subcategories": [
+   "autonomous-driving"
+  ],
+  "note": "Planning-oriented end-to-end autonomous driving"
+ },
+ {
+  "repo": "leela-zero/leela-zero",
+  "domains": [
+   "rl-robotics"
+  ],
+  "subcategories": [
+   "game-ai-multiagent"
+  ],
+  "note": "Go engine reproducing AlphaGo Zero"
+ },
+ {
+  "repo": "LeelaChessZero/lc0",
+  "domains": [
+   "rl-robotics"
+  ],
+  "subcategories": [
+   "game-ai-multiagent"
+  ],
+  "note": "Neural-network-based chess engine"
+ },
+ {
+  "repo": "mlflow/mlflow",
+  "domains": [
+   "mlops-data"
+  ],
+  "subcategories": [
+   "experiment-tracking"
+  ],
+  "note": "Platform for the machine learning and GenAI lifecycle"
+ },
+ {
+  "repo": "wandb/wandb",
+  "domains": [
+   "mlops-data"
+  ],
+  "subcategories": [
+   "experiment-tracking"
+  ],
+  "note": "Experiment tracking and model management client"
+ },
+ {
+  "repo": "aimhubio/aim",
+  "domains": [
+   "mlops-data"
+  ],
+  "subcategories": [
+   "experiment-tracking"
+  ],
+  "note": "Open-source experiment tracker for ML runs"
+ },
+ {
+  "repo": "tensorflow/tensorboard",
+  "domains": [
+   "mlops-data"
+  ],
+  "subcategories": [
+   "experiment-tracking"
+  ],
+  "note": "Visualization toolkit for ML experiments"
+ },
+ {
+  "repo": "bentoml/BentoML",
+  "domains": [
+   "mlops-data"
+  ],
+  "subcategories": [
+   "model-serving-deployment"
+  ],
+  "note": "Framework for serving AI models as APIs"
+ },
+ {
+  "repo": "triton-inference-server/server",
+  "domains": [
+   "mlops-data"
+  ],
+  "subcategories": [
+   "model-serving-deployment"
+  ],
+  "note": "Optimized inference serving for many frameworks"
+ },
+ {
+  "repo": "kserve/kserve",
+  "domains": [
+   "mlops-data"
+  ],
+  "subcategories": [
+   "model-serving-deployment"
+  ],
+  "note": "Standardized model inference on Kubernetes"
+ },
+ {
+  "repo": "pytorch/serve",
+  "domains": [
+   "mlops-data"
+  ],
+  "subcategories": [
+   "model-serving-deployment"
+  ],
+  "note": "Serving and scaling PyTorch models"
+ },
+ {
+  "repo": "gradio-app/gradio",
+  "domains": [
+   "mlops-data"
+  ],
+  "subcategories": [
+   "model-serving-deployment"
+  ],
+  "note": "Build and share machine learning web demos in Python"
+ },
+ {
+  "repo": "streamlit/streamlit",
+  "domains": [
+   "mlops-data"
+  ],
+  "subcategories": [
+   "model-serving-deployment"
+  ],
+  "note": "Turn data scripts into shareable web apps"
+ },
+ {
+  "repo": "kubeflow/kubeflow",
+  "domains": [
+   "mlops-data"
+  ],
+  "subcategories": [
+   "ml-pipelines-orchestration"
+  ],
+  "note": "Machine learning toolkit for Kubernetes"
+ },
+ {
+  "repo": "zenml-io/zenml",
+  "domains": [
+   "mlops-data"
+  ],
+  "subcategories": [
+   "ml-pipelines-orchestration"
+  ],
+  "note": "MLOps framework for portable ML pipelines"
+ },
+ {
+  "repo": "Netflix/metaflow",
+  "domains": [
+   "mlops-data"
+  ],
+  "subcategories": [
+   "ml-pipelines-orchestration"
+  ],
+  "note": "Framework for real-life ML and AI systems"
+ },
+ {
+  "repo": "skypilot-org/skypilot",
+  "domains": [
+   "mlops-data"
+  ],
+  "subcategories": [
+   "ml-pipelines-orchestration"
+  ],
+  "note": "Run AI workloads on any cloud or Kubernetes"
+ },
+ {
+  "repo": "milvus-io/milvus",
+  "domains": [
+   "mlops-data"
+  ],
+  "subcategories": [
+   "vector-databases"
+  ],
+  "note": "Cloud-native vector database"
+ },
+ {
+  "repo": "qdrant/qdrant",
+  "domains": [
+   "mlops-data"
+  ],
+  "subcategories": [
+   "vector-databases"
+  ],
+  "note": "Vector search engine and database"
+ },
+ {
+  "repo": "weaviate/weaviate",
+  "domains": [
+   "mlops-data"
+  ],
+  "subcategories": [
+   "vector-databases"
+  ],
+  "note": "Open-source vector database"
+ },
+ {
+  "repo": "chroma-core/chroma",
+  "domains": [
+   "mlops-data"
+  ],
+  "subcategories": [
+   "vector-databases"
+  ],
+  "note": "Open-source embedding database for AI apps"
+ },
+ {
+  "repo": "lancedb/lancedb",
+  "domains": [
+   "mlops-data"
+  ],
+  "subcategories": [
+   "vector-databases"
+  ],
+  "note": "Embedded multimodal vector database"
+ },
+ {
+  "repo": "pgvector/pgvector",
+  "domains": [
+   "mlops-data"
+  ],
+  "subcategories": [
+   "vector-databases"
+  ],
+  "note": "Vector similarity search for Postgres"
+ },
+ {
+  "repo": "HumanSignal/label-studio",
+  "domains": [
+   "mlops-data"
+  ],
+  "subcategories": [
+   "data-labeling"
+  ],
+  "note": "Multi-type data labeling and annotation tool"
+ },
+ {
+  "repo": "cvat-ai/cvat",
+  "domains": [
+   "mlops-data"
+  ],
+  "subcategories": [
+   "data-labeling"
+  ],
+  "note": "Annotation tool for images, video and 3D"
+ },
+ {
+  "repo": "voxel51/fiftyone",
+  "domains": [
+   "mlops-data"
+  ],
+  "subcategories": [
+   "data-labeling"
+  ],
+  "note": "Tool for curating and visualizing visual datasets"
+ },
+ {
+  "repo": "argilla-io/argilla",
+  "domains": [
+   "mlops-data"
+  ],
+  "subcategories": [
+   "data-labeling"
+  ],
+  "note": "Collaboration tool for building AI datasets"
+ },
+ {
+  "repo": "iterative/dvc",
+  "domains": [
+   "mlops-data"
+  ],
+  "subcategories": [
+   "feature-stores-versioning"
+  ],
+  "note": "Data and model version control"
+ },
+ {
+  "repo": "feast-dev/feast",
+  "domains": [
+   "mlops-data"
+  ],
+  "subcategories": [
+   "feature-stores-versioning"
+  ],
+  "note": "Open-source feature store for ML"
+ },
+ {
+  "repo": "langfuse/langfuse",
+  "domains": [
+   "mlops-data"
+  ],
+  "subcategories": [
+   "llm-observability"
+  ],
+  "note": "Open-source LLM engineering platform with tracing and evals"
+ },
+ {
+  "repo": "Arize-ai/phoenix",
+  "domains": [
+   "mlops-data"
+  ],
+  "subcategories": [
+   "llm-observability"
+  ],
+  "note": "AI observability and evaluation"
+ },
+ {
+  "repo": "comet-ml/opik",
+  "domains": [
+   "mlops-data"
+  ],
+  "subcategories": [
+   "llm-observability"
+  ],
+  "note": "Debug, evaluate and monitor LLM applications"
+ },
+ {
+  "repo": "evidentlyai/evidently",
+  "domains": [
+   "mlops-data"
+  ],
+  "subcategories": [
+   "llm-observability"
+  ],
+  "note": "Evaluate, test and monitor ML and LLM systems"
+ },
+ {
+  "repo": "EleutherAI/lm-evaluation-harness",
+  "domains": [
+   "evaluation-safety"
+  ],
+  "subcategories": [
+   "benchmarks-evals"
+  ],
+  "note": "Framework for few-shot evaluation of language models"
+ },
+ {
+  "repo": "openai/evals",
+  "domains": [
+   "evaluation-safety"
+  ],
+  "subcategories": [
+   "benchmarks-evals"
+  ],
+  "note": "Framework and registry for evaluating LLMs"
+ },
+ {
+  "repo": "open-compass/opencompass",
+  "domains": [
+   "evaluation-safety"
+  ],
+  "subcategories": [
+   "benchmarks-evals"
+  ],
+  "note": "LLM evaluation platform with many benchmarks"
+ },
+ {
+  "repo": "stanford-crfm/helm",
+  "domains": [
+   "evaluation-safety"
+  ],
+  "subcategories": [
+   "benchmarks-evals"
+  ],
+  "note": "Holistic Evaluation of Language Models"
+ },
+ {
+  "repo": "lm-sys/FastChat",
+  "domains": [
+   "evaluation-safety"
+  ],
+  "subcategories": [
+   "benchmarks-evals"
+  ],
+  "note": "Training, serving and evaluating chatbots, home of Chatbot Arena"
+ },
+ {
+  "repo": "SWE-bench/SWE-bench",
+  "domains": [
+   "evaluation-safety"
+  ],
+  "subcategories": [
+   "benchmarks-evals"
+  ],
+  "note": "Benchmark of real GitHub issues for coding models"
+ },
+ {
+  "repo": "explodinggradients/ragas",
+  "domains": [
+   "evaluation-safety"
+  ],
+  "subcategories": [
+   "benchmarks-evals"
+  ],
+  "note": "Evaluation framework for RAG pipelines"
+ },
+ {
+  "repo": "confident-ai/deepeval",
+  "domains": [
+   "evaluation-safety"
+  ],
+  "subcategories": [
+   "benchmarks-evals"
+  ],
+  "note": "Unit-test-style evaluation for LLM applications"
+ },
+ {
+  "repo": "promptfoo/promptfoo",
+  "domains": [
+   "evaluation-safety"
+  ],
+  "subcategories": [
+   "llm-security-redteam"
+  ],
+  "note": "Testing and red-teaming for prompts and LLM apps"
+ },
+ {
+  "repo": "shap/shap",
+  "domains": [
+   "evaluation-safety"
+  ],
+  "subcategories": [
+   "interpretability-xai"
+  ],
+  "note": "Game-theoretic explanations of model output"
+ },
+ {
+  "repo": "marcotcr/lime",
+  "domains": [
+   "evaluation-safety"
+  ],
+  "subcategories": [
+   "interpretability-xai"
+  ],
+  "note": "Local interpretable model-agnostic explanations"
+ },
+ {
+  "repo": "pytorch/captum",
+  "domains": [
+   "evaluation-safety"
+  ],
+  "subcategories": [
+   "interpretability-xai"
+  ],
+  "note": "Model interpretability for PyTorch"
+ },
+ {
+  "repo": "interpretml/interpret",
+  "domains": [
+   "evaluation-safety"
+  ],
+  "subcategories": [
+   "interpretability-xai"
+  ],
+  "note": "Fit interpretable models and explain black-box models"
+ },
+ {
+  "repo": "TransformerLensOrg/TransformerLens",
+  "domains": [
+   "evaluation-safety"
+  ],
+  "subcategories": [
+   "interpretability-xai"
+  ],
+  "note": "Library for mechanistic interpretability of GPT-style models"
+ },
+ {
+  "repo": "NVIDIA-NeMo/Guardrails",
+  "domains": [
+   "evaluation-safety"
+  ],
+  "subcategories": [
+   "alignment-safety"
+  ],
+  "note": "Programmable guardrails for LLM conversational systems"
+ },
+ {
+  "repo": "meta-llama/PurpleLlama",
+  "domains": [
+   "evaluation-safety"
+  ],
+  "subcategories": [
+   "alignment-safety"
+  ],
+  "note": "Tools to assess and improve LLM security"
+ },
+ {
+  "repo": "NVIDIA/garak",
+  "domains": [
+   "evaluation-safety"
+  ],
+  "subcategories": [
+   "llm-security-redteam"
+  ],
+  "note": "LLM vulnerability scanner"
+ },
+ {
+  "repo": "Azure/PyRIT",
+  "domains": [
+   "evaluation-safety"
+  ],
+  "subcategories": [
+   "llm-security-redteam"
+  ],
+  "note": "Python risk identification toolkit for generative AI"
+ },
+ {
+  "repo": "protectai/llm-guard",
+  "domains": [
+   "evaluation-safety"
+  ],
+  "subcategories": [
+   "llm-security-redteam"
+  ],
+  "note": "Security toolkit for LLM interactions"
+ },
+ {
+  "repo": "fairlearn/fairlearn",
+  "domains": [
+   "evaluation-safety"
+  ],
+  "subcategories": [
+   "fairness-privacy"
+  ],
+  "note": "Assess and improve fairness of ML models"
+ },
+ {
+  "repo": "Trusted-AI/AIF360",
+  "domains": [
+   "evaluation-safety"
+  ],
+  "subcategories": [
+   "fairness-privacy"
+  ],
+  "note": "Toolkit for detecting and mitigating bias in ML"
+ },
+ {
+  "repo": "pytorch/opacus",
+  "domains": [
+   "evaluation-safety"
+  ],
+  "subcategories": [
+   "fairness-privacy"
+  ],
+  "note": "Training PyTorch models with differential privacy"
+ },
+ {
+  "repo": "OpenMined/PySyft",
+  "domains": [
+   "evaluation-safety"
+  ],
+  "subcategories": [
+   "fairness-privacy"
+  ],
+  "note": "Privacy-preserving data science and federated learning"
+ },
+ {
+  "repo": "flwrlabs/flower",
+  "domains": [
+   "evaluation-safety"
+  ],
+  "subcategories": [
+   "fairness-privacy"
+  ],
+  "note": "Framework for federated learning"
+ },
+ {
+  "repo": "Trusted-AI/adversarial-robustness-toolbox",
+  "domains": [
+   "evaluation-safety"
+  ],
+  "subcategories": [
+   "adversarial-robustness"
+  ],
+  "note": "Library for ML security: evasion, poisoning, extraction"
+ },
+ {
+  "repo": "QData/TextAttack",
+  "domains": [
+   "evaluation-safety"
+  ],
+  "subcategories": [
+   "adversarial-robustness"
+  ],
+  "note": "Framework for adversarial attacks on NLP models"
+ },
+ {
+  "repo": "cleverhans-lab/cleverhans",
+  "domains": [
+   "evaluation-safety"
+  ],
+  "subcategories": [
+   "adversarial-robustness"
+  ],
+  "note": "Adversarial example library for benchmarking robustness"
+ },
+ {
+  "repo": "allenai/dolma",
+  "domains": [
+   "datasets-data"
+  ],
+  "subcategories": [
+   "pretraining-corpora"
+  ],
+  "note": "Open pretraining corpus and toolkit"
+ },
+ {
+  "repo": "huggingface/datatrove",
+  "domains": [
+   "datasets-data"
+  ],
+  "subcategories": [
+   "pretraining-corpora"
+  ],
+  "note": "Large-scale text data processing pipelines"
+ },
+ {
+  "repo": "togethercomputer/RedPajama-Data",
+  "domains": [
+   "datasets-data"
+  ],
+  "subcategories": [
+   "pretraining-corpora"
+  ],
+  "note": "Code to prepare the RedPajama pretraining dataset"
+ },
+ {
+  "repo": "tatsu-lab/stanford_alpaca",
+  "domains": [
+   "datasets-data"
+  ],
+  "subcategories": [
+   "instruction-preference-data"
+  ],
+  "note": "Instruction-following LLaMA model and data"
+ },
+ {
+  "repo": "LAION-AI/Open-Assistant",
+  "domains": [
+   "datasets-data"
+  ],
+  "subcategories": [
+   "instruction-preference-data"
+  ],
+  "note": "Open Assistant conversational data and models"
+ },
+ {
+  "repo": "cocodataset/cocoapi",
+  "domains": [
+   "datasets-data"
+  ],
+  "subcategories": [
+   "vision-multimodal-datasets"
+  ],
+  "note": "API for the COCO detection and captioning dataset"
+ },
+ {
+  "repo": "LAION-AI/laion-datasets",
+  "domains": [
+   "datasets-data"
+  ],
+  "subcategories": [
+   "vision-multimodal-datasets"
+  ],
+  "note": "Descriptions of LAION image-text datasets"
+ },
+ {
+  "repo": "argilla-io/distilabel",
+  "domains": [
+   "datasets-data"
+  ],
+  "subcategories": [
+   "synthetic-data-generation"
+  ],
+  "note": "Framework for synthetic data and AI feedback"
+ },
+ {
+  "repo": "meta-llama/synthetic-data-kit",
+  "domains": [
+   "datasets-data"
+  ],
+  "subcategories": [
+   "synthetic-data-generation"
+  ],
+  "note": "Tool to generate fine-tuning datasets from documents"
+ },
+ {
+  "repo": "unclecode/crawl4ai",
+  "domains": [
+   "datasets-data"
+  ],
+  "subcategories": [
+   "data-collection-tools"
+  ],
+  "note": "LLM-friendly web crawler and scraper"
+ },
+ {
+  "repo": "mendableai/firecrawl",
+  "domains": [
+   "datasets-data"
+  ],
+  "subcategories": [
+   "data-collection-tools"
+  ],
+  "note": "Turn websites into LLM-ready markdown or data"
+ },
+ {
+  "repo": "pyg-team/pytorch_geometric",
+  "domains": [
+   "graph-science-ml"
+  ],
+  "subcategories": [
+   "graph-neural-networks"
+  ],
+  "note": "Graph neural network library for PyTorch"
+ },
+ {
+  "repo": "dmlc/dgl",
+  "domains": [
+   "graph-science-ml"
+  ],
+  "subcategories": [
+   "graph-neural-networks"
+  ],
+  "note": "Deep Graph Library for graph neural networks"
+ },
+ {
+  "repo": "snap-stanford/ogb",
+  "domains": [
+   "graph-science-ml"
+  ],
+  "subcategories": [
+   "graph-neural-networks"
+  ],
+  "note": "Open Graph Benchmark datasets and evaluators"
+ },
+ {
+  "repo": "google-deepmind/graphcast",
+  "domains": [
+   "graph-science-ml"
+  ],
+  "subcategories": [
+   "scientific-ml"
+  ],
+  "note": "Graph neural network weather forecasting"
+ },
+ {
+  "repo": "NVIDIA/physicsnemo",
+  "domains": [
+   "graph-science-ml"
+  ],
+  "subcategories": [
+   "scientific-ml"
+  ],
+  "note": "Framework for physics-ML models"
+ },
+ {
+  "repo": "lululxvi/deepxde",
+  "domains": [
+   "graph-science-ml"
+  ],
+  "subcategories": [
+   "scientific-ml"
+  ],
+  "note": "Library for physics-informed neural networks"
+ },
+ {
+  "repo": "neuraloperator/neuraloperator",
+  "domains": [
+   "graph-science-ml"
+  ],
+  "subcategories": [
+   "scientific-ml"
+  ],
+  "note": "Learning operators with neural operators such as FNO"
+ },
+ {
+  "repo": "google-deepmind/alphafold",
+  "domains": [
+   "graph-science-ml"
+  ],
+  "subcategories": [
+   "ai-for-science-domains"
+  ],
+  "note": "AlphaFold protein structure prediction"
+ },
+ {
+  "repo": "deepmodeling/deepmd-kit",
+  "domains": [
+   "graph-science-ml"
+  ],
+  "subcategories": [
+   "ai-for-science-domains"
+  ],
+  "note": "Deep learning interatomic potentials and force fields"
+ },
+ {
+  "repo": "ACEsuit/mace",
+  "domains": [
+   "graph-science-ml"
+  ],
+  "subcategories": [
+   "ai-for-science-domains"
+  ],
+  "note": "Equivariant message passing interatomic potentials"
+ },
+ {
+  "repo": "d2l-ai/d2l-en",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "courses-tutorials"
+  ],
+  "note": "Interactive deep learning book with code"
+ },
+ {
+  "repo": "d2l-ai/d2l-zh",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "courses-tutorials"
+  ],
+  "note": "Dive into Deep Learning, Chinese edition"
+ },
+ {
+  "repo": "fastai/fastai",
+  "domains": [
+   "dl-frameworks"
+  ],
+  "subcategories": [
+   "training-utilities"
+  ],
+  "note": "Deep learning library built on PyTorch with high-level APIs"
+ },
+ {
+  "repo": "fastai/fastbook",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "courses-tutorials"
+  ],
+  "note": "Notebooks for the fastai deep learning book"
+ },
+ {
+  "repo": "karpathy/nn-zero-to-hero",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "courses-tutorials"
+  ],
+  "note": "Neural networks course from scratch"
+ },
+ {
+  "repo": "microsoft/ML-For-Beginners",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "courses-tutorials"
+  ],
+  "note": "12-week classic machine learning curriculum"
+ },
+ {
+  "repo": "microsoft/generative-ai-for-beginners",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "courses-tutorials"
+  ],
+  "note": "Lessons on building generative AI applications"
+ },
+ {
+  "repo": "rasbt/LLMs-from-scratch",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "courses-tutorials"
+  ],
+  "note": "Implement a ChatGPT-like LLM in PyTorch step by step"
+ },
+ {
+  "repo": "mlabonne/llm-course",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "courses-tutorials"
+  ],
+  "note": "Course with roadmaps and notebooks for LLMs"
+ },
+ {
+  "repo": "datawhalechina/self-llm",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "courses-tutorials"
+  ],
+  "note": "Tutorials for deploying and fine-tuning open LLMs (Chinese)"
+ },
+ {
+  "repo": "huggingface/course",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "courses-tutorials"
+  ],
+  "note": "Hugging Face course on NLP and transformers"
+ },
+ {
+  "repo": "labmlai/annotated_deep_learning_paper_implementations",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "paper-implementations"
+  ],
+  "note": "Annotated PyTorch implementations of deep learning papers"
+ },
+ {
+  "repo": "lucidrains/vit-pytorch",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "paper-implementations"
+  ],
+  "note": "Vision Transformer implementations in PyTorch"
+ },
+ {
+  "repo": "lucidrains/denoising-diffusion-pytorch",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "paper-implementations"
+  ],
+  "note": "Denoising diffusion probabilistic model in PyTorch"
+ },
+ {
+  "repo": "eriklindernoren/PyTorch-GAN",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "paper-implementations"
+  ],
+  "note": "PyTorch implementations of GAN variants"
+ },
+ {
+  "repo": "josephmisiti/awesome-machine-learning",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "awesome-lists"
+  ],
+  "note": "Curated list of machine learning frameworks and libraries"
+ },
+ {
+  "repo": "Hannibal046/Awesome-LLM",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "awesome-lists"
+  ],
+  "note": "Curated list of large language model resources"
+ },
+ {
+  "repo": "punkpeye/awesome-mcp-servers",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "awesome-lists"
+  ],
+  "note": "Curated list of MCP servers"
+ },
+ {
+  "repo": "e2b-dev/awesome-ai-agents",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "awesome-lists"
+  ],
+  "note": "List of AI autonomous agents"
+ },
+ {
+  "repo": "EthicalML/awesome-production-machine-learning",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "awesome-lists"
+  ],
+  "note": "Open-source libraries for production ML"
+ },
+ {
+  "repo": "n8n-io/n8n",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "general-ai-tools"
+  ],
+  "note": "Workflow automation platform with native AI nodes"
+ },
+ {
+  "repo": "khoj-ai/khoj",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "general-ai-tools"
+  ],
+  "note": "Self-hostable AI second brain for documents and web"
+ },
+ {
+  "repo": "Mintplex-Labs/anything-llm",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "general-ai-tools"
+  ],
+  "note": "All-in-one desktop and Docker AI app with RAG and agents"
+ },
+ {
+  "repo": "janhq/cortex.cpp",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "local-llm-runtimes"
+  ],
+  "note": "Local AI engine for running models on CPU and GPU"
+ },
+ {
+  "repo": "exo-explore/exo",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "local-llm-runtimes"
+  ],
+  "note": "Run AI clusters at home across everyday devices"
+ },
+ {
+  "repo": "LMCache/LMCache",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "llm-serving-engines"
+  ],
+  "note": "KV cache layer that speeds up LLM serving"
+ },
+ {
+  "repo": "NVIDIA/TransformerEngine",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "gpu-kernels"
+  ],
+  "note": "FP8 acceleration for transformer models on NVIDIA GPUs"
+ },
+ {
+  "repo": "pytorch/ao",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "quantization-compression"
+  ],
+  "note": "PyTorch-native quantization and sparsity"
+ },
+ {
+  "repo": "huggingface/optimum",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "compilers-runtimes"
+  ],
+  "note": "Hardware optimization tools for Transformers"
+ },
+ {
+  "repo": "microsoft/BitNet",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "quantization-compression"
+  ],
+  "note": "Inference framework for 1-bit LLMs"
+ }
+]

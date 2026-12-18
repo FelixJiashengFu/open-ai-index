@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Live OpenAIIndex Web Atlas
+    url: https://felixjiashengfu.github.io/open-ai-index/
+    about: Search the catalog of open-source AI projects, models and datasets across 10 platforms before submitting a new entry.

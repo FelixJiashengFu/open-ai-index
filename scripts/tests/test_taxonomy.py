@@ -74,8 +74,16 @@ class RelevanceTests(unittest.TestCase):
 
     def test_zero_topic_repo_with_strong_description_accepted(self):
         repo = {"full_name": "someone/lora-tuner", "description": "Fine-tune large language models with LoRA and QLoRA adapters using PyTorch and Hugging Face transformers",
-                "topics": [], "stars": 40}
+                "topics": [], "stars": 60}
         self.assertTrue(accepted(repo, ("readme",)))
+
+    def test_star_floors_keep_broad_search_long_tail_out(self):
+        repo = {"full_name": "someone/llm-notes", "description": "Experiments with large language models, LoRA fine-tuning and RAG in PyTorch",
+                "topics": ["llm", "rag"], "stars": 40}
+        self.assertFalse(accepted(repo, ("topic",)))
+        self.assertTrue(accepted(repo, ("arxiv",)))
+        self.assertTrue(accepted(dict(repo, stars=15), ("org",)))
+        self.assertFalse(accepted(dict(repo, stars=5), ("org",)))
 
     def test_homonym_traps_rejected(self):
         traps = [

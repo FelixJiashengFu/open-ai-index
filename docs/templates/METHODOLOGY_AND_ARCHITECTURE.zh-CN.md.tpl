@@ -80,7 +80,7 @@ S_{\mathrm{rel}}(r) ={}& 35\,\mathbf{1}_{\mathrm{AI\ org}} + 15\,\mathbf{1}_{\ma
 
 其中 paper 指 arXiv 或 Hugging Face Papers 中的代码链接，$`T_{\mathrm{strict}}`$ 是严格人工智能话题集合，$`U_{\mathrm{AI}}`$ 是名称、描述、话题与 README 中出现的不同强人工智能术语集合。只有一个含义模糊的话题时加 `5` 分。
 
-5. **门槛。** 只有 $`S_{\mathrm{rel}} \ge 25`$ 且带有明确人工智能证据（术语、严格话题、人工智能原生平台或干净的可信人工智能组织）的记录才会收录。在 GitHub 上，未经精选的仓库还需至少 `10` 颗星（有论文链接时 `3` 颗，在 awesome 列表中时 `5` 颗）。不足 `50` 星的作业型仓库会被拒收；`2,000` 星及以上、却只是通用开发工具、强人工智能术语少于两个且没有严格人工智能话题的仓库，按 `weak_ai_evidence` 拒收。
+5. **门槛。** 只有 $`S_{\mathrm{rel}} \ge 25`$ 且带有明确人工智能证据（术语、严格话题、人工智能原生平台或干净的可信人工智能组织）的记录才会收录。在 GitHub 上，未经精选的仓库还需至少 `50` 颗星（有论文链接时 `5` 颗，经人工智能组织找到时 `10` 颗，在 awesome 列表中时 `20` 颗）；种子、JOSS 论文和可信人工智能组织的干净仓库不受限。这些门槛按第一次完整抓取校准：门槛为 `10` 时会收进约 115,000 个 GitHub 仓库。不足 `50` 星的作业型仓库会被拒收；`2,000` 星及以上、却只是通用开发工具、强人工智能术语少于两个且没有严格人工智能话题的仓库，按 `weak_ai_evidence` 拒收。
 
 `FORBIDDEN_TRAPS` 中的每个仓库都必须不在目录中，包括 `torvalds/linux`、`facebook/react`、`microsoft/vscode`、`electron/electron`、`sindresorhus/awesome`、`home-assistant/core`、`spf13/cobra` 与 `kubernetes/kubernetes`。单元测试（[`test_taxonomy.py`](../scripts/tests/test_taxonomy.py)）与目录门禁（[`verify_catalog.py`](../scripts/verify_catalog.py)，以及 [`verify_methodology.py`](../scripts/verify_methodology.py) 第 14 项）共同保证这一点。
 
@@ -175,7 +175,7 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = {{gi
 \end{aligned}
 ```
 
-精选信号指种子、JOSS 论文、可信人工智能组织成员身份，或来自 arXiv、Hugging Face Papers 的代码链接。10 星的下限把空的实验仓库挡在外面。对 GitHub 之外的记录，规则是点赞或星标 $`5 \le s < 150`$、下载量 $`d < 50{,}000`$、活跃窗口 $`\Delta t \le 365`$ 天（有发布、是种子或是 Zenodo 存档也算活跃），并且 $`S_{\mathrm{rel}} \ge 45`$ 或是种子。当前目录中有 **{{niche}} 条记录（`{{niche_pct}}%`）**属于活跃的小众宝藏。
+精选信号指种子、JOSS 论文、可信人工智能组织成员身份，或来自 arXiv、Hugging Face Papers 的代码链接。10 星的下限把空的实验仓库挡在外面；只靠宽泛检索找到的仓库大多要 50 星才能入库，所以它们的小众窗口是 $`50 \le s < 150`$。对 GitHub 之外的记录，规则是点赞或星标 $`5 \le s < 150`$、下载量 $`d < 50{,}000`$、活跃窗口 $`\Delta t \le 365`$ 天（有发布、是种子或是 Zenodo 存档也算活跃），并且 $`S_{\mathrm{rel}} \ge 45`$ 或是种子。当前目录中有 **{{niche}} 条记录（`{{niche_pct}}%`）**属于活跃的小众宝藏。
 
 ---
 

@@ -80,7 +80,7 @@ S_{\mathrm{rel}}(r) ={}& 35\,\mathbf{1}_{\mathrm{AI\ org}} + 15\,\mathbf{1}_{\ma
 
 Here "paper" means a code link from arXiv or Hugging Face Papers, $`T_{\mathrm{strict}}`$ is the set of strict AI topics and $`U_{\mathrm{AI}}`$ the set of distinct strong AI terms in the name, description, topics and README. An ambiguous topic alone adds `5` points.
 
-5. **Gates.** A record is accepted only if $`S_{\mathrm{rel}} \ge 25`$ and it shows explicit AI evidence (a term, a strict topic, an AI-native platform or a clean trusted AI organization). On GitHub, uncurated repositories also need at least `10` stars (`3` when paper-linked, `5` when on an awesome list). Homework-style repositories under `50` stars are rejected, and a repository with `2,000` or more stars is rejected as `weak_ai_evidence` when it is a general developer tool with fewer than two strong AI terms and no strict AI topic.
+5. **Gates.** A record is accepted only if $`S_{\mathrm{rel}} \ge 25`$ and it shows explicit AI evidence (a term, a strict topic, an AI-native platform or a clean trusted AI organization). On GitHub, uncurated repositories also need at least `50` stars (`5` when paper-linked, `10` when found through an AI organization, `20` when on an awesome list). Seeds, JOSS papers and clean repositories of trusted AI organizations are exempt. These floors were calibrated on the first full crawl, where a floor of `10` let in about 115,000 GitHub repositories. Homework-style repositories under `50` stars are rejected, and a repository with `2,000` or more stars is rejected as `weak_ai_evidence` when it is a general developer tool with fewer than two strong AI terms and no strict AI topic.
 
 Every repository in `FORBIDDEN_TRAPS` must be absent from the catalog. These include `torvalds/linux`, `facebook/react`, `microsoft/vscode`, `electron/electron`, `sindresorhus/awesome`, `home-assistant/core`, `spf13/cobra` and `kubernetes/kubernetes`. Unit tests ([`test_taxonomy.py`](../scripts/tests/test_taxonomy.py)) and catalog gates ([`verify_catalog.py`](../scripts/verify_catalog.py), and check #14 in [`verify_methodology.py`](../scripts/verify_methodology.py)) enforce this.
 
@@ -175,7 +175,7 @@ The distribution is extremely skewed ($`G = {{gini}}`$). The **top 1% of reposit
 \end{aligned}
 ```
 
-A curated signal is a seed, a JOSS paper, membership of a trusted AI organization, or a code link from arXiv or Hugging Face Papers. The lower bound of 10 stars keeps empty experiments out. For records outside GitHub the rule is $`5 \le s < 150`$ likes or stars with downloads $`d < 50{,}000`$, an activity window of $`\Delta t \le 365`$ days (a release, a seed or a Zenodo archive also counts as active), and $`S_{\mathrm{rel}} \ge 45`$ or a seed. Across the live catalog, **{{niche}} records (`{{niche_pct}}%`)** qualify as active niche gems.
+A curated signal is a seed, a JOSS paper, membership of a trusted AI organization, or a code link from arXiv or Hugging Face Papers. The lower bound of 10 stars keeps empty experiments out; most repositories found only by broad search already need 50 stars to enter the catalog, so their niche window is $`50 \le s < 150`$. For records outside GitHub the rule is $`5 \le s < 150`$ likes or stars with downloads $`d < 50{,}000`$, an activity window of $`\Delta t \le 365`$ days (a release, a seed or a Zenodo archive also counts as active), and $`S_{\mathrm{rel}} \ge 45`$ or a seed. Across the live catalog, **{{niche}} records (`{{niche_pct}}%`)** qualify as active niche gems.
 
 ---
 

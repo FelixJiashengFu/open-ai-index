@@ -106,6 +106,25 @@ jobs:
           # Re-render README & methodology numbers from the fresh catalog
           python scripts/render_docs.py
 
+      - name: Save catalog snapshot for calibration
+        # When verification fails after a successful crawl, keep the crawl output on a side branch so the
+        # thresholds can be recalibrated (and the catalog re-merged) without crawling again. main is untouched.
+        if: failure() && steps.crawl.outcome == 'success'
+        run: |
+          SNAP="$RUNNER_TEMP/snapshot"
+          mkdir -p "$SNAP/public" "$SNAP/data" "$SNAP/.cache"
+          cp -r public/data "$SNAP/public/"
+          [ -d data/state ] && cp -r data/state "$SNAP/data/" || true
+          find .cache -maxdepth 1 -name '*.json' -size -90M -exec cp {} "$SNAP/.cache/" \;
+          git config user.name "openaiindex-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan crawl-snapshot
+          git rm -rf -q --cached . && find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r "$SNAP/." .
+          git add -f -A
+          git commit -q -m "Crawl snapshot from run ${{ github.run_id }} (verification failed)"
+          git push -f origin crawl-snapshot
+
       - name: Commit and push updated catalog data
         if: github.event_name != 'push' && inputs.crawl_mode != 'build-only'
         run: |

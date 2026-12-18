@@ -662,9 +662,11 @@ AI_VERTICALS = {"huggingface", "hfdatasets", "hfspaces", "ollama", "kaggle"}
 AI_PLATFORMS = {"huggingface", "hf-datasets", "hf-spaces", "model-hubs"}
 
 # Star floors for GitHub repos found only by broad search (topic / README queries)
-GITHUB_STAR_FLOOR = 10
-GITHUB_STAR_FLOOR_PAPER = 3
-GITHUB_STAR_FLOOR_AWESOME = 5
+# Calibrated on the first full crawl (2026-12-18): a floor of 10 kept 115k GitHub repos and a 46 MB catalog
+GITHUB_STAR_FLOOR = 50
+GITHUB_STAR_FLOOR_ORG = 10
+GITHUB_STAR_FLOOR_PAPER = 5
+GITHUB_STAR_FLOOR_AWESOME = 20
 
 
 def score_ai_relevance(
@@ -760,11 +762,13 @@ def score_ai_relevance(
         return False, score, reason
 
     if platform == "github":
-        curated = bool(norm_signals & {"seed", "org", "joss"}) or has_clean_ai_org
+        curated = bool(norm_signals & {"seed", "joss"}) or has_clean_ai_org
         # Star floors keep the long tail of empty tutorial repos out
         if not curated:
             if paper_backed:
                 floor = GITHUB_STAR_FLOOR_PAPER
+            elif "org" in norm_signals:
+                floor = GITHUB_STAR_FLOOR_ORG
             elif "awesome" in norm_signals:
                 floor = GITHUB_STAR_FLOOR_AWESOME
             else:

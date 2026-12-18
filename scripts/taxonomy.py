@@ -1029,6 +1029,7 @@ _PLATFORM_PRIORS: list[tuple[str, tuple[str, str]]] = [
     ("hf-datasets:", ("datasets-data", "pretraining-corpora")),
     ("hf-spaces:", ("agents-apps", "chat-uis-assistants")),
     ("comfyanonymous/", ("generative-media", "image-gen-uis-workflows")),
+    ("comfy-org/", ("generative-media", "image-gen-uis-workflows")),
     ("ltdrdata/", ("generative-media", "image-gen-uis-workflows")),
     ("kijai/", ("generative-media", "image-gen-uis-workflows")),
     ("modelcontextprotocol/", ("agents-apps", "mcp-tool-use")),

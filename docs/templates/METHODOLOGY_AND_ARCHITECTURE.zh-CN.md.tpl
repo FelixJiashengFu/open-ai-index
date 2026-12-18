@@ -192,10 +192,11 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = {{gi
 
    [`normalizers.py`](../scripts/normalizers.py) 还规范化 SPDX 许可证（不区分大小写）、语言别名与 URL。因此全部 $`{{total_tex}}`$ 条记录中**没有重复的 `full_name` 键**（第 15 项核验）。
 
-两道上限防止任何单一来源刷屏：
+三道上限防止任何单一来源刷屏，也防止整个目录无限增长：
 
 - **账号刷屏上限。** 不是可信人工智能组织的账号，最多保留 `20` 个不足 `5` 星的仓库；种子不受限。这样一个账号就无法用几百个近乎空的实验仓库塞满索引。
 - **模型库上限。** Hugging Face 爬虫按 $`2\log_{10}(\ell+1) + \log_{10}(d+1)`$（点赞 $`\ell`$、下载量 $`d`$）给候选排序，最多保留 `14,000` 个模型、`5,000` 个数据集与 `2,000` 个 Spaces。点赞不足 `10` 且下载量不足 `5,000` 的模型、点赞不足 `5` 且下载量不足 `2,000` 的数据集、点赞不足 `30` 的 Spaces，以及重复量化镜像、测试夹具和 NSFW 标签，会先被剔除。
+- **目录体积预算。** 浏览器一次请求下载整个 `repos.json`，所以合并后的目录保持在约 `29 MB`（硬性校验在原始大小超过 `32 MB` 或 gzip 后超过 `12 MB` 时失败）。当全部行的估计大小 $`\sum_j b_j`$ 超出预算时，按质量分 $`Q`$ 从低到高（同分时星标少的先去）依次去掉 GitHub 仓库，直到符合预算。非 GitHub 记录已按平台设了上限，精选仓库（种子列表或 JOSS）和星标不少于 `1,000` 的仓库也从不被去掉；星标保护是为了留住 `openai/gpt-2` 这类时效分已经衰减的里程碑项目。在 2026-12-18 的完整抓取中，这一步把质量分最低的 GitHub 长尾去掉后，目录从 112,736 条降到 81,878 条。被去掉的仓库仍保留在星标历史里，所以之后重新越过门槛时不会被标成新发现。
 
 ---
 
@@ -210,7 +211,7 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = {{gi
   - 清洗 URL（`safeHttpUrl`）
   - 缓存掩码展开结果
   - 合并 `public/data/desc_zh.json`（`{{desc_zh_n}}` 条精选中文）
-- 查询执行（[`filterAndSortRepos`](../src/data/searchEngine.ts)）解析结构化运算符 `lang:`、`license:`、`platform:`、`domain:`、`stars:>`、`-否定` 与 `"精确短语"`，展开中英人工智能同义词组（大模型 ↔ LLM、智能体 ↔ agent、微调 ↔ fine-tuning、检索增强 ↔ RAG……），并做按位 `AND` 判断（`domMask & domBit`、`srcMask & srcBit`）。每个词在一次查询中只编译一次：它与领域、子方向、平台、注册表和语言标签的匹配结果变成位掩码，与记录文本的匹配则在每个块上用一次原生 `indexOf` 完成，而不是每条记录调用一次 `includes`。包含更短变体的变体会被跳过，因为它的命中是子集。[`verify_frontend.mjs`](../scripts/verify_frontend.mjs) 为每个基准查询与领域筛选计时，任一查询达到 60 ms 即构建失败。
+- 查询执行（[`filterAndSortRepos`](../src/data/searchEngine.ts)）解析结构化运算符 `lang:`、`license:`、`platform:`、`domain:`、`stars:>`、`-否定` 与 `"精确短语"`，展开中英人工智能同义词组（大模型 ↔ LLM、智能体 ↔ agent、微调 ↔ fine-tuning、检索增强 ↔ RAG……），并做按位 `AND` 判断（`domMask & domBit`、`srcMask & srcBit`）。每个词在一次查询中只编译一次：它与领域、子方向、平台、注册表和语言标签的匹配结果变成位掩码，与记录文本的匹配来自 [`searchIndex.ts`](../src/data/searchIndex.ts) 在加载时一次建好的词索引：变体先按其最稀有的字符二元组在去重词表中找到所含的词，再由这些词的倒排表得到记录；短语先取含其最长单词的记录为候选，再在文本中确认整句。结果与全文子串扫描完全一致，但不必对每条记录调用 `includes`。包含更短变体的变体会被跳过，因为它的命中是子集。[`verify_frontend.mjs`](../scripts/verify_frontend.mjs) 为每个基准查询与领域筛选计时，任一查询达到 60 ms 即构建失败。
 
 ---
 
@@ -239,5 +240,5 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = {{gi
 | 时效半衰期 | $`R(\Delta t) = 22 e^{-\Delta t/270}`$（$`t_{1/2} = 187\text{ d}`$） | [`taxonomy.py`](../scripts/taxonomy.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) 第 2、4 项 |
 | 星标洛伦兹曲线与基尼系数 | $`G = \frac{\sum (2i-N-1)s_{(i)}}{N\sum s_{(i)}} = {{gini}}`$ | [`InsightsView.tsx`](../src/components/InsightsView.tsx) | [`verify_methodology.py`](../scripts/verify_methodology.py) 第 11、12 项 |
 | 分区守恒 | 平台 = 语言 = 许可证 = $`{{total_tex}}`$ | [`merge_all_platforms.py`](../scripts/merge_all_platforms.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) 第 5–7、15 项 |
-| 规范去重与上限 | `extract_github_slug` + DOI + 规范 URL/主页；账号刷屏上限 20；模型库上限 | [`normalizers.py`](../scripts/normalizers.py)、[`merge_all_platforms.py`](../scripts/merge_all_platforms.py) | [`test_merge_dedup.py`](../scripts/tests/test_merge_dedup.py)、第 13 项 |
+| 规范去重与上限 | `extract_github_slug` + DOI + 规范 URL/主页；账号刷屏上限 20；模型库上限；29 MB 目录预算 | [`normalizers.py`](../scripts/normalizers.py)、[`merge_all_platforms.py`](../scripts/merge_all_platforms.py) | [`test_merge_dedup.py`](../scripts/tests/test_merge_dedup.py)、第 13 项 |
 | 列式检索 | {{fields_n}} 列元组（`{{compression}}×`），运算符 + 位掩码筛选（单次查询 < 60 ms） | [`loadCatalog.ts`](../src/data/loadCatalog.ts)、[`searchEngine.ts`](../src/data/searchEngine.ts) | [`verify_frontend.mjs`](../scripts/verify_frontend.mjs)、第 19 项 |

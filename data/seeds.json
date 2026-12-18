@@ -30,7 +30,7 @@
   "note": "Qwen3 open-weight language model series from Alibaba Cloud"
  },
  {
-  "repo": "QwenLM/Qwen2.5-VL",
+  "repo": "QwenLM/Qwen3-VL",
   "domains": [
    "llm-foundation"
   ],
@@ -80,7 +80,7 @@
   "note": "JAX library and reference code for Google's Gemma open models"
  },
  {
-  "repo": "THUDM/ChatGLM-6B",
+  "repo": "zai-org/ChatGLM-6B",
   "domains": [
    "llm-foundation"
   ],
@@ -260,7 +260,7 @@
   "note": "Library for language-vision intelligence including BLIP models"
  },
  {
-  "repo": "hiyouga/LLaMA-Factory",
+  "repo": "hiyouga/LlamaFactory",
   "domains": [
    "llm-foundation"
   ],
@@ -320,7 +320,7 @@
   "note": "Scalable RLHF framework built on Ray and vLLM"
  },
  {
-  "repo": "volcengine/verl",
+  "repo": "verl-project/verl",
   "domains": [
    "llm-foundation"
   ],
@@ -360,7 +360,7 @@
   "note": "Recipes for aligning language models with human preferences"
  },
  {
-  "repo": "UKPLab/sentence-transformers",
+  "repo": "huggingface/sentence-transformers",
   "domains": [
    "llm-foundation"
   ],
@@ -510,7 +510,7 @@
   "note": "Desktop app and library for running local LLMs privately"
  },
  {
-  "repo": "menloresearch/jan",
+  "repo": "janhq/jan",
   "domains": [
    "inference-serving"
   ],
@@ -520,7 +520,7 @@
   "note": "Offline desktop app for running local AI models"
  },
  {
-  "repo": "oobabooga/text-generation-webui",
+  "repo": "oobabooga/textgen",
   "domains": [
    "agents-apps"
   ],
@@ -920,7 +920,7 @@
   "note": "Memory layer for AI agents and assistants"
  },
  {
-  "repo": "All-Hands-AI/OpenHands",
+  "repo": "OpenHands/OpenHands",
   "domains": [
    "agents-apps"
   ],
@@ -1110,7 +1110,7 @@
   "note": "Official TypeScript SDK for the Model Context Protocol"
  },
  {
-  "repo": "jlowin/fastmcp",
+  "repo": "PrefectHQ/fastmcp",
   "domains": [
    "agents-apps"
   ],
@@ -1190,7 +1190,7 @@
   "note": "Guides and resources for prompt engineering"
  },
  {
-  "repo": "f/awesome-chatgpt-prompts",
+  "repo": "f/prompts.chat",
   "domains": [
    "agents-apps"
   ],
@@ -1230,7 +1230,7 @@
   "note": "Self-hosted web interface for local and remote LLMs"
  },
  {
-  "repo": "lobehub/lobe-chat",
+  "repo": "lobehub/lobehub",
   "domains": [
    "agents-apps"
   ],
@@ -1530,7 +1530,7 @@
   "note": "Fast BPE tokenizer for OpenAI models"
  },
  {
-  "repo": "huggingface/safetensors",
+  "repo": "safetensors/safetensors",
   "domains": [
    "dl-frameworks"
   ],
@@ -1600,7 +1600,7 @@
   "note": "Scalable gradient boosting library"
  },
  {
-  "repo": "microsoft/LightGBM",
+  "repo": "lightgbm-org/LightGBM",
   "domains": [
    "classical-ml"
   ],
@@ -1670,7 +1670,7 @@
   "note": "Machine learning library for Julia"
  },
  {
-  "repo": "rapidsai/cuml",
+  "repo": "NVIDIA/cuml",
   "domains": [
    "classical-ml"
   ],
@@ -1680,7 +1680,7 @@
   "note": "GPU-accelerated machine learning algorithms"
  },
  {
-  "repo": "facebook/prophet",
+  "repo": "meta/prophet",
   "domains": [
    "classical-ml"
   ],
@@ -1760,7 +1760,7 @@
   "note": "TimesFM pretrained time series foundation model"
  },
  {
-  "repo": "microsoft/recommenders",
+  "repo": "recommenders-team/recommenders",
   "domains": [
    "classical-ml"
   ],
@@ -1770,7 +1770,7 @@
   "note": "Best practices and examples for recommendation systems"
  },
  {
-  "repo": "pytorch/torchrec",
+  "repo": "meta-pytorch/torchrec",
   "domains": [
    "classical-ml"
   ],
@@ -2310,7 +2310,7 @@
   "note": "Diffusion models with classifier guidance"
  },
  {
-  "repo": "comfyanonymous/ComfyUI",
+  "repo": "Comfy-Org/ComfyUI",
   "domains": [
    "generative-media"
   ],
@@ -2350,7 +2350,7 @@
   "note": "Creative engine and UI for Stable Diffusion models"
  },
  {
-  "repo": "ltdrdata/ComfyUI-Manager",
+  "repo": "Comfy-Org/ComfyUI-Manager",
   "domains": [
    "generative-media"
   ],
@@ -2550,7 +2550,7 @@
   "note": "PyTorch toolkit for conversational AI and speech"
  },
  {
-  "repo": "NVIDIA/NeMo",
+  "repo": "NVIDIA-NeMo/Speech",
   "domains": [
    "speech-audio"
   ],
@@ -2600,7 +2600,7 @@
   "note": "Few-shot voice cloning and TTS WebUI"
  },
  {
-  "repo": "FunAudioLLM/CosyVoice",
+  "repo": "QwenAudio/CosyVoice",
   "domains": [
    "speech-audio"
   ],
@@ -2970,7 +2970,7 @@
   "note": "Robot learning framework on NVIDIA Isaac Sim"
  },
  {
-  "repo": "Genesis-Embodied-AI/Genesis",
+  "repo": "Genesis-Embodied-AI/genesis-world",
   "domains": [
    "rl-robotics"
   ],
@@ -3320,7 +3320,7 @@
   "note": "Collaboration tool for building AI datasets"
  },
  {
-  "repo": "iterative/dvc",
+  "repo": "treeverse/dvc",
   "domains": [
    "mlops-data"
   ],
@@ -3440,7 +3440,7 @@
   "note": "Benchmark of real GitHub issues for coding models"
  },
  {
-  "repo": "explodinggradients/ragas",
+  "repo": "vibrantlabsai/ragas",
   "domains": [
    "evaluation-safety"
   ],
@@ -3490,7 +3490,7 @@
   "note": "Local interpretable model-agnostic explanations"
  },
  {
-  "repo": "pytorch/captum",
+  "repo": "meta-pytorch/captum",
   "domains": [
    "evaluation-safety"
   ],
@@ -3590,7 +3590,7 @@
   "note": "Toolkit for detecting and mitigating bias in ML"
  },
  {
-  "repo": "pytorch/opacus",
+  "repo": "meta-pytorch/opacus",
   "domains": [
    "evaluation-safety"
   ],
@@ -3750,7 +3750,7 @@
   "note": "LLM-friendly web crawler and scraper"
  },
  {
-  "repo": "mendableai/firecrawl",
+  "repo": "firecrawl/firecrawl",
   "domains": [
    "datasets-data"
   ],
@@ -3790,7 +3790,7 @@
   "note": "Open Graph Benchmark datasets and evaluators"
  },
  {
-  "repo": "google-deepmind/graphcast",
+  "repo": "google-deepmind/weathernext",
   "domains": [
    "graph-science-ml"
   ],

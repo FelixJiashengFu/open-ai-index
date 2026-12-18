@@ -485,6 +485,64 @@ def cap_owner_floods(
     return {k: v for k, v in records.items() if k not in dropped}, dropped
 
 
+# Catalog size governor. The browser downloads repos.json in one request, and verify_catalog fails above
+# 32 MB raw / 12 MB gzip. Calibrated on the second full crawl (2026-12-18): 112,736 records came to
+# 36.7 MB raw / 12.7 MB gzip, so the long tail of the lowest-quality GitHub repos is trimmed until the
+# estimated catalog fits this budget, leaving room for weekly growth.
+CATALOG_RAW_BUDGET_BYTES = int(29.0 * 1024 * 1024)
+ROW_OVERHEAD_BYTES = 36  # numeric columns, separators and brackets of one columnar row (measured on 112,736 rows)
+PROTECTED_SOURCE_BITS = SOURCE_BIT["seed"] | SOURCE_BIT["joss"]
+# Quality decays with staleness, so without this guard the budget would cut landmark repos such as
+# openai/gpt-2 or karpathy/LLM101n; repos this well known are never part of the noisy long tail.
+BUDGET_PROTECTED_STARS = 1000
+
+
+def estimate_row_bytes(rec: dict[str, Any]) -> int:
+    text_cols = [
+        rec.get("full_name") or "",
+        rec.get("desc") or "",
+        rec.get("created_date") or "",
+        rec.get("sub_idxs") or [],
+        rec.get("topics") or [],
+        rec.get("homepage") or "",
+        rec.get("release_tag") or "",
+        "" if int(rec.get("platform_idx") or 0) == 0 else rec.get("url") or "",
+        rec.get("install_cmd") or "",
+    ]
+    return len(json.dumps(text_cols, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) + ROW_OVERHEAD_BYTES
+
+
+def trim_to_catalog_budget(
+    records: list[dict[str, Any]], budget_bytes: int = CATALOG_RAW_BUDGET_BYTES
+) -> tuple[list[dict[str, Any]], int]:
+    """Drop the lowest-quality GitHub records until the estimated repos.json fits the budget.
+
+    Non-GitHub records (their hubs are already capped per platform), curated GitHub records
+    (seed list or JOSS) and repos with at least BUDGET_PROTECTED_STARS stars are never trimmed. Ties break toward fewer stars, then the name.
+    """
+    sizes = [estimate_row_bytes(r) for r in records]
+    total = sum(sizes)
+    if total <= budget_bytes:
+        return records, 0
+    candidates = [
+        i
+        for i, r in enumerate(records)
+        if int(r.get("platform_idx") or 0) == 0
+        and not (int(r.get("src_mask") or 0) & PROTECTED_SOURCE_BITS)
+        and int(r.get("stars") or 0) < BUDGET_PROTECTED_STARS
+    ]
+    candidates.sort(
+        key=lambda i: (float(records[i].get("quality") or 0), int(records[i].get("stars") or 0), records[i]["full_name"].lower())
+    )
+    dropped: set[int] = set()
+    for i in candidates:
+        if total <= budget_bytes:
+            break
+        dropped.add(i)
+        total -= sizes[i]
+    return [r for i, r in enumerate(records) if i not in dropped], len(dropped)
+
+
 def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> None:
     if reclassify is None:
         reclassify = mode == "full"
@@ -1022,6 +1080,15 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
         first_seen = r.get("first_seen") or (prev.get("f", today_str) if prev else today_str)
         history[hkey] = {"s": int(r["stars"]), "f": first_seen}
 
+    # 6c. Keep repos.json within the download budget (history above still remembers trimmed repos, so a
+    #     repo that climbs back over the cut is not flagged as newly discovered)
+    verified_records, budget_trimmed = trim_to_catalog_budget(verified_records)
+    if budget_trimmed:
+        filtered_out += budget_trimmed
+        reject_reasons["catalog_budget"] = reject_reasons.get("catalog_budget", 0) + budget_trimmed
+        print(f"[Budget] Trimmed {budget_trimmed} lowest-quality GitHub repos to keep repos.json near "
+              f"{CATALOG_RAW_BUDGET_BYTES / (1024 * 1024):.0f} MB")
+
     # Sort deterministically by quality desc, stars desc, full_name asc
     verified_records.sort(key=lambda r: (-float(r["quality"]), -int(r["stars"]), r["full_name"].lower()))
 
@@ -1043,12 +1110,23 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
     canonical_casing = {
         low: sorted(votes.items(), key=lambda kv: (-kv[1], kv[0]))[0][0] for low, votes in casing_votes.items()
     }
+    # Hugging Face card licenses are lower-case ("cc-by-4.0") while GitHub uses SPDX casing ("CC-BY-4.0"):
+    # fold them the same way, so meta.licenses has one entry per license
+    lic_votes: dict[str, dict[str, int]] = {}
+    for r in verified_records:
+        lic = r["license"] or ""
+        votes = lic_votes.setdefault(lic.lower(), {})
+        votes[lic] = votes.get(lic, 0) + 1
+    canonical_lic = {
+        low: sorted(votes.items(), key=lambda kv: (-kv[1], kv[0]))[0][0] for low, votes in lic_votes.items()
+    }
 
     for r in verified_records:
         lang = canonical_casing[(r["language"] or "Other").lower()]
         r["language"] = lang
         lang_counts[lang] = lang_counts.get(lang, 0) + 1
-        lic = r["license"] or ""
+        lic = canonical_lic[(r["license"] or "").lower()]
+        r["license"] = lic
         lic_counts[lic] = lic_counts.get(lic, 0) + 1
         for di in range(len(DOMAINS)):
             if r["dom_mask"] & (1 << di):

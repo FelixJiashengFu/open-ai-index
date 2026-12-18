@@ -1,0 +1,353 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 724" role="img" lang="en" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" fill="currentColor">
+<title id="title">AI fields and their overlap</title>
+<desc id="desc">Of 81,878 entries across 15 fields, 42,418 (51.8%) belong to more than one field.</desc>
+<style>.paper{color:#fcfcfa}.ink{color:#182731}.muted{color:#536472}.axis{color:#70818c}.rule{color:#bcc7cb}.grid{color:#dee4e5}.bar{color:#405f73}.accent{color:#006d6b}.heat1{color:#e1edeb}.heat2{color:#bad9d4}.heat3{color:#80b9b1}.heat4{color:#3d9188}.heat5{color:#005c5b}@media (prefers-color-scheme:dark){.paper{color:#10151b}.ink{color:#eef2f4}.muted{color:#a7b5c1}.axis{color:#8899a8}.rule{color:#394651}.grid{color:#28333e}.bar{color:#91afc3}.accent{color:#6ed2bf}.heat1{color:#20333c}.heat2{color:#2c5057}.heat3{color:#3b797a}.heat4{color:#57a69d}.heat5{color:#90e1cd}}text{font-variant-numeric:tabular-nums}</style>
+<rect class="paper" x="0" y="0" width="1100.00" height="724"></rect>
+<text class="accent" x="32" y="53" font-size="24" text-anchor="start" font-family="Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', SimSun, serif" font-weight="600">Fig. 1</text>
+<path class="rule" d="M116 28L116 57" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text class="ink" x="139" y="55" font-size="34" text-anchor="start" font-family="Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', SimSun, serif" font-weight="600">AI fields and their overlap</text>
+<text class="muted" x="1068" y="51" font-size="16" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">2026-12-18</text>
+<text class="muted" x="32" y="94" font-size="18" text-anchor="start">Of 81,878 entries across 15 fields, 42,418 (51.8%) belong to more than one field.</text>
+<path class="axis" d="M32 119L1068 119" fill="none" stroke="currentColor" stroke-width="1.3"/>
+<text class="accent" x="32" y="157" font-size="18" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-weight="600">A</text>
+<text class="ink" x="61" y="157" font-size="20" text-anchor="start" font-weight="600">Entries by field</text>
+<text class="accent" x="676" y="157" font-size="18" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-weight="600">B</text>
+<text class="ink" x="705" y="157" font-size="20" text-anchor="start" font-weight="600">Entries shared by two fields</text>
+<text class="muted" x="32" y="191" font-size="15" text-anchor="start">Field</text>
+<text class="muted" x="555" y="191" font-size="15" text-anchor="end">Count</text>
+<text class="muted" x="644" y="191" font-size="15" text-anchor="end">Share</text>
+<path class="rule" d="M299 209L299 629" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="299" y="191" font-size="14" text-anchor="middle">0</text>
+<path class="grid" d="M390 209L390 629" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="390" y="191" font-size="14" text-anchor="middle">15,000</text>
+<path class="grid" d="M481 209L481 629" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="481" y="191" font-size="14" text-anchor="middle">30,000</text>
+<text class="muted" x="32" y="228" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">01</text>
+<text class="ink" x="66" y="229" font-size="16.5" text-anchor="start">Agents &amp; LLM apps</text>
+<rect class="bar" x="299" y="217" width="145.11" height="12"><title>Agents &amp; LLM Applications</title></rect>
+<text class="ink" x="555" y="229" font-size="17" text-anchor="end" font-weight="600">23,920</text>
+<text class="muted" x="644" y="229" font-size="16" text-anchor="end">29.2%</text>
+<text class="muted" x="690" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">01</text>
+<path class="axis" d="M682 215L698 231" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<rect class="heat5" x="705" y="210" width="26.00" height="26"><title>Agents &amp; LLM apps × LLMs &amp; foundation models · 4,991</title></rect>
+<rect class="heat5" x="733" y="210" width="26.00" height="26"><title>Agents &amp; LLM apps × Education &amp; lists · 3,256</title></rect>
+<rect class="heat5" x="761" y="210" width="26.00" height="26"><title>Agents &amp; LLM apps × Inference &amp; serving · 1,848</title></rect>
+<rect class="heat3" x="789" y="210" width="26.00" height="26"><title>Agents &amp; LLM apps × Deep learning frameworks · 192</title></rect>
+<rect class="heat4" x="817" y="210" width="26.00" height="26"><title>Agents &amp; LLM apps × Computer vision · 475</title></rect>
+<rect class="heat5" x="845" y="210" width="26.00" height="26"><title>Agents &amp; LLM apps × Generative media · 744</title></rect>
+<rect class="heat5" x="873" y="210" width="26.00" height="26"><title>Agents &amp; LLM apps × Datasets &amp; benchmarks · 704</title></rect>
+<rect class="heat5" x="901" y="210" width="26.00" height="26"><title>Agents &amp; LLM apps × NLP &amp; retrieval · 552</title></rect>
+<rect class="heat4" x="929" y="210" width="26.00" height="26"><title>Agents &amp; LLM apps × Classical ML &amp; AutoML · 261</title></rect>
+<rect class="heat4" x="957" y="210" width="26.00" height="26"><title>Agents &amp; LLM apps × Speech &amp; audio · 367</title></rect>
+<rect class="heat5" x="985" y="210" width="26.00" height="26"><title>Agents &amp; LLM apps × Evaluation &amp; safety · 1,153</title></rect>
+<rect class="heat4" x="1013" y="210" width="26.00" height="26"><title>Agents &amp; LLM apps × RL &amp; robotics · 411</title></rect>
+<rect class="heat5" x="1041" y="210" width="26.00" height="26"><title>Agents &amp; LLM apps × MLOps &amp; data infra · 1,172</title></rect>
+<rect class="heat4" x="1069" y="210" width="26.00" height="26"><title>Agents &amp; LLM apps × Graphs &amp; AI for science · 333</title></rect>
+<text class="muted" x="32" y="256" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">02</text>
+<text class="ink" x="66" y="257" font-size="16.5" text-anchor="start">LLMs &amp; foundation models</text>
+<rect class="bar" x="299" y="245" width="127.46" height="12"><title>LLMs &amp; Foundation Models</title></rect>
+<text class="ink" x="555" y="257" font-size="17" text-anchor="end" font-weight="600">21,010</text>
+<text class="muted" x="644" y="257" font-size="16" text-anchor="end">25.7%</text>
+<text class="muted" x="718" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">02</text>
+<rect class="heat5" x="677" y="238" width="26.00" height="26"><title>LLMs &amp; foundation models × Agents &amp; LLM apps · 4,991</title></rect>
+<path class="axis" d="M710 243L726 259" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<rect class="heat5" x="733" y="238" width="26.00" height="26"><title>LLMs &amp; foundation models × Education &amp; lists · 3,222</title></rect>
+<rect class="heat5" x="761" y="238" width="26.00" height="26"><title>LLMs &amp; foundation models × Inference &amp; serving · 6,544</title></rect>
+<rect class="heat5" x="789" y="238" width="26.00" height="26"><title>LLMs &amp; foundation models × Deep learning frameworks · 1,694</title></rect>
+<rect class="heat5" x="817" y="238" width="26.00" height="26"><title>LLMs &amp; foundation models × Computer vision · 955</title></rect>
+<rect class="heat5" x="845" y="238" width="26.00" height="26"><title>LLMs &amp; foundation models × Generative media · 641</title></rect>
+<rect class="heat5" x="873" y="238" width="26.00" height="26"><title>LLMs &amp; foundation models × Datasets &amp; benchmarks · 1,267</title></rect>
+<rect class="heat5" x="901" y="238" width="26.00" height="26"><title>LLMs &amp; foundation models × NLP &amp; retrieval · 1,041</title></rect>
+<rect class="heat5" x="929" y="238" width="26.00" height="26"><title>LLMs &amp; foundation models × Classical ML &amp; AutoML · 808</title></rect>
+<rect class="heat4" x="957" y="238" width="26.00" height="26"><title>LLMs &amp; foundation models × Speech &amp; audio · 455</title></rect>
+<rect class="heat5" x="985" y="238" width="26.00" height="26"><title>LLMs &amp; foundation models × Evaluation &amp; safety · 996</title></rect>
+<rect class="heat5" x="1013" y="238" width="26.00" height="26"><title>LLMs &amp; foundation models × RL &amp; robotics · 509</title></rect>
+<rect class="heat5" x="1041" y="238" width="26.00" height="26"><title>LLMs &amp; foundation models × MLOps &amp; data infra · 667</title></rect>
+<rect class="heat4" x="1069" y="238" width="26.00" height="26"><title>LLMs &amp; foundation models × Graphs &amp; AI for science · 475</title></rect>
+<text class="muted" x="32" y="284" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">03</text>
+<text class="ink" x="66" y="285" font-size="16.5" text-anchor="start">Education &amp; lists</text>
+<rect class="bar" x="299" y="273" width="96.10" height="12"><title>General, Learning &amp; Paper Code</title></rect>
+<text class="ink" x="555" y="285" font-size="17" text-anchor="end" font-weight="600">15,841</text>
+<text class="muted" x="644" y="285" font-size="16" text-anchor="end">19.3%</text>
+<text class="muted" x="746" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">03</text>
+<rect class="heat5" x="677" y="266" width="26.00" height="26"><title>Education &amp; lists × Agents &amp; LLM apps · 3,256</title></rect>
+<rect class="heat5" x="705" y="266" width="26.00" height="26"><title>Education &amp; lists × LLMs &amp; foundation models · 3,222</title></rect>
+<path class="axis" d="M738 271L754 287" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<rect class="heat5" x="761" y="266" width="26.00" height="26"><title>Education &amp; lists × Inference &amp; serving · 1,162</title></rect>
+<rect class="heat5" x="789" y="266" width="26.00" height="26"><title>Education &amp; lists × Deep learning frameworks · 2,850</title></rect>
+<rect class="heat5" x="817" y="266" width="26.00" height="26"><title>Education &amp; lists × Computer vision · 1,811</title></rect>
+<rect class="heat5" x="845" y="266" width="26.00" height="26"><title>Education &amp; lists × Generative media · 1,061</title></rect>
+<rect class="heat4" x="873" y="266" width="26.00" height="26"><title>Education &amp; lists × Datasets &amp; benchmarks · 433</title></rect>
+<rect class="heat5" x="901" y="266" width="26.00" height="26"><title>Education &amp; lists × NLP &amp; retrieval · 780</title></rect>
+<rect class="heat5" x="929" y="266" width="26.00" height="26"><title>Education &amp; lists × Classical ML &amp; AutoML · 1,226</title></rect>
+<rect class="heat4" x="957" y="266" width="26.00" height="26"><title>Education &amp; lists × Speech &amp; audio · 363</title></rect>
+<rect class="heat5" x="985" y="266" width="26.00" height="26"><title>Education &amp; lists × Evaluation &amp; safety · 637</title></rect>
+<rect class="heat5" x="1013" y="266" width="26.00" height="26"><title>Education &amp; lists × RL &amp; robotics · 737</title></rect>
+<rect class="heat5" x="1041" y="266" width="26.00" height="26"><title>Education &amp; lists × MLOps &amp; data infra · 618</title></rect>
+<rect class="heat5" x="1069" y="266" width="26.00" height="26"><title>Education &amp; lists × Graphs &amp; AI for science · 791</title></rect>
+<text class="muted" x="32" y="312" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">04</text>
+<text class="ink" x="66" y="313" font-size="16.5" text-anchor="start">Inference &amp; serving</text>
+<rect class="bar" x="299" y="301" width="87.15" height="12"><title>Inference, Serving &amp; Acceleration</title></rect>
+<text class="ink" x="555" y="313" font-size="17" text-anchor="end" font-weight="600">14,365</text>
+<text class="muted" x="644" y="313" font-size="16" text-anchor="end">17.5%</text>
+<text class="muted" x="774" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">04</text>
+<rect class="heat5" x="677" y="294" width="26.00" height="26"><title>Inference &amp; serving × Agents &amp; LLM apps · 1,848</title></rect>
+<rect class="heat5" x="705" y="294" width="26.00" height="26"><title>Inference &amp; serving × LLMs &amp; foundation models · 6,544</title></rect>
+<rect class="heat5" x="733" y="294" width="26.00" height="26"><title>Inference &amp; serving × Education &amp; lists · 1,162</title></rect>
+<path class="axis" d="M766 299L782 315" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<rect class="heat5" x="789" y="294" width="26.00" height="26"><title>Inference &amp; serving × Deep learning frameworks · 1,683</title></rect>
+<rect class="heat5" x="817" y="294" width="26.00" height="26"><title>Inference &amp; serving × Computer vision · 1,080</title></rect>
+<rect class="heat5" x="845" y="294" width="26.00" height="26"><title>Inference &amp; serving × Generative media · 767</title></rect>
+<rect class="heat2" x="873" y="294" width="26.00" height="26"><title>Inference &amp; serving × Datasets &amp; benchmarks · 97</title></rect>
+<rect class="heat5" x="901" y="294" width="26.00" height="26"><title>Inference &amp; serving × NLP &amp; retrieval · 679</title></rect>
+<rect class="heat4" x="929" y="294" width="26.00" height="26"><title>Inference &amp; serving × Classical ML &amp; AutoML · 439</title></rect>
+<rect class="heat5" x="957" y="294" width="26.00" height="26"><title>Inference &amp; serving × Speech &amp; audio · 726</title></rect>
+<rect class="heat4" x="985" y="294" width="26.00" height="26"><title>Inference &amp; serving × Evaluation &amp; safety · 305</title></rect>
+<rect class="heat3" x="1013" y="294" width="26.00" height="26"><title>Inference &amp; serving × RL &amp; robotics · 158</title></rect>
+<rect class="heat3" x="1041" y="294" width="26.00" height="26"><title>Inference &amp; serving × MLOps &amp; data infra · 240</title></rect>
+<rect class="heat3" x="1069" y="294" width="26.00" height="26"><title>Inference &amp; serving × Graphs &amp; AI for science · 136</title></rect>
+<text class="muted" x="32" y="340" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">05</text>
+<text class="ink" x="66" y="341" font-size="16.5" text-anchor="start">Deep learning frameworks</text>
+<rect class="bar" x="299" y="329" width="61.59" height="12"><title>Deep Learning Frameworks &amp; Training</title></rect>
+<text class="ink" x="555" y="341" font-size="17" text-anchor="end" font-weight="600">10,152</text>
+<text class="muted" x="644" y="341" font-size="16" text-anchor="end">12.4%</text>
+<text class="muted" x="802" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">05</text>
+<rect class="heat3" x="677" y="322" width="26.00" height="26"><title>Deep learning frameworks × Agents &amp; LLM apps · 192</title></rect>
+<rect class="heat5" x="705" y="322" width="26.00" height="26"><title>Deep learning frameworks × LLMs &amp; foundation models · 1,694</title></rect>
+<rect class="heat5" x="733" y="322" width="26.00" height="26"><title>Deep learning frameworks × Education &amp; lists · 2,850</title></rect>
+<rect class="heat5" x="761" y="322" width="26.00" height="26"><title>Deep learning frameworks × Inference &amp; serving · 1,683</title></rect>
+<path class="axis" d="M794 327L810 343" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<rect class="heat5" x="817" y="322" width="26.00" height="26"><title>Deep learning frameworks × Computer vision · 2,217</title></rect>
+<rect class="heat5" x="845" y="322" width="26.00" height="26"><title>Deep learning frameworks × Generative media · 635</title></rect>
+<rect class="heat3" x="873" y="322" width="26.00" height="26"><title>Deep learning frameworks × Datasets &amp; benchmarks · 165</title></rect>
+<rect class="heat5" x="901" y="322" width="26.00" height="26"><title>Deep learning frameworks × NLP &amp; retrieval · 947</title></rect>
+<rect class="heat5" x="929" y="322" width="26.00" height="26"><title>Deep learning frameworks × Classical ML &amp; AutoML · 1,184</title></rect>
+<rect class="heat4" x="957" y="322" width="26.00" height="26"><title>Deep learning frameworks × Speech &amp; audio · 342</title></rect>
+<rect class="heat4" x="985" y="322" width="26.00" height="26"><title>Deep learning frameworks × Evaluation &amp; safety · 328</title></rect>
+<rect class="heat4" x="1013" y="322" width="26.00" height="26"><title>Deep learning frameworks × RL &amp; robotics · 401</title></rect>
+<rect class="heat4" x="1041" y="322" width="26.00" height="26"><title>Deep learning frameworks × MLOps &amp; data infra · 260</title></rect>
+<rect class="heat5" x="1069" y="322" width="26.00" height="26"><title>Deep learning frameworks × Graphs &amp; AI for science · 546</title></rect>
+<text class="muted" x="32" y="368" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">06</text>
+<text class="ink" x="66" y="369" font-size="16.5" text-anchor="start">Computer vision</text>
+<rect class="bar" x="299" y="357" width="58.22" height="12"><title>Computer Vision</title></rect>
+<text class="ink" x="555" y="369" font-size="17" text-anchor="end" font-weight="600">9,596</text>
+<text class="muted" x="644" y="369" font-size="16" text-anchor="end">11.7%</text>
+<text class="muted" x="830" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">06</text>
+<rect class="heat4" x="677" y="350" width="26.00" height="26"><title>Computer vision × Agents &amp; LLM apps · 475</title></rect>
+<rect class="heat5" x="705" y="350" width="26.00" height="26"><title>Computer vision × LLMs &amp; foundation models · 955</title></rect>
+<rect class="heat5" x="733" y="350" width="26.00" height="26"><title>Computer vision × Education &amp; lists · 1,811</title></rect>
+<rect class="heat5" x="761" y="350" width="26.00" height="26"><title>Computer vision × Inference &amp; serving · 1,080</title></rect>
+<rect class="heat5" x="789" y="350" width="26.00" height="26"><title>Computer vision × Deep learning frameworks · 2,217</title></rect>
+<path class="axis" d="M822 355L838 371" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<rect class="heat5" x="845" y="350" width="26.00" height="26"><title>Computer vision × Generative media · 722</title></rect>
+<rect class="heat5" x="873" y="350" width="26.00" height="26"><title>Computer vision × Datasets &amp; benchmarks · 608</title></rect>
+<rect class="heat4" x="901" y="350" width="26.00" height="26"><title>Computer vision × NLP &amp; retrieval · 264</title></rect>
+<rect class="heat4" x="929" y="350" width="26.00" height="26"><title>Computer vision × Classical ML &amp; AutoML · 379</title></rect>
+<rect class="heat3" x="957" y="350" width="26.00" height="26"><title>Computer vision × Speech &amp; audio · 128</title></rect>
+<rect class="heat4" x="985" y="350" width="26.00" height="26"><title>Computer vision × Evaluation &amp; safety · 258</title></rect>
+<rect class="heat4" x="1013" y="350" width="26.00" height="26"><title>Computer vision × RL &amp; robotics · 486</title></rect>
+<rect class="heat3" x="1041" y="350" width="26.00" height="26"><title>Computer vision × MLOps &amp; data infra · 191</title></rect>
+<rect class="heat4" x="1069" y="350" width="26.00" height="26"><title>Computer vision × Graphs &amp; AI for science · 307</title></rect>
+<text class="muted" x="32" y="396" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">07</text>
+<text class="ink" x="66" y="397" font-size="16.5" text-anchor="start">Generative media</text>
+<rect class="bar" x="299" y="385" width="51.79" height="12"><title>Generative Image &amp; Video</title></rect>
+<text class="ink" x="555" y="397" font-size="17" text-anchor="end" font-weight="600">8,537</text>
+<text class="muted" x="644" y="397" font-size="16" text-anchor="end">10.4%</text>
+<text class="muted" x="858" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">07</text>
+<rect class="heat5" x="677" y="378" width="26.00" height="26"><title>Generative media × Agents &amp; LLM apps · 744</title></rect>
+<rect class="heat5" x="705" y="378" width="26.00" height="26"><title>Generative media × LLMs &amp; foundation models · 641</title></rect>
+<rect class="heat5" x="733" y="378" width="26.00" height="26"><title>Generative media × Education &amp; lists · 1,061</title></rect>
+<rect class="heat5" x="761" y="378" width="26.00" height="26"><title>Generative media × Inference &amp; serving · 767</title></rect>
+<rect class="heat5" x="789" y="378" width="26.00" height="26"><title>Generative media × Deep learning frameworks · 635</title></rect>
+<rect class="heat5" x="817" y="378" width="26.00" height="26"><title>Generative media × Computer vision · 722</title></rect>
+<path class="axis" d="M850 383L866 399" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<rect class="heat4" x="873" y="378" width="26.00" height="26"><title>Generative media × Datasets &amp; benchmarks · 262</title></rect>
+<rect class="heat2" x="901" y="378" width="26.00" height="26"><title>Generative media × NLP &amp; retrieval · 45</title></rect>
+<rect class="heat3" x="929" y="378" width="26.00" height="26"><title>Generative media × Classical ML &amp; AutoML · 106</title></rect>
+<rect class="heat4" x="957" y="378" width="26.00" height="26"><title>Generative media × Speech &amp; audio · 285</title></rect>
+<rect class="heat3" x="985" y="378" width="26.00" height="26"><title>Generative media × Evaluation &amp; safety · 186</title></rect>
+<rect class="heat3" x="1013" y="378" width="26.00" height="26"><title>Generative media × RL &amp; robotics · 173</title></rect>
+<rect class="heat2" x="1041" y="378" width="26.00" height="26"><title>Generative media × MLOps &amp; data infra · 80</title></rect>
+<rect class="heat2" x="1069" y="378" width="26.00" height="26"><title>Generative media × Graphs &amp; AI for science · 82</title></rect>
+<text class="muted" x="32" y="424" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">08</text>
+<text class="ink" x="66" y="425" font-size="16.5" text-anchor="start">Datasets &amp; benchmarks</text>
+<rect class="bar" x="299" y="413" width="36.54" height="12"><title>Datasets &amp; Data Engineering</title></rect>
+<text class="ink" x="555" y="425" font-size="17" text-anchor="end" font-weight="600">6,023</text>
+<text class="muted" x="644" y="425" font-size="16" text-anchor="end">7.4%</text>
+<text class="muted" x="886" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">08</text>
+<rect class="heat5" x="677" y="406" width="26.00" height="26"><title>Datasets &amp; benchmarks × Agents &amp; LLM apps · 704</title></rect>
+<rect class="heat5" x="705" y="406" width="26.00" height="26"><title>Datasets &amp; benchmarks × LLMs &amp; foundation models · 1,267</title></rect>
+<rect class="heat4" x="733" y="406" width="26.00" height="26"><title>Datasets &amp; benchmarks × Education &amp; lists · 433</title></rect>
+<rect class="heat2" x="761" y="406" width="26.00" height="26"><title>Datasets &amp; benchmarks × Inference &amp; serving · 97</title></rect>
+<rect class="heat3" x="789" y="406" width="26.00" height="26"><title>Datasets &amp; benchmarks × Deep learning frameworks · 165</title></rect>
+<rect class="heat5" x="817" y="406" width="26.00" height="26"><title>Datasets &amp; benchmarks × Computer vision · 608</title></rect>
+<rect class="heat4" x="845" y="406" width="26.00" height="26"><title>Datasets &amp; benchmarks × Generative media · 262</title></rect>
+<path class="axis" d="M878 411L894 427" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<rect class="heat4" x="901" y="406" width="26.00" height="26"><title>Datasets &amp; benchmarks × NLP &amp; retrieval · 404</title></rect>
+<rect class="heat3" x="929" y="406" width="26.00" height="26"><title>Datasets &amp; benchmarks × Classical ML &amp; AutoML · 196</title></rect>
+<rect class="heat4" x="957" y="406" width="26.00" height="26"><title>Datasets &amp; benchmarks × Speech &amp; audio · 254</title></rect>
+<rect class="heat5" x="985" y="406" width="26.00" height="26"><title>Datasets &amp; benchmarks × Evaluation &amp; safety · 570</title></rect>
+<rect class="heat4" x="1013" y="406" width="26.00" height="26"><title>Datasets &amp; benchmarks × RL &amp; robotics · 377</title></rect>
+<rect class="heat2" x="1041" y="406" width="26.00" height="26"><title>Datasets &amp; benchmarks × MLOps &amp; data infra · 94</title></rect>
+<rect class="heat4" x="1069" y="406" width="26.00" height="26"><title>Datasets &amp; benchmarks × Graphs &amp; AI for science · 470</title></rect>
+<text class="muted" x="32" y="452" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">09</text>
+<text class="ink" x="66" y="453" font-size="16.5" text-anchor="start">NLP &amp; retrieval</text>
+<rect class="bar" x="299" y="441" width="33.44" height="12"><title>Natural Language Processing</title></rect>
+<text class="ink" x="555" y="453" font-size="17" text-anchor="end" font-weight="600">5,512</text>
+<text class="muted" x="644" y="453" font-size="16" text-anchor="end">6.7%</text>
+<text class="muted" x="914" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">09</text>
+<rect class="heat5" x="677" y="434" width="26.00" height="26"><title>NLP &amp; retrieval × Agents &amp; LLM apps · 552</title></rect>
+<rect class="heat5" x="705" y="434" width="26.00" height="26"><title>NLP &amp; retrieval × LLMs &amp; foundation models · 1,041</title></rect>
+<rect class="heat5" x="733" y="434" width="26.00" height="26"><title>NLP &amp; retrieval × Education &amp; lists · 780</title></rect>
+<rect class="heat5" x="761" y="434" width="26.00" height="26"><title>NLP &amp; retrieval × Inference &amp; serving · 679</title></rect>
+<rect class="heat5" x="789" y="434" width="26.00" height="26"><title>NLP &amp; retrieval × Deep learning frameworks · 947</title></rect>
+<rect class="heat4" x="817" y="434" width="26.00" height="26"><title>NLP &amp; retrieval × Computer vision · 264</title></rect>
+<rect class="heat2" x="845" y="434" width="26.00" height="26"><title>NLP &amp; retrieval × Generative media · 45</title></rect>
+<rect class="heat4" x="873" y="434" width="26.00" height="26"><title>NLP &amp; retrieval × Datasets &amp; benchmarks · 404</title></rect>
+<path class="axis" d="M906 439L922 455" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<rect class="heat3" x="929" y="434" width="26.00" height="26"><title>NLP &amp; retrieval × Classical ML &amp; AutoML · 229</title></rect>
+<rect class="heat3" x="957" y="434" width="26.00" height="26"><title>NLP &amp; retrieval × Speech &amp; audio · 124</title></rect>
+<rect class="heat4" x="985" y="434" width="26.00" height="26"><title>NLP &amp; retrieval × Evaluation &amp; safety · 278</title></rect>
+<rect class="heat2" x="1013" y="434" width="26.00" height="26"><title>NLP &amp; retrieval × RL &amp; robotics · 43</title></rect>
+<rect class="heat3" x="1041" y="434" width="26.00" height="26"><title>NLP &amp; retrieval × MLOps &amp; data infra · 127</title></rect>
+<rect class="heat3" x="1069" y="434" width="26.00" height="26"><title>NLP &amp; retrieval × Graphs &amp; AI for science · 136</title></rect>
+<text class="muted" x="32" y="480" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">10</text>
+<text class="ink" x="66" y="481" font-size="16.5" text-anchor="start">Classical ML &amp; AutoML</text>
+<rect class="bar" x="299" y="469" width="31.23" height="12"><title>Classical ML &amp; Data Science</title></rect>
+<text class="ink" x="555" y="481" font-size="17" text-anchor="end" font-weight="600">5,147</text>
+<text class="muted" x="644" y="481" font-size="16" text-anchor="end">6.3%</text>
+<text class="muted" x="942" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">10</text>
+<rect class="heat4" x="677" y="462" width="26.00" height="26"><title>Classical ML &amp; AutoML × Agents &amp; LLM apps · 261</title></rect>
+<rect class="heat5" x="705" y="462" width="26.00" height="26"><title>Classical ML &amp; AutoML × LLMs &amp; foundation models · 808</title></rect>
+<rect class="heat5" x="733" y="462" width="26.00" height="26"><title>Classical ML &amp; AutoML × Education &amp; lists · 1,226</title></rect>
+<rect class="heat4" x="761" y="462" width="26.00" height="26"><title>Classical ML &amp; AutoML × Inference &amp; serving · 439</title></rect>
+<rect class="heat5" x="789" y="462" width="26.00" height="26"><title>Classical ML &amp; AutoML × Deep learning frameworks · 1,184</title></rect>
+<rect class="heat4" x="817" y="462" width="26.00" height="26"><title>Classical ML &amp; AutoML × Computer vision · 379</title></rect>
+<rect class="heat3" x="845" y="462" width="26.00" height="26"><title>Classical ML &amp; AutoML × Generative media · 106</title></rect>
+<rect class="heat3" x="873" y="462" width="26.00" height="26"><title>Classical ML &amp; AutoML × Datasets &amp; benchmarks · 196</title></rect>
+<rect class="heat3" x="901" y="462" width="26.00" height="26"><title>Classical ML &amp; AutoML × NLP &amp; retrieval · 229</title></rect>
+<path class="axis" d="M934 467L950 483" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<rect class="heat2" x="957" y="462" width="26.00" height="26"><title>Classical ML &amp; AutoML × Speech &amp; audio · 62</title></rect>
+<rect class="heat4" x="985" y="462" width="26.00" height="26"><title>Classical ML &amp; AutoML × Evaluation &amp; safety · 256</title></rect>
+<rect class="heat2" x="1013" y="462" width="26.00" height="26"><title>Classical ML &amp; AutoML × RL &amp; robotics · 77</title></rect>
+<rect class="heat3" x="1041" y="462" width="26.00" height="26"><title>Classical ML &amp; AutoML × MLOps &amp; data infra · 196</title></rect>
+<rect class="heat3" x="1069" y="462" width="26.00" height="26"><title>Classical ML &amp; AutoML × Graphs &amp; AI for science · 220</title></rect>
+<text class="muted" x="32" y="508" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">11</text>
+<text class="ink" x="66" y="509" font-size="16.5" text-anchor="start">Speech &amp; audio</text>
+<rect class="bar" x="299" y="497" width="28.40" height="12"><title>Speech &amp; Audio</title></rect>
+<text class="ink" x="555" y="509" font-size="17" text-anchor="end" font-weight="600">4,682</text>
+<text class="muted" x="644" y="509" font-size="16" text-anchor="end">5.7%</text>
+<text class="muted" x="970" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">11</text>
+<rect class="heat4" x="677" y="490" width="26.00" height="26"><title>Speech &amp; audio × Agents &amp; LLM apps · 367</title></rect>
+<rect class="heat4" x="705" y="490" width="26.00" height="26"><title>Speech &amp; audio × LLMs &amp; foundation models · 455</title></rect>
+<rect class="heat4" x="733" y="490" width="26.00" height="26"><title>Speech &amp; audio × Education &amp; lists · 363</title></rect>
+<rect class="heat5" x="761" y="490" width="26.00" height="26"><title>Speech &amp; audio × Inference &amp; serving · 726</title></rect>
+<rect class="heat4" x="789" y="490" width="26.00" height="26"><title>Speech &amp; audio × Deep learning frameworks · 342</title></rect>
+<rect class="heat3" x="817" y="490" width="26.00" height="26"><title>Speech &amp; audio × Computer vision · 128</title></rect>
+<rect class="heat4" x="845" y="490" width="26.00" height="26"><title>Speech &amp; audio × Generative media · 285</title></rect>
+<rect class="heat4" x="873" y="490" width="26.00" height="26"><title>Speech &amp; audio × Datasets &amp; benchmarks · 254</title></rect>
+<rect class="heat3" x="901" y="490" width="26.00" height="26"><title>Speech &amp; audio × NLP &amp; retrieval · 124</title></rect>
+<rect class="heat2" x="929" y="490" width="26.00" height="26"><title>Speech &amp; audio × Classical ML &amp; AutoML · 62</title></rect>
+<path class="axis" d="M962 495L978 511" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<rect class="heat2" x="985" y="490" width="26.00" height="26"><title>Speech &amp; audio × Evaluation &amp; safety · 95</title></rect>
+<rect class="heat1" x="1013" y="490" width="26.00" height="26"><title>Speech &amp; audio × RL &amp; robotics · 7</title></rect>
+<rect class="heat2" x="1041" y="490" width="26.00" height="26"><title>Speech &amp; audio × MLOps &amp; data infra · 47</title></rect>
+<rect class="heat1" x="1069" y="490" width="26.00" height="26"><title>Speech &amp; audio × Graphs &amp; AI for science · 11</title></rect>
+<text class="muted" x="32" y="536" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">12</text>
+<text class="ink" x="66" y="537" font-size="16.5" text-anchor="start">Evaluation &amp; safety</text>
+<rect class="bar" x="299" y="525" width="25.10" height="12"><title>Evaluation, Interpretability &amp; Safety</title></rect>
+<text class="ink" x="555" y="537" font-size="17" text-anchor="end" font-weight="600">4,138</text>
+<text class="muted" x="644" y="537" font-size="16" text-anchor="end">5.1%</text>
+<text class="muted" x="998" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">12</text>
+<rect class="heat5" x="677" y="518" width="26.00" height="26"><title>Evaluation &amp; safety × Agents &amp; LLM apps · 1,153</title></rect>
+<rect class="heat5" x="705" y="518" width="26.00" height="26"><title>Evaluation &amp; safety × LLMs &amp; foundation models · 996</title></rect>
+<rect class="heat5" x="733" y="518" width="26.00" height="26"><title>Evaluation &amp; safety × Education &amp; lists · 637</title></rect>
+<rect class="heat4" x="761" y="518" width="26.00" height="26"><title>Evaluation &amp; safety × Inference &amp; serving · 305</title></rect>
+<rect class="heat4" x="789" y="518" width="26.00" height="26"><title>Evaluation &amp; safety × Deep learning frameworks · 328</title></rect>
+<rect class="heat4" x="817" y="518" width="26.00" height="26"><title>Evaluation &amp; safety × Computer vision · 258</title></rect>
+<rect class="heat3" x="845" y="518" width="26.00" height="26"><title>Evaluation &amp; safety × Generative media · 186</title></rect>
+<rect class="heat5" x="873" y="518" width="26.00" height="26"><title>Evaluation &amp; safety × Datasets &amp; benchmarks · 570</title></rect>
+<rect class="heat4" x="901" y="518" width="26.00" height="26"><title>Evaluation &amp; safety × NLP &amp; retrieval · 278</title></rect>
+<rect class="heat4" x="929" y="518" width="26.00" height="26"><title>Evaluation &amp; safety × Classical ML &amp; AutoML · 256</title></rect>
+<rect class="heat2" x="957" y="518" width="26.00" height="26"><title>Evaluation &amp; safety × Speech &amp; audio · 95</title></rect>
+<path class="axis" d="M990 523L1006 539" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<rect class="heat3" x="1013" y="518" width="26.00" height="26"><title>Evaluation &amp; safety × RL &amp; robotics · 133</title></rect>
+<rect class="heat3" x="1041" y="518" width="26.00" height="26"><title>Evaluation &amp; safety × MLOps &amp; data infra · 163</title></rect>
+<rect class="heat3" x="1069" y="518" width="26.00" height="26"><title>Evaluation &amp; safety × Graphs &amp; AI for science · 146</title></rect>
+<text class="muted" x="32" y="564" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">13</text>
+<text class="ink" x="66" y="565" font-size="16.5" text-anchor="start">RL &amp; robotics</text>
+<rect class="bar" x="299" y="553" width="21.90" height="12"><title>Reinforcement Learning &amp; Robotics</title></rect>
+<text class="ink" x="555" y="565" font-size="17" text-anchor="end" font-weight="600">3,610</text>
+<text class="muted" x="644" y="565" font-size="16" text-anchor="end">4.4%</text>
+<text class="muted" x="1026" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">13</text>
+<rect class="heat4" x="677" y="546" width="26.00" height="26"><title>RL &amp; robotics × Agents &amp; LLM apps · 411</title></rect>
+<rect class="heat5" x="705" y="546" width="26.00" height="26"><title>RL &amp; robotics × LLMs &amp; foundation models · 509</title></rect>
+<rect class="heat5" x="733" y="546" width="26.00" height="26"><title>RL &amp; robotics × Education &amp; lists · 737</title></rect>
+<rect class="heat3" x="761" y="546" width="26.00" height="26"><title>RL &amp; robotics × Inference &amp; serving · 158</title></rect>
+<rect class="heat4" x="789" y="546" width="26.00" height="26"><title>RL &amp; robotics × Deep learning frameworks · 401</title></rect>
+<rect class="heat4" x="817" y="546" width="26.00" height="26"><title>RL &amp; robotics × Computer vision · 486</title></rect>
+<rect class="heat3" x="845" y="546" width="26.00" height="26"><title>RL &amp; robotics × Generative media · 173</title></rect>
+<rect class="heat4" x="873" y="546" width="26.00" height="26"><title>RL &amp; robotics × Datasets &amp; benchmarks · 377</title></rect>
+<rect class="heat2" x="901" y="546" width="26.00" height="26"><title>RL &amp; robotics × NLP &amp; retrieval · 43</title></rect>
+<rect class="heat2" x="929" y="546" width="26.00" height="26"><title>RL &amp; robotics × Classical ML &amp; AutoML · 77</title></rect>
+<rect class="heat1" x="957" y="546" width="26.00" height="26"><title>RL &amp; robotics × Speech &amp; audio · 7</title></rect>
+<rect class="heat3" x="985" y="546" width="26.00" height="26"><title>RL &amp; robotics × Evaluation &amp; safety · 133</title></rect>
+<path class="axis" d="M1018 551L1034 567" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<rect class="heat2" x="1041" y="546" width="26.00" height="26"><title>RL &amp; robotics × MLOps &amp; data infra · 43</title></rect>
+<rect class="heat3" x="1069" y="546" width="26.00" height="26"><title>RL &amp; robotics × Graphs &amp; AI for science · 108</title></rect>
+<text class="muted" x="32" y="592" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">14</text>
+<text class="ink" x="66" y="593" font-size="16.5" text-anchor="start">MLOps &amp; data infra</text>
+<rect class="bar" x="299" y="581" width="18.95" height="12"><title>MLOps &amp; AI Infrastructure</title></rect>
+<text class="ink" x="555" y="593" font-size="17" text-anchor="end" font-weight="600">3,123</text>
+<text class="muted" x="644" y="593" font-size="16" text-anchor="end">3.8%</text>
+<text class="muted" x="1054" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">14</text>
+<rect class="heat5" x="677" y="574" width="26.00" height="26"><title>MLOps &amp; data infra × Agents &amp; LLM apps · 1,172</title></rect>
+<rect class="heat5" x="705" y="574" width="26.00" height="26"><title>MLOps &amp; data infra × LLMs &amp; foundation models · 667</title></rect>
+<rect class="heat5" x="733" y="574" width="26.00" height="26"><title>MLOps &amp; data infra × Education &amp; lists · 618</title></rect>
+<rect class="heat3" x="761" y="574" width="26.00" height="26"><title>MLOps &amp; data infra × Inference &amp; serving · 240</title></rect>
+<rect class="heat4" x="789" y="574" width="26.00" height="26"><title>MLOps &amp; data infra × Deep learning frameworks · 260</title></rect>
+<rect class="heat3" x="817" y="574" width="26.00" height="26"><title>MLOps &amp; data infra × Computer vision · 191</title></rect>
+<rect class="heat2" x="845" y="574" width="26.00" height="26"><title>MLOps &amp; data infra × Generative media · 80</title></rect>
+<rect class="heat2" x="873" y="574" width="26.00" height="26"><title>MLOps &amp; data infra × Datasets &amp; benchmarks · 94</title></rect>
+<rect class="heat3" x="901" y="574" width="26.00" height="26"><title>MLOps &amp; data infra × NLP &amp; retrieval · 127</title></rect>
+<rect class="heat3" x="929" y="574" width="26.00" height="26"><title>MLOps &amp; data infra × Classical ML &amp; AutoML · 196</title></rect>
+<rect class="heat2" x="957" y="574" width="26.00" height="26"><title>MLOps &amp; data infra × Speech &amp; audio · 47</title></rect>
+<rect class="heat3" x="985" y="574" width="26.00" height="26"><title>MLOps &amp; data infra × Evaluation &amp; safety · 163</title></rect>
+<rect class="heat2" x="1013" y="574" width="26.00" height="26"><title>MLOps &amp; data infra × RL &amp; robotics · 43</title></rect>
+<path class="axis" d="M1046 579L1062 595" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<rect class="heat2" x="1069" y="574" width="26.00" height="26"><title>MLOps &amp; data infra × Graphs &amp; AI for science · 47</title></rect>
+<text class="muted" x="32" y="620" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">15</text>
+<text class="ink" x="66" y="621" font-size="16.5" text-anchor="start">Graphs &amp; AI for science</text>
+<rect class="bar" x="299" y="609" width="17.82" height="12"><title>Graph ML &amp; AI for Science</title></rect>
+<text class="ink" x="555" y="621" font-size="17" text-anchor="end" font-weight="600">2,937</text>
+<text class="muted" x="644" y="621" font-size="16" text-anchor="end">3.6%</text>
+<text class="muted" x="1082" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">15</text>
+<rect class="heat4" x="677" y="602" width="26.00" height="26"><title>Graphs &amp; AI for science × Agents &amp; LLM apps · 333</title></rect>
+<rect class="heat4" x="705" y="602" width="26.00" height="26"><title>Graphs &amp; AI for science × LLMs &amp; foundation models · 475</title></rect>
+<rect class="heat5" x="733" y="602" width="26.00" height="26"><title>Graphs &amp; AI for science × Education &amp; lists · 791</title></rect>
+<rect class="heat3" x="761" y="602" width="26.00" height="26"><title>Graphs &amp; AI for science × Inference &amp; serving · 136</title></rect>
+<rect class="heat5" x="789" y="602" width="26.00" height="26"><title>Graphs &amp; AI for science × Deep learning frameworks · 546</title></rect>
+<rect class="heat4" x="817" y="602" width="26.00" height="26"><title>Graphs &amp; AI for science × Computer vision · 307</title></rect>
+<rect class="heat2" x="845" y="602" width="26.00" height="26"><title>Graphs &amp; AI for science × Generative media · 82</title></rect>
+<rect class="heat4" x="873" y="602" width="26.00" height="26"><title>Graphs &amp; AI for science × Datasets &amp; benchmarks · 470</title></rect>
+<rect class="heat3" x="901" y="602" width="26.00" height="26"><title>Graphs &amp; AI for science × NLP &amp; retrieval · 136</title></rect>
+<rect class="heat3" x="929" y="602" width="26.00" height="26"><title>Graphs &amp; AI for science × Classical ML &amp; AutoML · 220</title></rect>
+<rect class="heat1" x="957" y="602" width="26.00" height="26"><title>Graphs &amp; AI for science × Speech &amp; audio · 11</title></rect>
+<rect class="heat3" x="985" y="602" width="26.00" height="26"><title>Graphs &amp; AI for science × Evaluation &amp; safety · 146</title></rect>
+<rect class="heat3" x="1013" y="602" width="26.00" height="26"><title>Graphs &amp; AI for science × RL &amp; robotics · 108</title></rect>
+<rect class="heat2" x="1041" y="602" width="26.00" height="26"><title>Graphs &amp; AI for science × MLOps &amp; data infra · 47</title></rect>
+<path class="axis" d="M1074 607L1090 623" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<path class="rule" d="M32 648L1068 648" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="ink" x="32" y="679" font-size="16" text-anchor="start" font-weight="600">Shared entries</text>
+<rect class="heat1" x="178" y="665" width="16.00" height="16"></rect>
+<text class="muted" x="201" y="679" font-size="15" text-anchor="start">1–24</text>
+<rect class="heat2" x="255" y="665" width="16.00" height="16"></rect>
+<text class="muted" x="278" y="679" font-size="15" text-anchor="start">25–99</text>
+<rect class="heat3" x="345" y="665" width="16.00" height="16"></rect>
+<text class="muted" x="368" y="679" font-size="15" text-anchor="start">100–249</text>
+<rect class="heat4" x="451" y="665" width="16.00" height="16"></rect>
+<text class="muted" x="474" y="679" font-size="15" text-anchor="start">250–499</text>
+<rect class="heat5" x="560" y="665" width="16.00" height="16"></rect>
+<text class="muted" x="583" y="679" font-size="15" text-anchor="start">≥500</text>
+<text class="accent" x="676" y="679" font-size="16" text-anchor="start" font-weight="600">Largest overlap · 02 × 04 · 6,544 entries</text>
+</svg>

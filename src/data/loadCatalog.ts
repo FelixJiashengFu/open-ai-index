@@ -1,4 +1,5 @@
 import { safeHttpUrl } from './safeUrl';
+import { buildLabelLists, buildTextIndex } from './searchIndex';
 import type {
   CatalogMeta,
   PlatformMeta,
@@ -21,6 +22,18 @@ export interface LoadedCatalog {
   platformIdxById: Record<string, number>;
   subIdxById: Record<string, number>;
   sourceIdxById: Record<string, number>;
+  /**
+   * Lower-cased label strings shared by many records. The search engine matches a query against these
+   * once per query instead of scanning a copy inside every record's haystack.
+   */
+  searchLabels: {
+    domains: string[];
+    subcategories: string[];
+    platforms: string[];
+    /** Registry channels that are searchable by name (generic GitHub channels are left out). */
+    registrySources: { bit: number; token: string }[];
+    languages: string[];
+  };
 }
 
 interface RawReposJson {
@@ -201,7 +214,11 @@ export function hydrateCatalog(
     if (curatedZh) {
       searchMetaLower = searchMetaLower ? `${searchMetaLower} ${curatedZh.toLowerCase()}` : curatedZh.toLowerCase();
     }
-    const searchAllLower = `${fullNameLower} ${descLower} ${topicsLower} ${searchMetaLower}`;
+    // Free text only; shared labels (domains, subfields, platform, registries, language) are matched
+    // once per query in searchEngine.ts
+    const searchTextLower = curatedZh
+      ? `${fullNameLower} ${descLower} ${topicsLower} ${curatedZh.toLowerCase()}`
+      : `${fullNameLower} ${descLower} ${topicsLower}`;
 
     return {
       id: idx,
@@ -234,7 +251,7 @@ export function hydrateCatalog(
       topics,
       topicsLower,
       searchMetaLower,
-      searchAllLower,
+      searchTextLower,
       homepage,
       releaseTag,
       starsDelta,
@@ -250,6 +267,9 @@ export function hydrateCatalog(
 
   const repoByNameLower = new Map<string, RepoRecord>();
   for (const r of repos) repoByNameLower.set(r.fullNameLower, r);
+  // Build the search index once here, so the first query is as fast as every later one.
+  buildTextIndex(repos);
+  buildLabelLists(repos);
 
   return {
     meta,
@@ -263,6 +283,13 @@ export function hydrateCatalog(
     platformIdxById,
     subIdxById,
     sourceIdxById,
+    searchLabels: {
+      domains: domainSearchStrings,
+      subcategories: subSearchStrings,
+      platforms: platformSearchStrings,
+      registrySources: registrySourceIndices,
+      languages: langNamesLower,
+    },
   };
 }
 

@@ -30,6 +30,7 @@ const { hydrateCatalog } = await importTsModule('src/data/loadCatalog.ts');
 const { DEFAULT_FILTERS, filterAndSortRepos } = await importTsModule('src/data/searchEngine.ts');
 const { getBilingualDescription } = await importTsModule('src/data/bilingualDesc.ts');
 const { safeHttpUrl } = await importTsModule('src/data/safeUrl.ts');
+const { textHits } = await importTsModule('src/data/searchIndex.ts');
 
 const metaPath = path.join(root, 'public/data/meta.json');
 const reposPath = path.join(root, 'public/data/repos.json');
@@ -112,7 +113,7 @@ for (const [q, slug] of [
   ['llama.cpp', 'ggml-org/llama.cpp'],
   ['langchain', 'langchain-ai/langchain'],
   ['ultralytics', 'ultralytics/ultralytics'],
-  ['comfyui', 'comfyanonymous/comfyui'],
+  ['comfyui', 'comfy-org/comfyui'],
 ]) {
   const { hits } = runQuery(`q="${q}"`, { q });
   if (!hits.slice(0, 10).some((r) => r.fullNameLower === slug)) {
@@ -270,6 +271,20 @@ for (const zhQ of ['大模型', '微调', '向量数据库', '语音合成']) {
     fail(`Bilingual synonym query "${zhQ}" returned 0 hits`);
   }
 }
+
+// 10b. The word index must find exactly the records a full substring scan finds
+for (const variant of ['llm', 'vllm', 'a', 'ml', '检索增强', '大模型', 'large language model', 'fine-tuning', 'c++', '.cpp']) {
+  const hits = textHits(catalog.repos, [variant]);
+  let mismatches = 0;
+  for (let i = 0; i < catalog.repos.length; i++) {
+    const expected = catalog.repos[i].searchTextLower.includes(variant) ? 1 : 0;
+    if (hits[i] !== expected) mismatches++;
+  }
+  if (mismatches > 0) {
+    fail(`Word index disagrees with a full substring scan for "${variant}" on ${mismatches} records`);
+  }
+}
+console.log('  [word index] matches a full substring scan for 10 sample variants');
 
 // 11. safeHttpUrl hardening edge cases
 const safeOk = safeHttpUrl('https://huggingface.co/models/') === 'https://huggingface.co/models/';

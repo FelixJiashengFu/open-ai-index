@@ -44,7 +44,7 @@ REQUIRED_BENCHMARKS = [
     "dmlc/xgboost",
     "ultralytics/ultralytics",
     "opencv/opencv",
-    "comfyanonymous/ComfyUI",
+    "Comfy-Org/ComfyUI",
     "huggingface/diffusers",
     "openai/whisper",
     "explosion/spaCy",
@@ -227,7 +227,9 @@ def main() -> int:
         return 1
     lic_names = [str(x.get("name") or "") for x in (meta.get("licenses") or []) if x.get("name")]
     if len(lic_names) != len({n.lower() for n in lic_names}):
-        print(f"FAIL: Case-duplicate licenses in meta.json: {lic_names}")
+        seen: dict[str, str] = {}
+        dups = [n for n in lic_names if seen.setdefault(n.lower(), n) != n]
+        print(f"FAIL: Case-duplicate licenses in meta.json: {dups}")
         return 1
     lang_names = [str(x.get("name") or "") for x in (meta.get("languages") or []) if x.get("name")]
     if len(lang_names) != len({n.lower() for n in lang_names}) or "FORTRAN" in lang_names:

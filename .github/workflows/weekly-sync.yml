@@ -76,7 +76,10 @@ jobs:
           #    repos they link to are hydrated as first-class records with their provenance bits.
           python -u scripts/crawl_github_ai.py --mode "$MODE"
 
-          # 5. Cross-platform merge & catalog build + circuit breaker
+          # 5. Curated Chinese descriptions (data/zh_shards) -> public/data/desc_zh.json
+          python -u scripts/merge_zh_shards.py --check-seeds
+
+          # 6. Cross-platform merge & catalog build + circuit breaker
           RECLASSIFY_FLAG=""
           if [[ "$MODE" == "full" ]]; then
             RECLASSIFY_FLAG="--reclassify"

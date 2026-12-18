@@ -1,5 +1,6 @@
 import type { FilterState, RepoRecord } from '../types/catalog';
 import type { LoadedCatalog } from './loadCatalog';
+import { markLabelHits, textHits } from './searchIndex';
 
 const SYSTEMS_LANGS = new Set(['rust', 'julia', 'c++', 'c', 'zig', 'fortran']);
 
@@ -191,6 +192,61 @@ export const DEFAULT_FILTERS: FilterState = {
   pageSize: 30,
 };
 
+interface LabelMatch {
+  any: boolean;
+  domBits: number;
+  subs: Uint8Array;
+  plats: Uint8Array;
+  srcBits: number;
+  langs: Uint8Array;
+}
+
+/** Which shared labels contain any variant of one term group; computed once per query. */
+function matchSharedLabels(catalog: LoadedCatalog, variants: string[]): LabelMatch {
+  const L = catalog.searchLabels;
+  const hit = (label: string) => {
+    for (let v = 0; v < variants.length; v++) if (label.includes(variants[v])) return true;
+    return false;
+  };
+  let any = false;
+  let domBits = 0;
+  L.domains.forEach((d, i) => {
+    if (hit(d)) {
+      domBits |= 1 << i;
+      any = true;
+    }
+  });
+  const subs = new Uint8Array(L.subcategories.length);
+  L.subcategories.forEach((sub, i) => {
+    if (hit(sub)) {
+      subs[i] = 1;
+      any = true;
+    }
+  });
+  const plats = new Uint8Array(L.platforms.length);
+  L.platforms.forEach((p, i) => {
+    if (hit(p)) {
+      plats[i] = 1;
+      any = true;
+    }
+  });
+  let srcBits = 0;
+  for (const src of L.registrySources) {
+    if (hit(src.token)) {
+      srcBits |= src.bit;
+      any = true;
+    }
+  }
+  const langs = new Uint8Array(L.languages.length);
+  L.languages.forEach((l, i) => {
+    if (hit(l)) {
+      langs[i] = 1;
+      any = true;
+    }
+  });
+  return { any, domBits, subs, plats, srcBits, langs };
+}
+
 export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState): RepoRecord[] {
   const pq = parseSearchQuery(filters.q, catalog);
   if (pq.opDomainImpossible) return [];
@@ -225,10 +281,40 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
   const out: RepoRecord[] = [];
   const list = catalog.repos;
   const termGroupCount = pq.termGroups.length;
-  const negCount = pq.negTerms.length;
+  const labelMatches = pq.termGroups.map((variants) => matchSharedLabels(catalog, variants));
+  const pieceCache = new Map<string, Uint8Array>();
+  // Records that pass every term group (own text or a shared label), worked out with the text index
+  // so the main loop below only visits candidates.
+  let candidates: Uint8Array | null = null;
+  for (let g = 0; g < pq.termGroups.length; g++) {
+    const hits = textHits(list, pq.termGroups[g], pieceCache);
+    const lm = labelMatches[g];
+    if (lm.any) markLabelHits(list, lm, hits);
+    if (candidates === null) candidates = hits;
+    else for (let i = 0; i < hits.length; i++) candidates[i] &= hits[i];
+  }
+  // Negative terms look only at name, description and topics; the index narrows who to check.
+  let negHits: Uint8Array | null = null;
+  if (pq.negTerms.length > 0) {
+    negHits = textHits(list, pq.negTerms, pieceCache);
+    for (let i = 0; i < negHits.length; i++) {
+      if (negHits[i] === 0) continue;
+      const r = list[i];
+      let hit = false;
+      for (const neg of pq.negTerms) {
+        if (r.fullNameLower.includes(neg) || r.descLower.includes(neg) || r.topicsLower.includes(neg)) {
+          hit = true;
+          break;
+        }
+      }
+      if (!hit) negHits[i] = 0;
+    }
+  }
   const hasStarOp = pq.starsMin >= 0 || pq.starsMax < Infinity;
 
   for (let i = 0; i < list.length; i++) {
+    if (candidates !== null && candidates[i] === 0) continue;
+    if (negHits !== null && negHits[i] === 1) continue;
     const r = list[i];
 
     if ((filters.hideArchived || pq.excludeArchivedOp) && r.isArchived) continue;
@@ -292,43 +378,6 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
     if (filters.freshness === '180d' && r.pushedDays > 180) continue;
     if (filters.freshness === '365d' && r.pushedDays > 365) continue;
 
-    if (negCount > 0) {
-      let hitNeg = false;
-      for (let n = 0; n < negCount; n++) {
-        const neg = pq.negTerms[n];
-        if (
-          r.fullNameLower.includes(neg) ||
-          r.descLower.includes(neg) ||
-          r.topicsLower.includes(neg)
-        ) {
-          hitNeg = true;
-          break;
-        }
-      }
-      if (hitNeg) continue;
-    }
-
-    // Multi-term keyword + bilingual synonym match across pre-joined searchAllLower haystack
-    if (termGroupCount > 0) {
-      const hay = r.searchAllLower;
-      let matchedAll = true;
-      for (let g = 0; g < termGroupCount; g++) {
-        const variants = pq.termGroups[g];
-        let matchedGroup = false;
-        for (let v = 0; v < variants.length; v++) {
-          if (hay.includes(variants[v])) {
-            matchedGroup = true;
-            break;
-          }
-        }
-        if (!matchedGroup) {
-          matchedAll = false;
-          break;
-        }
-      }
-      if (!matchedAll) continue;
-    }
-
     out.push(r);
   }
 
@@ -343,6 +392,9 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
     const qJoined = primaryTerms.join(' ');
     const slashQ = `/${qJoined}`;
     const boost = new Uint8Array(list.length);
+    // A record whose own text lacks a primary term cannot match it in its name, description or topics
+    // (only its language is left to check), so the index answers those cases without string scans.
+    const primaryHits = primaryTerms.map((t) => textHits(list, [t], pieceCache));
     for (let i = 0; i < out.length; i++) {
       const r = out[i];
       let b = 0;
@@ -355,7 +407,9 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
       let directAll = true;
       for (let t = 0; t < termGroupCount; t++) {
         const primary = pq.termGroups[t][0];
-        if (r.fullNameLower.includes(primary)) {
+        if (primaryHits[t][r.id] === 0) {
+          if (!r.langLower.includes(primary)) directAll = false;
+        } else if (r.fullNameLower.includes(primary)) {
           nameHits++;
         } else if (!r.descLower.includes(primary) && !r.topicsLower.includes(primary) && !r.langLower.includes(primary)) {
           directAll = false;
@@ -367,11 +421,19 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
         boost[r.id] = b;
       }
     }
-    out.sort((a, b) => {
-      const diff = boost[b.id] - boost[a.id];
-      if (diff !== 0) return diff;
-      return b.quality - a.quality || b.stars - a.stars;
-    });
+    // `out` keeps catalog order, which is already quality desc then stars desc, so a stable bucket
+    // pass by boost (highest first) gives exactly the order of sorting by (boost, quality, stars).
+    const buckets: RepoRecord[][] = [];
+    for (let i = 0; i < out.length; i++) {
+      const b = boost[out[i].id];
+      (buckets[b] ??= []).push(out[i]);
+    }
+    let w = 0;
+    for (let b = buckets.length - 1; b >= 0; b--) {
+      const bucket = buckets[b];
+      if (!bucket) continue;
+      for (let j = 0; j < bucket.length; j++) out[w++] = bucket[j];
+    }
   } else if (filters.sort === 'stars') {
     // Stars and citations are different units: rank repository stars/likes first, papers by citations after.
     const starOf = (r: RepoRecord) => (r.metric === 'citations' ? -1 : r.stars);

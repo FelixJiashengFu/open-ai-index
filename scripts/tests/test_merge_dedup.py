@@ -242,6 +242,48 @@ class OwnerFloodCapTests(unittest.TestCase):
         self.assertEqual(len(dropped), 40 - map_mod.OWNER_FLOOD_CAP)
 
 
+class CatalogBudgetTests(unittest.TestCase):
+    @staticmethod
+    def _rec(name: str, quality: float, platform_idx: int = 0, src_mask: int = 1, stars: int = 100) -> dict:
+        return {
+            "full_name": name, "desc": "x" * 200, "created_date": "2024-01-01", "sub_idxs": [1],
+            "topics": ["llm"], "homepage": "", "release_tag": "", "platform_idx": platform_idx,
+            "url": "" if platform_idx == 0 else f"https://example.org/{name}", "install_cmd": "",
+            "quality": quality, "stars": stars, "src_mask": src_mask,
+        }
+
+    def test_under_budget_keeps_everything(self) -> None:
+        recs = [self._rec(f"o/r{i}", 50.0) for i in range(5)]
+        kept, n = map_mod.trim_to_catalog_budget(recs, budget_bytes=10**9)
+        self.assertEqual(n, 0)
+        self.assertEqual(len(kept), 5)
+
+    def test_drops_lowest_quality_github_first_and_spares_curated_and_hubs(self) -> None:
+        seed_bit = taxonomy.SOURCE_BIT["seed"]
+        joss_bit = taxonomy.SOURCE_BIT["joss"]
+        recs = [
+            self._rec("o/low", 10.0),
+            self._rec("o/mid", 40.0),
+            self._rec("o/high", 90.0),
+            self._rec("o/seed-low", 5.0, src_mask=seed_bit),
+            self._rec("o/joss-low", 6.0, src_mask=joss_bit),
+            self._rec("hf:model-low", 1.0, platform_idx=1),
+            self._rec("o/landmark-stale", 2.0, stars=25000),
+        ]
+        per_row = map_mod.estimate_row_bytes(recs[0])
+        # Room for five rows: the two lowest-quality uncurated, little-known GitHub repos must go
+        kept, n = map_mod.trim_to_catalog_budget(recs, budget_bytes=per_row * 5 + per_row // 2)
+        names = {r["full_name"] for r in kept}
+        self.assertEqual(n, 2)
+        self.assertNotIn("o/low", names)
+        self.assertNotIn("o/mid", names)
+        self.assertTrue({"o/high", "o/seed-low", "o/joss-low", "hf:model-low", "o/landmark-stale"} <= names)
+        # Order of the survivors is preserved
+        self.assertEqual(
+            [r["full_name"] for r in kept], ["o/high", "o/seed-low", "o/joss-low", "hf:model-low", "o/landmark-stale"]
+        )
+
+
 class SpuriousGoModuleTests(unittest.TestCase):
     def test_go_proxy_entries_kept_only_for_go_repos(self) -> None:
         from merge_all_platforms import is_spurious_go_module

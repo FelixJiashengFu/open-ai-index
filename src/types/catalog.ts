@@ -98,7 +98,8 @@ export interface RepoRecord {
   topics: string[];
   topicsLower: string;
   searchMetaLower: string;
-  searchAllLower: string;
+  /** Lower-cased name, description, topics and curated Chinese description. */
+  searchTextLower: string;
   homepage: string;
   releaseTag: string;
   starsDelta: number;

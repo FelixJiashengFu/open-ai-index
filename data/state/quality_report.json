@@ -1,123 +1,114 @@
 {
-  "generated_at": "2026-12-18T17:07:11Z",
-  "mode": "full",
-  "reclassified": true,
-  "total_repos": 81878,
-  "github_count": 53002,
-  "non_github_count": 28876,
-  "github_before_reclassify": 83860,
+  "generated_at": "2026-12-21T13:10:53Z",
+  "mode": "weekly",
+  "reclassified": false,
+  "total_repos": 81036,
+  "github_count": 50401,
+  "non_github_count": 30635,
+  "github_before_reclassify": 64822,
   "github_purged_count": 0,
-  "carried_over_non_github": 0,
+  "carried_over_non_github": 18768,
   "carried_over_purged": 0,
-  "filtered_out_count": 32540,
+  "filtered_out_count": 15188,
   "top_reject_reasons": {
-    "catalog_budget": 30858,
-    "insufficient_evidence": 881,
-    "non_github_no_ai_evidence": 744,
-    "empty_record": 12,
-    "spam:nsfw": 5,
-    "trap:typescript transformer": 5,
-    "spam:captcha solver": 4,
-    "spam:jailbreak prompts": 4,
-    "trap:json transformer": 3,
-    "spam:ai humanizer": 2,
-    "spam:jailbreak prompt": 2,
-    "spam:memecoin": 2,
-    "spam:reverse engineered api": 2,
-    "trap:type inference": 2,
-    "trap:vector drawing": 2,
-    "awesome_non_ai": 1,
+    "catalog_budget": 14421,
+    "insufficient_evidence": 548,
+    "non_github_no_ai_evidence": 198,
+    "empty_record": 4,
+    "spam:nsfw": 3,
+    "spam:jailbreak prompts": 2,
+    "spam:pump.fun": 2,
+    "trap:typescript transformer": 2,
     "spam:account generator": 1,
-    "spam:adult content": 1,
+    "spam:ai humanizer": 1,
     "spam:aimbot": 1,
-    "spam:leaked system prompts": 1,
+    "spam:jailbreak prompt": 1,
     "spam:like bot": 1,
-    "spam:pump.fun": 1,
-    "spam:rug pull": 1,
-    "spam:sex chat": 1,
-    "trap:arbitrage bot": 1
+    "spam:memecoin": 1,
+    "spam:reverse engineered api": 1,
+    "trap:vector drawing": 1
   },
   "top_dropped_github_samples": [],
   "hygiene": {
-    "unspecified_license_count": 20157,
-    "unspecified_license_pct": 24.62,
-    "other_language_count": 12020,
-    "other_language_pct": 14.68,
+    "unspecified_license_count": 19922,
+    "unspecified_license_pct": 24.58,
+    "other_language_count": 12665,
+    "other_language_pct": 15.63,
     "malformed_homepage_count": 0,
     "case_duplicate_licenses": 0,
     "case_duplicate_languages": 0,
-    "unique_full_names": 81878
+    "unique_full_names": 81036
   },
   "platforms": {
-    "github": 53002,
-    "huggingface": 13994,
-    "hf-datasets": 4988,
-    "hf-spaces": 1998,
-    "model-hubs": 1093,
-    "pypi": 2376,
-    "packages": 2381,
-    "gitlab": 1254,
-    "zenodo": 787,
+    "github": 50401,
+    "huggingface": 14141,
+    "hf-datasets": 5986,
+    "hf-spaces": 2139,
+    "model-hubs": 1096,
+    "pypi": 2593,
+    "packages": 2630,
+    "gitlab": 1256,
+    "zenodo": 789,
     "academic-web": 5
   },
   "domains": {
-    "llm-foundation": 21010,
-    "inference-serving": 14365,
-    "agents-apps": 23920,
-    "dl-frameworks": 10152,
-    "classical-ml": 5147,
-    "computer-vision": 9596,
-    "generative-media": 8537,
-    "speech-audio": 4682,
-    "nlp": 5512,
-    "rl-robotics": 3610,
-    "mlops-data": 3123,
-    "evaluation-safety": 4138,
-    "datasets-data": 6023,
-    "graph-science-ml": 2937,
-    "general-education": 15841
+    "llm-foundation": 20714,
+    "inference-serving": 14277,
+    "agents-apps": 24187,
+    "dl-frameworks": 9465,
+    "classical-ml": 5016,
+    "computer-vision": 9363,
+    "generative-media": 8378,
+    "speech-audio": 4752,
+    "nlp": 5308,
+    "rl-robotics": 3459,
+    "mlops-data": 3133,
+    "evaluation-safety": 4127,
+    "datasets-data": 6922,
+    "graph-science-ml": 2858,
+    "general-education": 14710
   },
   "thinnest_subcategories": [
     {
       "id": "feature-stores-versioning",
-      "count": 113
+      "count": 130
     },
     {
       "id": "scientific-ml",
-      "count": 256
+      "count": 249
     },
     {
       "id": "distributed-training",
-      "count": 276
+      "count": 275
     },
     {
       "id": "data-collection-tools",
-      "count": 292
+      "count": 303
     },
     {
       "id": "instruction-preference-data",
-      "count": 310
+      "count": 321
     },
     {
       "id": "synthetic-data-generation",
-      "count": 333
+      "count": 321
     },
     {
       "id": "data-labeling",
-      "count": 336
+      "count": 330
     },
     {
       "id": "anomaly-detection",
-      "count": 366
+      "count": 352
     },
     {
       "id": "experiment-tracking",
-      "count": 389
+      "count": 364
     },
     {
       "id": "game-ai-multiagent",
-      "count": 389
+      "count": 369
     }
   ],
-  "repos_json_bytes": 30398002
+  "repos_json_bytes": 30405021
 }

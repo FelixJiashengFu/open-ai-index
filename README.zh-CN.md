@@ -7,10 +7,10 @@
 <h1>OpenAIIndex · 全球多平台开源人工智能图谱</h1>
 
 <p><b>每周自动更新的开源人工智能全景图谱：大模型与基础模型、推理与部署、智能体与 RAG、深度学习框架、经典机器学习、计算机视觉、图像与视频生成、语音、自然语言处理、强化学习与机器人、MLOps、评测与安全、数据集，以及科学智能</b><br>
-81,878 个已核验条目 · 10 大平台 · 25 条发现通道 · 15 大领域 · 82 个子方向 · 中英双语检索（单次查询 &lt; 60 ms）</p>
+81,036 个已核验条目 · 10 大平台 · 25 条发现通道 · 15 大领域 · 82 个子方向 · 中英双语检索（单次查询 &lt; 60 ms）</p>
 
 <p>
-  <a href="https://felixjiashengfu.github.io/open-ai-index/"><img alt="在线图谱 81,878 条目" src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E5%9B%BE%E8%B0%B1-81%2C878%20%E6%9D%A1%E7%9B%AE-7c3aed?style=flat-square"></a>
+  <a href="https://felixjiashengfu.github.io/open-ai-index/"><img alt="在线图谱 81,036 条目" src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E5%9B%BE%E8%B0%B1-81%2C036%20%E6%9D%A1%E7%9B%AE-7c3aed?style=flat-square"></a>
   <a href="#生态全景10-大平台"><img alt="平台与通道" src="https://img.shields.io/badge/%E8%A6%86%E7%9B%96%E5%B9%B3%E5%8F%B0-10%20%C2%B7%2025%20%E9%80%9A%E9%81%93-0f766e?style=flat-square"></a>
   <a href="#15-大人工智能领域"><img alt="领域与子方向" src="https://img.shields.io/badge/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E9%A2%86%E5%9F%9F-15%20%C2%B7%2082%20%E5%AD%90%E6%96%B9%E5%90%91-ea580c?style=flat-square"></a>
   <a href="docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md"><img alt="20 项数理核验" src="https://img.shields.io/badge/%E6%95%B0%E7%90%86%E6%A0%B8%E9%AA%8C-20%20%E9%A1%B9-15803d?style=flat-square"></a>
@@ -33,7 +33,7 @@
 
 <img src="docs/assets/hero-preview.zh.svg" width="920" alt="各领域的收录量和领域交集。条形图列出 15 个领域的数量与占比，热图显示每对领域共有的条目数。">
 
-<sub>图 A 的占比以全库 81,878 条记录为分母，同一条记录可归入多个领域。图 B 的行列沿用图 A 的领域编号，斜线表示同一领域。</sub>
+<sub>图 A 的占比以全库 81,036 条记录为分母，同一条记录可归入多个领域。图 B 的行列沿用图 A 的领域编号，斜线表示同一领域。</sub>
 
 </div>
 
@@ -55,47 +55,47 @@
 
 <table>
   <tr>
-    <td align="center" width="25%"><h3>81,878</h3><sub>已核验人工智能条目<br>53,002 个 GitHub · 28,876 个 GitHub 之外</sub></td>
+    <td align="center" width="25%"><h3>81,036</h3><sub>已核验人工智能条目<br>50,401 个 GitHub · 30,635 个 GitHub 之外</sub></td>
     <td align="center" width="25%"><h3>10 × 25</h3><sub>有收录的平台<br>× 发现通道</sub></td>
-    <td align="center" width="25%"><h3>22,355</h3><sub>活跃小众宝藏（&lt;150★）<br>来自 G = 0.8375 的长尾</sub></td>
-    <td align="center" width="25%"><h3>&lt; 60 ms</h3><sub>CI 检索延迟门槛<br>28.99 MB 列式索引（1.61×）</sub></td>
+    <td align="center" width="25%"><h3>22,638</h3><sub>活跃小众宝藏（&lt;150★）<br>来自 G = 0.8377 的长尾</sub></td>
+    <td align="center" width="25%"><h3>&lt; 60 ms</h3><sub>CI 检索延迟门槛<br>29.00 MB 列式索引（1.60×）</sub></td>
   </tr>
 </table>
 
 | 你想做什么 | 入口 | 能得到什么 |
 |---|---|---|
-| **交互式浏览并筛选全部 81,878 个条目** | [**在线网页图谱**](https://felixjiashengfu.github.io/open-ai-index/)（`src/`） | 支持 `lang:`、`license:`、`platform:`、`stars:>`、`-排除词`；中英同义词（如 大模型 ↔ LLM）；15 大领域、10 个平台；洛伦兹曲线与可靠性分析；CSV/JSON 导出 |
-| **阅读 8 章数理与架构说明** | [`docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md`](docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md) | 从 25 位来源掩码、基尼系数 $`G=0.8375`$ 到 $`s^\star=8{,}184\star`$ 饱和点的推导，附 20 项核验 |
-| **在代码中查询紧凑索引** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | 21 列字典/位掩码结构（比键值 JSON 小 `1.61×`），外加 473 条 [`desc_zh.json`](public/data/desc_zh.json) 中文简介 |
+| **交互式浏览并筛选全部 81,036 个条目** | [**在线网页图谱**](https://felixjiashengfu.github.io/open-ai-index/)（`src/`） | 支持 `lang:`、`license:`、`platform:`、`stars:>`、`-排除词`；中英同义词（如 大模型 ↔ LLM）；15 大领域、10 个平台；洛伦兹曲线与可靠性分析；CSV/JSON 导出 |
+| **阅读 8 章数理与架构说明** | [`docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md`](docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md) | 从 25 位来源掩码、基尼系数 $`G=0.8377`$ 到 $`s^\star=8{,}184\star`$ 饱和点的推导，附 20 项核验 |
+| **在代码中查询紧凑索引** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | 21 列字典/位掩码结构（比键值 JSON 小 `1.60×`），外加 473 条 [`desc_zh.json`](public/data/desc_zh.json) 中文简介 |
 | **推荐遗漏的项目或本地同步** | [提交 Issue](https://github.com/FelixJiashengFu/open-ai-index/issues/new?template=submit-repo.yml) · [`scripts/sync_refresh.py`](scripts/sync_refresh.py) | 接受来自 10 个平台的推荐，并支持批量刷新 |
 
 三项工程保证：
 
 1. **噪声在入库前就被过滤**：GitHub 话题按话题设星标门槛；Hugging Face、Ollama、Kaggle、PyPI 等注册表设点赞、拉取或下载门槛；大量低星仓库的账号与 Hugging Face 作者设收录上限。[`score_ai_relevance`](scripts/taxonomy.py) 拒收只是提到 AI 的通用软件（`react`、`vscode`、`home-assistant`、`kubernetes`）、作业与教程仓库、加密货币 “AI” 机器人、保险 “agent” 门户和变压器绕线硬件；可信 AI 组织与人工种子优先。单元测试与目录门禁会检查这一点。
-2. **每个项目只出现一次**：当 PyPI、conda-forge、Hugging Face、Zenodo 或论文记录与其他记录共享 GitHub 仓库名、DOI 或专属主页时，`merge_all_platforms.py` 把它并入同一张卡片。来源位、规范化许可证、安装命令与论文链接一并保留。全部 81,878 条记录中 **`full_name` 重复数为零**。
-3. **数量守恒、输出确定**：平台、语言、许可证三种划分各自精确加总为 $`81{,}878`$；`scripts/gen_visuals.py` 每次运行都生成逐字节相同的 SVG 图。
+2. **每个项目只出现一次**：当 PyPI、conda-forge、Hugging Face、Zenodo 或论文记录与其他记录共享 GitHub 仓库名、DOI 或专属主页时，`merge_all_platforms.py` 把它并入同一张卡片。来源位、规范化许可证、安装命令与论文链接一并保留。全部 81,036 条记录中 **`full_name` 重复数为零**。
+3. **数量守恒、输出确定**：平台、语言、许可证三种划分各自精确加总为 $`81{,}036`$；`scripts/gen_visuals.py` 每次运行都生成逐字节相同的 SVG 图。
 
 ---
 
 ## 生态全景（10 大平台）
 
 <div align="center">
-<img src="docs/assets/ecosystem-panorama.zh.svg" width="920" alt="各平台收录量（对数刻度），以及最常见的十种语言和许可证标注。35.3% 的条目来自 GitHub 之外。">
+<img src="docs/assets/ecosystem-panorama.zh.svg" width="920" alt="各平台收录量（对数刻度），以及最常见的十种语言和许可证标注。37.8% 的条目来自 GitHub 之外。">
 </div>
 
 <!-- oci:sort-rows col=4 -->
 
 | # | 平台 ID | 集成来源与覆盖范围 | 条目数 | 占比 |
 |---:|---|---|---:|---:|
-| 0 | `github` | 603 个带星标门槛的 AI 话题、90 条 README 查询、203 个 AI 组织与实验室、22 个 awesome 清单、JOSS、arXiv 与 Hugging Face Papers 代码链接、crates.io、npm、416 个人工种子 | **53,002** | 64.7% |
-| 1 | `huggingface` | 点赞与下载量过线的 Hugging Face 模型，按作者设上限，去掉量化转存与合并刷量（`Llama 3.1`、`Qwen`、`Whisper`） | **13,994** | 17.1% |
-| 2 | `hf-datasets` | 点赞过线的 Hugging Face 数据集（`FineWeb`、`The Stack`、`OpenAssistant`） | **4,988** | 6.1% |
-| 3 | `packages` | 经 ecosyste.ms 关键词索引汇总的 npm、crates.io、CRAN、Julia 等注册表 | **2,381** | 2.9% |
-| 4 | `pypi` | 经 ecosyste.ms 与 conda-forge 频道索引汇总、有简介且确有人用的 PyPI 与 conda-forge 包 | **2,376** | 2.9% |
-| 5 | `hf-spaces` | 点赞过线的 Hugging Face Spaces：排行榜、演示与工具 | **1,998** | 2.4% |
-| 6 | `gitlab` | GitLab.com、Codeberg 与 SourceForge 上的 AI 项目 | **1,254** | 1.5% |
-| 7 | `model-hubs` | Ollama 模型库（按拉取次数）与 Kaggle Models（按投票） | **1,093** | 1.3% |
-| 8 | `zenodo` | Zenodo 上带 DOI 的 AI 软件与模型存档 | **787** | 1.0% |
+| 0 | `github` | 603 个带星标门槛的 AI 话题、90 条 README 查询、203 个 AI 组织与实验室、22 个 awesome 清单、JOSS、arXiv 与 Hugging Face Papers 代码链接、crates.io、npm、416 个人工种子 | **50,401** | 62.2% |
+| 1 | `huggingface` | 点赞与下载量过线的 Hugging Face 模型，按作者设上限，去掉量化转存与合并刷量（`Llama 3.1`、`Qwen`、`Whisper`） | **14,141** | 17.5% |
+| 2 | `hf-datasets` | 点赞过线的 Hugging Face 数据集（`FineWeb`、`The Stack`、`OpenAssistant`） | **5,986** | 7.4% |
+| 3 | `packages` | 经 ecosyste.ms 关键词索引汇总的 npm、crates.io、CRAN、Julia 等注册表 | **2,630** | 3.2% |
+| 4 | `pypi` | 经 ecosyste.ms 与 conda-forge 频道索引汇总、有简介且确有人用的 PyPI 与 conda-forge 包 | **2,593** | 3.2% |
+| 5 | `hf-spaces` | 点赞过线的 Hugging Face Spaces：排行榜、演示与工具 | **2,139** | 2.6% |
+| 6 | `gitlab` | GitLab.com、Codeberg 与 SourceForge 上的 AI 项目 | **1,256** | 1.5% |
+| 7 | `model-hubs` | Ollama 模型库（按拉取次数）与 Kaggle Models（按投票） | **1,096** | 1.4% |
+| 8 | `zenodo` | Zenodo 上带 DOI 的 AI 软件与模型存档 | **789** | 1.0% |
 | 9 | `academic-web` | 从项目或实验室页面发布的经典程序（`word2vec`） | **5** | 0.0% |
 
 <!-- /oci:sort-rows -->
@@ -104,27 +104,27 @@
 
 ## 15 大人工智能领域
 
-每条记录带有 15 位领域位掩码（`domMask`）以及指向 82 个子方向的索引列表（`subIdxs`）。全库 81,878 条记录共有 **138,593** 次领域归属，平均每个条目 **1.693** 个领域；香农熵 $`H = 3.590\text{ bits}`$，达到 $`\log_2 15`$ 的 **91.9%**：
+每条记录带有 15 位领域位掩码（`domMask`）以及指向 82 个子方向的索引列表（`subIdxs`）。全库 81,036 条记录共有 **136,669** 次领域归属，平均每个条目 **1.687** 个领域；香农熵 $`H = 3.592\text{ bits}`$，达到 $`\log_2 15`$ 的 **91.9%**：
 
 <!-- oci:sort-rows col=5 -->
 
 | # | 领域 ID | 中英文范围 | 子方向 | 收录条目 | 代表性旗舰项目 |
 |---:|---|---|---:|---:|---|
-| 1 | `agents-apps` | 智能体与大模型应用 · Agents & LLM Applications | 7 | **23,920** | `LangChain`、`LangGraph`、`AutoGen`、`CrewAI`、`LlamaIndex`、`Open WebUI` |
-| 2 | `llm-foundation` | 大模型与基础模型 · LLMs & Foundation Models | 5 | **21,010** | `Llama`、`Qwen`、`DeepSeek-V3`、`Gemma`、`PEFT`、`TRL` |
-| 3 | `general-education` | 通用工具、学习资源与论文代码 · General, Learning & Paper Code | 4 | **15,841** | `nanoGPT`、`d2l`、`LLMs-from-scratch`、`micrograd`、课程、awesome 清单 |
-| 4 | `inference-serving` | 推理、部署与加速 · Inference, Serving & Acceleration | 7 | **14,365** | `vLLM`、`SGLang`、`llama.cpp`、`Ollama`、`TensorRT-LLM`、`Triton` |
-| 5 | `dl-frameworks` | 深度学习框架与训练 · Deep Learning Frameworks & Training | 5 | **10,152** | `PyTorch`、`TensorFlow`、`JAX`、`Keras`、`MLX`、`DeepSpeed` |
-| 6 | `computer-vision` | 计算机视觉 · Computer Vision | 7 | **9,596** | `Ultralytics YOLO`、`Detectron2`、`Segment Anything`、`timm`、`OpenCV`、`PaddleOCR` |
-| 7 | `generative-media` | 图像与视频生成 · Generative Image & Video | 5 | **8,537** | `Diffusers`、`ComfyUI`、`Stable Diffusion WebUI`、`FLUX`、`ControlNet` |
-| 8 | `datasets-data` | 数据集与数据工程 · Datasets & Data Engineering | 5 | **6,023** | `datasets`、`datatrove`、`Dolma`、`RedPajama`、`distilabel`、`Crawl4AI` |
-| 9 | `nlp` | 自然语言处理 · Natural Language Processing | 4 | **5,512** | `spaCy`、`tokenizers`、`SentencePiece`、`NLTK`、`HanLP`、`fairseq` |
-| 10 | `classical-ml` | 经典机器学习与数据科学 · Classical ML & Data Science | 7 | **5,147** | `scikit-learn`、`XGBoost`、`LightGBM`、`CatBoost`、`Prophet`、`Optuna` |
-| 11 | `speech-audio` | 语音与音频 · Speech & Audio | 5 | **4,682** | `Whisper`、`faster-whisper`、`whisper.cpp`、`ESPnet`、`Coqui TTS`、`ChatTTS` |
-| 12 | `evaluation-safety` | 评测、可解释性与安全 · Evaluation, Interpretability & Safety | 6 | **4,138** | `lm-evaluation-harness`、`OpenCompass`、`HELM`、`SHAP`、`Captum`、`promptfoo` |
-| 13 | `rl-robotics` | 强化学习与机器人 · Reinforcement Learning & Robotics | 5 | **3,610** | `Gymnasium`、`Stable-Baselines3`、`CleanRL`、`MuJoCo`、`LeRobot`、`OpenVLA` |
-| 14 | `mlops-data` | MLOps 与 AI 基础设施 · MLOps & AI Infrastructure | 7 | **3,123** | `MLflow`、`Ray`、`Weights & Biases`、`Faiss`、`BentoML`、`Gradio` |
-| 15 | `graph-science-ml` | 图机器学习与科学智能 · Graph ML & AI for Science | 3 | **2,937** | `PyG`、`DGL`、`OGB`、`AlphaFold`、`GraphCast`、`DeepXDE` |
+| 1 | `agents-apps` | 智能体与大模型应用 · Agents & LLM Applications | 7 | **24,187** | `LangChain`、`LangGraph`、`AutoGen`、`CrewAI`、`LlamaIndex`、`Open WebUI` |
+| 2 | `llm-foundation` | 大模型与基础模型 · LLMs & Foundation Models | 5 | **20,714** | `Llama`、`Qwen`、`DeepSeek-V3`、`Gemma`、`PEFT`、`TRL` |
+| 3 | `general-education` | 通用工具、学习资源与论文代码 · General, Learning & Paper Code | 4 | **14,710** | `nanoGPT`、`d2l`、`LLMs-from-scratch`、`micrograd`、课程、awesome 清单 |
+| 4 | `inference-serving` | 推理、部署与加速 · Inference, Serving & Acceleration | 7 | **14,277** | `vLLM`、`SGLang`、`llama.cpp`、`Ollama`、`TensorRT-LLM`、`Triton` |
+| 5 | `dl-frameworks` | 深度学习框架与训练 · Deep Learning Frameworks & Training | 5 | **9,465** | `PyTorch`、`TensorFlow`、`JAX`、`Keras`、`MLX`、`DeepSpeed` |
+| 6 | `computer-vision` | 计算机视觉 · Computer Vision | 7 | **9,363** | `Ultralytics YOLO`、`Detectron2`、`Segment Anything`、`timm`、`OpenCV`、`PaddleOCR` |
+| 7 | `generative-media` | 图像与视频生成 · Generative Image & Video | 5 | **8,378** | `Diffusers`、`ComfyUI`、`Stable Diffusion WebUI`、`FLUX`、`ControlNet` |
+| 8 | `datasets-data` | 数据集与数据工程 · Datasets & Data Engineering | 5 | **6,922** | `datasets`、`datatrove`、`Dolma`、`RedPajama`、`distilabel`、`Crawl4AI` |
+| 9 | `nlp` | 自然语言处理 · Natural Language Processing | 4 | **5,308** | `spaCy`、`tokenizers`、`SentencePiece`、`NLTK`、`HanLP`、`fairseq` |
+| 10 | `classical-ml` | 经典机器学习与数据科学 · Classical ML & Data Science | 7 | **5,016** | `scikit-learn`、`XGBoost`、`LightGBM`、`CatBoost`、`Prophet`、`Optuna` |
+| 11 | `speech-audio` | 语音与音频 · Speech & Audio | 5 | **4,752** | `Whisper`、`faster-whisper`、`whisper.cpp`、`ESPnet`、`Coqui TTS`、`ChatTTS` |
+| 12 | `evaluation-safety` | 评测、可解释性与安全 · Evaluation, Interpretability & Safety | 6 | **4,127** | `lm-evaluation-harness`、`OpenCompass`、`HELM`、`SHAP`、`Captum`、`promptfoo` |
+| 13 | `rl-robotics` | 强化学习与机器人 · Reinforcement Learning & Robotics | 5 | **3,459** | `Gymnasium`、`Stable-Baselines3`、`CleanRL`、`MuJoCo`、`LeRobot`、`OpenVLA` |
+| 14 | `mlops-data` | MLOps 与 AI 基础设施 · MLOps & AI Infrastructure | 7 | **3,133** | `MLflow`、`Ray`、`Weights & Biases`、`Faiss`、`BentoML`、`Gradio` |
+| 15 | `graph-science-ml` | 图机器学习与科学智能 · Graph ML & AI for Science | 3 | **2,858** | `PyG`、`DGL`、`OGB`、`AlphaFold`、`GraphCast`、`DeepXDE` |
 
 <!-- /oci:sort-rows -->
 
@@ -135,7 +135,7 @@
 > **完整方法论**：[**`docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md`**](docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md)（[English](docs/METHODOLOGY_AND_ARCHITECTURE.md)）推导了全部排序公式、垃圾陷阱守卫、去重规则与前端检索复杂度上界，并由 [`scripts/verify_methodology.py`](scripts/verify_methodology.py) 的 **20 项自动核验**支撑。
 
 <div align="center">
-<img src="docs/assets/analytics-math-panels.zh.svg" width="920" alt="GitHub 星标集中度（基尼系数 0.8375）、来源数量、影响力与活跃度得分。前 1% 的 GitHub 仓库占全部星标的 39.0%。">
+<img src="docs/assets/analytics-math-panels.zh.svg" width="920" alt="GitHub 星标集中度（基尼系数 0.8377）、来源数量、影响力与活跃度得分。前 1% 的 GitHub 仓库占全部星标的 38.3%。">
 </div>
 
 ### 1. 归一化综合质量评分（`compute_quality_and_flags`）
@@ -156,13 +156,13 @@ GitHub 影响力在 $`s^{\star} = 10^{45/11.5} - 1 \approx 8{,}184.47`$ 星处�
 
 ### 2. 星标集中度（基尼系数 $`G`$）与小众宝藏识别
 
-把全部 $`N = 53{,}002`$ 个 GitHub 人工智能仓库按星标排序，基尼系数显示出极强的偏斜：
+把全部 $`N = 50{,}401`$ 个 GitHub 人工智能仓库按星标排序，基尼系数显示出极强的偏斜：
 
 ```math
-G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = 0.8375 \qquad (\text{top }1\% = 39.0\%\text{ of stars},\;\; s < 150\text{ accounts for }40.3\%).
+G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = 0.8377 \qquad (\text{top }1\% = 38.3\%\text{ of stars},\;\; s < 150\text{ accounts for }39.4\%).
 ```
 
-只按星标排序会埋没专业研究代码。OpenAIIndex 用下面的规则找出 **22,355 个活跃小众宝藏**（占全库 `27.3%`）：
+只按星标排序会埋没专业研究代码。OpenAIIndex 用下面的规则找出 **22,638 个活跃小众宝藏**（占全库 `27.9%`）：
 
 ```math
 \mathrm{IsNicheGem}(r) \iff \neg\mathrm{archived} \;\land\; 10 \le s < 150 \;\land\; (\Delta t \le 270 \lor \mathrm{has\_release}) \;\land\; S_{\mathrm{rel}} \ge 45.
@@ -172,8 +172,8 @@ G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = 0.8375
 
 每条记录带有 25 位来源掩码 $`\sigma_i`$：
 
-- **63,094 条（`77.1%`）** 只被一个通道发现（$`\operatorname{popcount}(\sigma_i)=1`$）。
-- **18,784 条（`22.9%`）** 被 2 至 10 个独立通道交叉确认：2 个通道 `12,964` 条、3 个通道 `4,230` 条、4 个及以上 `1,590` 条。
+- **62,388 条（`77.0%`）** 只被一个通道发现（$`\operatorname{popcount}(\sigma_i)=1`$）。
+- **18,648 条（`23.0%`）** 被 2 至 10 个独立通道交叉确认：2 个通道 `12,672` 条、3 个通道 `4,294` 条、4 个及以上 `1,682` 条。
 
 ---
 
@@ -191,7 +191,7 @@ G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = 0.8375
 | [`scripts/merge_all_platforms.py`](scripts/merge_all_platforms.py) · [`normalizers.py`](scripts/normalizers.py) | 跨平台仓库名/DOI/主页去重、单账号收录上限、SPDX/语言/URL 规范化，生成 21 列 JSON |
 | [`scripts/verify_catalog.py`](scripts/verify_catalog.py) · [`verify_methodology.py`](scripts/verify_methodology.py) | 结构、规范度与基准门禁，以及 20 项数学、守恒与实证核验 |
 | [`scripts/gen_visuals.py`](scripts/gen_visuals.py) · [`render_docs.py`](scripts/render_docs.py) · [`check_math.mjs`](scripts/check_math.mjs) | 确定性中英文 SVG 图（`docs/assets/`）、从模板渲染 README、MathJax 与链接检查 |
-| [`data/`](data/) · [`public/data/`](public/data/) | 416 个 GitHub 种子、30 个非 GitHub 种子、603 个 AI 话题、`repos.json`（`28.99 MB`）、`meta.json`、`desc_zh.json`（`473` 条人工中文简介） |
+| [`data/`](data/) · [`public/data/`](public/data/) | 416 个 GitHub 种子、30 个非 GitHub 种子、603 个 AI 话题、`repos.json`（`29.00 MB`）、`meta.json`、`desc_zh.json`（`473` 条人工中文简介） |
 | [`src/`](src/) | React 19 + TypeScript + Tailwind v4 网页图谱（洞察视图、洛伦兹曲线与许可证分析、结构化与中英同义词检索）；WebGL2 玻璃控件来自 [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass)（MIT，见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)） |
 | [`.github/workflows/`](.github/workflows/) | [`ci.yml`](.github/workflows/ci.yml)（Python、MathJax、SVG 与 Vite 校验）和 [`weekly-sync.yml`](.github/workflows/weekly-sync.yml)（每周一 `03:00 UTC` 同步并部署 Pages，每个爬虫有时间上限） |
 

@@ -68,7 +68,7 @@ export function SiteFooter({ lang, version, meta, onChangeTab, onToggleLang }: S
             {t(lang, 'footerTagline')}
           </p>
           <a
-            href={`${REPO}/releases/tag/v${version}`}
+            href={`${REPO}/blob/main/CHANGELOG.md`}
             target="_blank"
             rel="noopener noreferrer"
             className="press mt-4 inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[12px] font-medium"

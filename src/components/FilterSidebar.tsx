@@ -461,7 +461,7 @@ export function FilterSidebar({
         <div className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto pr-2 pb-4">
           {content}
           <a
-            href={`https://github.com/FelixJiashengFu/open-ai-index/releases/tag/v${version}`}
+            href={`https://github.com/FelixJiashengFu/open-ai-index/blob/main/CHANGELOG.md`}
             target="_blank"
             rel="noopener noreferrer"
             className="press mt-6 flex items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-[13px] font-medium"

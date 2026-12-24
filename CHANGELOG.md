@@ -12,6 +12,7 @@ A cleaner catalog, a site that opens in seconds on a phone, and access for AI ag
 - **Star farms.** 1,748 near-identical repositories are left out. The largest of five groups spans 776 accounts whose copies carry almost the same number of stars. A statistical detector finds such groups (`scripts/star_farms.py`), and an `allow` list overrides it.
 - **Labels.** `safetensors` no longer turns a chat model into a compiler (6,564 → 1,360 entries in Compilers & Runtimes), datasets are no longer all "pre-training corpora" (6,443 → 1,134), and mentioning PyTorch no longer makes a project a framework (8,349 → 1,575).
 - The "agent" search example searched for nuclear magnetic resonance, a leftover from the chemistry sibling. So did the element symbols behind the search field.
+- The version number on the site links to this changelog instead of a release page that does not exist.
 
 ### Catalog
 - 95 subfields (was 82): agent skills and plugins, agent memory, workflow automation, LLM toolkits, finance, chemistry and materials, biology and health, weather and earth, and five kinds of datasets.
@@ -36,6 +37,8 @@ A cleaner catalog, a site that opens in seconds on a phone, and access for AI ag
 ## [v1.0.0] — 2026-12-18
 
 First release of OpenAIIndex, the AI counterpart of [OpenChemIndex](https://github.com/FelixJiashengFu/open-chem-index) and [OpenPhysIndex](https://github.com/FelixJiashengFu/open-phys-index).
+
+- The version number on the site links to this changelog instead of a release page that does not exist.
 
 ### Catalog
 - AI taxonomy: 15 domains and 82 subfields, from LLMs, inference and agents to deep learning frameworks, classical ML, vision, generative media, speech, NLP, RL and robotics, MLOps, evaluation and safety, datasets, graph ML and AI for science.

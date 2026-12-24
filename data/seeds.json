@@ -3799,9 +3799,11 @@
    "graph-science-ml"
   ],
   "subcategories": [
-   "scientific-ml"
+   "weather-earth-ml",
+   "scientific-ml",
+   "graph-neural-networks"
   ],
-  "note": "Graph neural network weather forecasting"
+  "note": "GraphCast and WeatherNext: graph neural network weather forecasting"
  },
  {
   "repo": "NVIDIA/physicsnemo",
@@ -4201,18 +4203,6 @@
   "added": "2026-12-23"
  },
  {
-  "repo": "google-deepmind/graphcast",
-  "domains": [
-   "graph-science-ml"
-  ],
-  "subcategories": [
-   "weather-earth-ml",
-   "graph-neural-networks"
-  ],
-  "note": "Graph neural network for medium-range global weather forecasting",
-  "added": "2026-12-23"
- },
- {
   "repo": "orbital-materials/orb-models",
   "domains": [
    "graph-science-ml"
@@ -4224,7 +4214,7 @@
   "added": "2026-12-23"
  },
  {
-  "repo": "safety-research/petri",
+  "repo": "meridianlabs-ai/inspect_petri",
   "domains": [
    "evaluation-safety"
   ],
@@ -4340,7 +4330,7 @@
   "added": "2026-12-23"
  },
  {
-  "repo": "facebookresearch/esm",
+  "repo": "Biohub/esm-archive",
   "domains": [
    "graph-science-ml"
   ],
@@ -4633,7 +4623,7 @@
   "added": "2026-12-23"
  },
  {
-  "repo": "ace-step/ACE-Step-1.5",
+  "repo": "ACE-Music/ACE-Step-1.5",
   "domains": [
    "speech-audio"
   ],
@@ -4655,7 +4645,7 @@
   "added": "2026-12-23"
  },
  {
-  "repo": "argmaxinc/WhisperKit",
+  "repo": "argmaxinc/argmax-oss-swift",
   "domains": [
    "speech-audio"
   ],
@@ -4778,7 +4768,7 @@
   "added": "2026-12-23"
  },
  {
-  "repo": "evolutionaryscale/esm",
+  "repo": "Biohub/esm",
   "domains": [
    "graph-science-ml"
   ],
@@ -5107,7 +5097,7 @@
   "added": "2026-12-23"
  },
  {
-  "repo": "meta-pytorch/OpenEnv",
+  "repo": "openenv/OpenEnv",
   "domains": [
    "rl-robotics"
   ],

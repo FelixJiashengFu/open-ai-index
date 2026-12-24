@@ -34,7 +34,7 @@
 <text class="ink" x="32" y="380" font-size="18" text-anchor="start" font-weight="600">软件包仓库</text>
 <text class="muted" x="32" y="406" font-size="16" text-anchor="start">PyPI, conda-forge, npm, crates.io, CRAN</text>
 <text class="ink" x="794" y="380" font-size="17" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">desc_zh.json</text>
-<text class="muted" x="794" y="406" font-size="16" text-anchor="start">778 条中文简介</text>
+<text class="muted" x="794" y="406" font-size="16" text-anchor="start">777 条中文简介</text>
 <path class="axis" d="M306 375L346 375" fill="none" stroke="currentColor" stroke-width="1.5"/>
 <path class="axis" d="M736 375L772 375" fill="none" stroke="currentColor" stroke-width="1.5"/>
 <path class="axis" d="M764 370l8 5-8 5" fill="none" stroke="currentColor" stroke-width="1.5"/>

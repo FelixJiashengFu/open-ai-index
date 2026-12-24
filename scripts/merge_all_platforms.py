@@ -656,6 +656,12 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
     # Load GitHub & non-GitHub seeds maps (for seed signal verification and classification guarantees)
     gh_seeds_list = _load_json_list(DATA_DIR / "seeds.json")
     gh_seeds_map = {str(s.get("repo") or "").lower(): s for s in gh_seeds_list if s.get("repo")}
+    renamed_seeds = {old: new for old, new in load_gh_aliases().items() if old in gh_seeds_map}
+    for old, new in renamed_seeds.items():
+        gh_seeds_map.setdefault(new, gh_seeds_map[old])
+    if renamed_seeds:
+        print("[Seeds] Renamed on GitHub, please update data/seeds.json: "
+              + ", ".join(f"{old} -> {new}" for old, new in sorted(renamed_seeds.items())))
     for sk in gh_seeds_map:
         if sk in gh_records:
             gh_records[sk]["src_mask"] |= SOURCE_BIT["seed"]

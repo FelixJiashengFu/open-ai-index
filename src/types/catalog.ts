@@ -1,5 +1,5 @@
 export type Lang = 'zh' | 'en';
-export type ViewTab = 'catalog' | 'weekly' | 'insights';
+export type ViewTab = 'catalog' | 'guides' | 'weekly' | 'insights';
 export type ViewMode = 'list' | 'grid';
 export type SortKey = 'quality' | 'stars' | 'citations' | 'pushed' | 'rising' | 'created' | 'name';
 
@@ -13,7 +13,10 @@ export type QuickPreset =
   | 'active90'
   | 'joss'
   | 'systems'
-  | 'awesome';
+  | 'awesome'
+  | 'saved';
+/** Largest device memory, in GB, a model may need at Q4 ('' = any). */
+export type MemoryLimit = '' | '4' | '8' | '16' | '24' | '48' | '128';
 export type StarBucket = 'all' | '500+' | '100-499' | '20-99' | '1-19';
 export type FreshnessFilter = 'all' | '30d' | '180d' | '365d';
 
@@ -110,6 +113,12 @@ export interface RepoRecord {
   platformNameEn: string;
   url: string;
   installCmd: string;
+  /** Billions of parameters read from the model name (0 = unknown). Smallest and largest offered variant. */
+  minParams: number;
+  maxParams: number;
+  activeParams: number;
+  /** Estimated memory to run the smallest variant at Q4, in GB (0 = unknown). */
+  memGbQ4: number;
 }
 
 export interface DigestEntry {
@@ -159,6 +168,7 @@ export interface FilterState {
   hideArchived: boolean;
   source: string;
   license: string;
+  memory: MemoryLimit;
   sort: SortKey;
   viewMode: ViewMode;
   page: number;

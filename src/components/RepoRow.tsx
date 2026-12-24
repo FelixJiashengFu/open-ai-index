@@ -4,6 +4,8 @@ import type { LoadedCatalog } from '../data/loadCatalog';
 import { safeHttpUrl } from '../data/safeUrl';
 import { t } from '../i18n/translations';
 import type { Lang, RepoRecord } from '../types/catalog';
+import { formatGb, formatParams } from '../data/modelSize';
+import { EntryActions } from './EntryActions';
 import { MetricIcon, metricLabel } from './MetricValue';
 import { PlatformBadge } from './PlatformBadge';
 
@@ -141,6 +143,18 @@ export function RepoRow({
               >
                 <Tag className="w-2.5 h-2.5 shrink-0" aria-hidden="true" />
                 {repo.releaseTag}
+              </span>
+            )}
+
+            {repo.maxParams > 0 && (
+              <span
+                title={t(lang, 'modelSizeNote')}
+                className="px-2 py-0.5 rounded-full text-[10.5px] font-mono-num border"
+                style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)' }}
+              >
+                {repo.minParams === repo.maxParams ? formatParams(repo.maxParams) : `${formatParams(repo.minParams)}–${formatParams(repo.maxParams)}`}
+                {' · Q4 ≈ '}
+                {formatGb(repo.memGbQ4)}
               </span>
             )}
 
@@ -287,6 +301,10 @@ export function RepoRow({
               )}
             </div>
           )}
+
+          <span className="order-last sm:order-none ml-auto sm:ml-0 sm:-mr-2">
+            <EntryActions repo={repo} lang={lang} />
+          </span>
 
           <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px]" style={{ color: 'var(--text-muted)' }}>
             {repo.language && <span>{repo.language}</span>}

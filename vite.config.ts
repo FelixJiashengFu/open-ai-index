@@ -12,8 +12,8 @@ function catalogMetaPlugin(): Plugin {
     name: 'obi-catalog-meta',
     transformIndexHtml(html) {
       let total = 0;
-      let platforms = 13;
-      let domains = 14;
+      let platforms = 10;
+      let domains = 15;
       try {
         const meta = JSON.parse(readFileSync(new URL('./public/data/meta.json', import.meta.url), 'utf8'));
         total = Number(meta.total_repos) || 0;

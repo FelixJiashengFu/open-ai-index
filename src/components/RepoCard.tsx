@@ -4,6 +4,8 @@ import type { LoadedCatalog } from '../data/loadCatalog';
 import { safeHttpUrl } from '../data/safeUrl';
 import { t } from '../i18n/translations';
 import type { Lang, RepoRecord } from '../types/catalog';
+import { formatGb, formatParams } from '../data/modelSize';
+import { EntryActions } from './EntryActions';
 import { MetricIcon, metricLabel } from './MetricValue';
 import { PlatformBadge } from './PlatformBadge';
 import { highlightText, RepoName } from './RepoRow';
@@ -91,6 +93,17 @@ export function RepoCard({
               onClick={onSelectPlatform ? () => onSelectPlatform(repo.platformId) : undefined}
             />
           )}
+          {repo.maxParams > 0 && (
+            <span
+              title={t(lang, 'modelSizeNote')}
+              className="px-2 py-0.5 rounded-full text-[10.5px] font-mono-num border"
+              style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)' }}
+            >
+              {repo.minParams === repo.maxParams ? formatParams(repo.maxParams) : `${formatParams(repo.minParams)}–${formatParams(repo.maxParams)}`}
+              {' · Q4 ≈ '}
+              {formatGb(repo.memGbQ4)}
+            </span>
+          )}
           {repo.isNicheGem && (
             <span
               className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[10.5px] font-semibold"
@@ -157,7 +170,7 @@ export function RepoCard({
       </div>
 
       <div className="space-y-2 pt-2 border-t" style={{ borderColor: 'var(--border-default)' }}>
-        <div className="flex flex-wrap gap-1">
+        <div className="flex items-center justify-between gap-1">
           {primaryDomain && (
             <button
               type="button"
@@ -169,6 +182,7 @@ export function RepoCard({
               {lang === 'zh' ? primaryDomain.name_zh : primaryDomain.name_en}
             </button>
           )}
+          <EntryActions repo={repo} lang={lang} />
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] font-mono-num" style={{ color: 'var(--text-muted)' }}>

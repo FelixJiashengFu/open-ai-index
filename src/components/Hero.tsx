@@ -7,20 +7,20 @@ import type { CatalogMeta, Lang, PlatformMeta, ViewTab } from '../types/catalog'
 import { Column } from './Frame';
 
 /*
- * The one place colour lives in the chrome: a flat mosaic of element tiles for the glass search
+ * The one place colour lives in the chrome: a flat mosaic of AI terms for the glass search
  * field and the view switch to bend. Plain DOM and flat colour only (the glass engine's DOM
  * snapshot cannot see gradients, masks or filters); each tile fades by its own opacity.
  */
 const COLS = 17;
 const ROWS = 5;
-const ELEMENTS: [string, string][] = [
-  ['H', '#30d158'], ['Li', '#ff9f0a'], ['C', '#30d158'], ['N', '#30d158'], ['O', '#30d158'], ['F', '#64d2ff'],
-  ['Na', '#ff9f0a'], ['Mg', '#ffd60a'], ['Al', '#5e5ce6'], ['Si', '#ff375f'], ['P', '#30d158'], ['S', '#30d158'],
-  ['Cl', '#64d2ff'], ['K', '#ff9f0a'], ['Ca', '#ffd60a'], ['Ti', '#0a84ff'], ['Fe', '#0a84ff'], ['Co', '#0a84ff'],
-  ['Ni', '#0a84ff'], ['Cu', '#0a84ff'], ['Zn', '#0a84ff'], ['Ga', '#5e5ce6'], ['Ge', '#ff375f'], ['Br', '#64d2ff'],
-  ['Kr', '#bf5af2'], ['Ru', '#0a84ff'], ['Pd', '#0a84ff'], ['Ag', '#0a84ff'], ['Sn', '#5e5ce6'], ['I', '#64d2ff'],
-  ['Xe', '#bf5af2'], ['La', '#ff6482'], ['Ce', '#ff6482'], ['Ir', '#0a84ff'], ['Pt', '#0a84ff'], ['Au', '#0a84ff'],
-  ['Pb', '#5e5ce6'], ['U', '#ff6482'], ['He', '#bf5af2'], ['Ne', '#bf5af2'], ['B', '#ff375f'], ['Se', '#30d158'],
+const TILES: [string, string][] = [
+  ['LLM', '#0a84ff'], ['∇', '#30d158'], ['MoE', '#5e5ce6'], ['RAG', '#ff9f0a'], ['σ', '#64d2ff'], ['RL', '#ff375f'],
+  ['MCP', '#bf5af2'], ['KV', '#0a84ff'], ['θ', '#30d158'], ['VLM', '#ff6482'], ['DiT', '#ff9f0a'], ['Σ', '#ffd60a'],
+  ['LoRA', '#5e5ce6'], ['GPU', '#30d158'], ['GNN', '#0a84ff'], ['TTS', '#ff375f'], ['SSM', '#bf5af2'], ['λ', '#64d2ff'],
+  ['CNN', '#ff9f0a'], ['ASR', '#30d158'], ['DPO', '#ff6482'], ['Q·K', '#0a84ff'], ['OCR', '#5e5ce6'], ['VAE', '#ffd60a'],
+  ['NeRF', '#64d2ff'], ['Adam', '#ff375f'], ['RNN', '#bf5af2'], ['BPE', '#0a84ff'], ['∂', '#ff9f0a'], ['NaN', '#ff375f'],
+  ['GAN', '#5e5ce6'], ['PPO', '#30d158'], ['IoU', '#64d2ff'], ['SAE', '#ff6482'], ['RoPE', '#0a84ff'], ['CoT', '#ffd60a'],
+  ['ViT', '#bf5af2'], ['α', '#30d158'], ['SFT', '#ff9f0a'], ['MLP', '#5e5ce6'], ['ε', '#64d2ff'], ['QKV', '#30d158'],
 ];
 
 const fade = (col: number, row: number) => {
@@ -36,12 +36,12 @@ function Mosaic() {
       style={{ gridTemplateColumns: `repeat(${COLS}, 44px)` }}
     >
       {Array.from({ length: COLS * ROWS }, (_, i) => {
-        const [sym, color] = ELEMENTS[(i * 7 + Math.floor(i / COLS) * 3) % ELEMENTS.length];
+        const [sym, color] = TILES[(i * 5 + Math.floor(i / COLS) * 3) % TILES.length];
         const o = fade(i % COLS, Math.floor(i / COLS));
         return (
           <span
             key={i}
-            className="flex size-11 items-center justify-center rounded-[11px] text-[13px] font-semibold text-white"
+            className={`flex size-11 items-center justify-center rounded-[11px] font-semibold text-white ${sym.length > 3 ? 'text-[11px]' : 'text-[13px]'}`}
             style={{ backgroundColor: color, opacity: o * 0.92 }}
           >
             {o > 0.05 ? sym : ''}
@@ -112,7 +112,7 @@ export function Hero({
           {intro}
         </p>
 
-        {/* Glass over the mosaic: the search field bends the element tiles behind it */}
+        {/* Glass over the mosaic: the search field bends the tiles behind it */}
         <div className="relative isolate mx-auto mt-10 flex h-[15.5rem] max-w-3xl items-center justify-center overflow-hidden sm:overflow-visible">
           <Mosaic />
           <div ref={searchAnchorRef} className="w-full max-w-xl px-1 scroll-mt-28">
@@ -152,7 +152,7 @@ export function Hero({
           </div>
         </div>
 
-        {/* The view switch: a glass lens that travels between the three views */}
+        {/* The view switch: a glass lens that travels between the views */}
         <div className="mt-7 flex justify-center">
           <GlassTabs<ViewTab>
             aria-label={t(lang, 'viewSwitchLabel')}
@@ -161,6 +161,7 @@ export function Hero({
             onValueChange={onChangeTab}
             options={[
               { value: 'catalog', label: t(lang, 'tabCatalog') },
+              { value: 'guides', label: t(lang, 'tabGuides') },
               { value: 'weekly', label: t(lang, 'tabWeekly') },
               { value: 'insights', label: t(lang, 'tabInsights') },
             ]}

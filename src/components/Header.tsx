@@ -26,11 +26,20 @@ function GithubMark({ className }: { className?: string }) {
 
 export function Header({ lang, onToggleLang, dark, onToggleTheme, activeTab, onChangeTab, onHome, onOpenSearch }: HeaderProps) {
   const zh = lang === 'zh';
-  const navLinks: { label: string; href?: string; onClick?: () => void }[] = [
+  const navLinks: { label: string; tab?: ViewTab; href?: string; onClick?: () => void }[] = [
     {
       label: t(lang, 'navAtlas'),
+      tab: 'catalog',
       onClick: () => {
         onChangeTab('catalog');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+    },
+    {
+      label: t(lang, 'navGuides'),
+      tab: 'guides',
+      onClick: () => {
+        onChangeTab('guides');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       },
     },
@@ -83,11 +92,11 @@ export function Header({ lang, onToggleLang, dark, onToggleTheme, activeTab, onC
                 key={item.label}
                 type="button"
                 onClick={item.onClick}
-                aria-current={activeTab === 'catalog' ? 'page' : undefined}
+                aria-current={activeTab === item.tab ? 'page' : undefined}
                 className="press rounded-full px-3.5 py-1.5 text-[13px] font-medium cursor-pointer hover:bg-[var(--accent-primary-soft)]"
                 style={{
-                  color: activeTab === 'catalog' ? 'var(--text-primary)' : 'var(--text-secondary)',
-                  backgroundColor: activeTab === 'catalog' ? 'var(--accent-primary-soft)' : undefined,
+                  color: activeTab === item.tab ? 'var(--text-primary)' : 'var(--text-secondary)',
+                  backgroundColor: activeTab === item.tab ? 'var(--accent-primary-soft)' : undefined,
                 }}
               >
                 {item.label}

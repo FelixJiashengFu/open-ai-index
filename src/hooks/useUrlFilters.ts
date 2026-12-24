@@ -3,6 +3,7 @@ import { DEFAULT_FILTERS } from '../data/searchEngine';
 import type {
   FilterState,
   FreshnessFilter,
+  MemoryLimit,
   QuickPreset,
   SortKey,
   StarBucket,
@@ -21,24 +22,37 @@ const VALID_PRESETS = new Set<QuickPreset>([
   'joss',
   'systems',
   'awesome',
+  'saved',
 ]);
+const VALID_MEMORY = new Set<MemoryLimit>(['4', '8', '16', '24', '48', '128']);
 const VALID_STARS = new Set<StarBucket>(['all', '500+', '100-499', '20-99', '1-19']);
 const VALID_FRESHNESS = new Set<FreshnessFilter>(['all', '30d', '180d', '365d']);
 const VALID_SORTS = new Set<SortKey>(['quality', 'stars', 'pushed', 'rising', 'created', 'name']);
 const VALID_VIEWS = new Set<ViewMode>(['list', 'grid']);
-const VALID_TABS = new Set<ViewTab>(['catalog', 'weekly', 'insights']);
+const VALID_TABS = new Set<ViewTab>(['catalog', 'guides', 'weekly', 'insights']);
 
 function pickEnum<T extends string>(raw: string | null, allowed: Set<T>, fallback: T): T {
   return raw && allowed.has(raw as T) ? (raw as T) : fallback;
 }
 
-function readStateFromUrl(): { filters: FilterState; tab: ViewTab } {
+interface UrlState {
+  filters: FilterState;
+  tab: ViewTab;
+  /** Full name of the entry shown in the drawer. */
+  entry: string;
+  /** Lower-cased full names picked for comparison. */
+  compare: string[];
+}
+
+function readStateFromUrl(): UrlState {
   const sp = new URLSearchParams(window.location.search);
   const rawPage = Number(sp.get('page'));
   const rawPs = Number(sp.get('ps'));
 
   return {
     tab: pickEnum(sp.get('tab'), VALID_TABS, 'catalog'),
+    entry: sp.get('entry') || '',
+    compare: Array.from(new Set((sp.get('cmp') || '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean))).slice(0, 4),
     filters: {
       q: sp.get('q') || '',
       domain: sp.get('domain') || '',
@@ -51,6 +65,7 @@ function readStateFromUrl(): { filters: FilterState; tab: ViewTab } {
       hideArchived: sp.get('arch') !== '0',
       source: sp.get('src') || '',
       license: sp.get('lic') || '',
+      memory: pickEnum(sp.get('mem'), VALID_MEMORY, ''),
       sort: pickEnum(sp.get('sort'), VALID_SORTS, 'quality'),
       viewMode: pickEnum(sp.get('view'), VALID_VIEWS, 'list'),
       page: Number.isFinite(rawPage) && rawPage >= 1 ? Math.floor(rawPage) : 1,
@@ -60,8 +75,8 @@ function readStateFromUrl(): { filters: FilterState; tab: ViewTab } {
 }
 
 export function useUrlFilters() {
-  const [urlState, setUrlState] = useState<{ filters: FilterState; tab: ViewTab }>(() => readStateFromUrl());
-  const { filters, tab } = urlState;
+  const [urlState, setUrlState] = useState<UrlState>(() => readStateFromUrl());
+  const { filters, tab, entry, compare } = urlState;
 
   useEffect(() => {
     const onPopState = () => {
@@ -85,18 +100,23 @@ export function useUrlFilters() {
     if (!filters.hideArchived) sp.set('arch', '0');
     if (filters.source) sp.set('src', filters.source);
     if (filters.license) sp.set('lic', filters.license);
+    if (filters.memory) sp.set('mem', filters.memory);
     if (filters.sort !== 'quality') sp.set('sort', filters.sort);
     if (filters.viewMode !== 'list') sp.set('view', filters.viewMode);
     if (filters.page > 1) sp.set('page', String(filters.page));
     if (filters.pageSize !== 30) sp.set('ps', String(filters.pageSize));
 
-    const qs = sp.toString();
+    if (entry) sp.set('entry', entry);
+    if (compare.length > 0) sp.set('cmp', compare.join(','));
+
+    // Names keep their slashes, colons and commas readable; all three are legal in a query string
+    const qs = sp.toString().replace(/%2F/g, '/').replace(/%3A/g, ':').replace(/%2C/g, ',');
     const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
     const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
     if (nextUrl !== currentUrl) {
       window.history.replaceState(null, '', nextUrl);
     }
-  }, [filters, tab]);
+  }, [filters, tab, entry, compare]);
 
   const updateFilters = useCallback((patch: Partial<FilterState>, resetPage = true) => {
     setUrlState((prev) => ({
@@ -117,5 +137,19 @@ export function useUrlFilters() {
     setUrlState((prev) => ({ ...prev, filters: DEFAULT_FILTERS }));
   }, []);
 
-  return { filters, activeTab: tab, setActiveTab, updateFilters, resetFilters };
+  const setEntry = useCallback((nextEntry: string) => {
+    setUrlState((prev) => (prev.entry === nextEntry ? prev : { ...prev, entry: nextEntry }));
+  }, []);
+
+  const toggleCompare = useCallback((fullName: string) => {
+    const key = fullName.toLowerCase();
+    setUrlState((prev) => {
+      if (prev.compare.includes(key)) return { ...prev, compare: prev.compare.filter((x) => x !== key) };
+      return prev.compare.length >= 4 ? prev : { ...prev, compare: [...prev.compare, key] };
+    });
+  }, []);
+
+  const clearCompare = useCallback(() => setUrlState((prev) => ({ ...prev, compare: [] })), []);
+
+  return { filters, activeTab: tab, entry, compare, setActiveTab, setEntry, toggleCompare, clearCompare, updateFilters, resetFilters };
 }

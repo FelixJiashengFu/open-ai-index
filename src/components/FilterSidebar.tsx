@@ -6,6 +6,7 @@ import type {
   FilterState,
   FreshnessFilter,
   Lang,
+  MemoryLimit,
   PlatformMeta,
   QuickPreset,
   StarBucket,
@@ -17,6 +18,7 @@ interface FilterSidebarProps {
   filters: FilterState;
   lang: Lang;
   version: string;
+  savedCount: number;
   onUpdate: (patch: Partial<FilterState>) => void;
   onReset: () => void;
   mobileOpen: boolean;
@@ -29,6 +31,7 @@ export function FilterSidebar({
   filters,
   lang,
   version,
+  savedCount,
   onUpdate,
   onReset,
   mobileOpen,
@@ -65,6 +68,7 @@ export function FilterSidebar({
     { id: 'joss', label: t(lang, 'presetJoss') },
     { id: 'systems', label: t(lang, 'presetSystems') },
     { id: 'awesome', label: t(lang, 'presetAwesome') },
+    { id: 'saved', label: t(lang, 'presetSaved', { n: savedCount }) },
   ];
 
   const populatedPlatforms = platforms.filter((p) => p.count > 0 || filters.platform === p.id);
@@ -190,6 +194,34 @@ export function FilterSidebar({
           </div>
         </div>
       )}
+
+      {/* Device memory */}
+      <div>
+        <h3 className="mb-1.5 px-2.5 text-[12px] font-medium" style={{ color: 'var(--text-muted)' }}>
+          {t(lang, 'memoryFacet')}
+        </h3>
+        <div className="space-y-1">
+          {(['', '4', '8', '16', '24', '48', '128'] as MemoryLimit[]).map((m) => {
+            const active = filters.memory === m;
+            return (
+              <button
+                key={m || 'any'}
+                type="button"
+                aria-pressed={active}
+                onClick={() => onUpdate({ memory: active ? '' : m })}
+                className="w-full text-left px-2.5 py-1 rounded-lg transition-colors cursor-pointer press"
+                style={{
+                  backgroundColor: active ? 'var(--accent-primary-soft)' : 'transparent',
+                  color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
+                  fontWeight: active ? 600 : 400,
+                }}
+              >
+                {m ? t(lang, 'memoryUpTo', { n: m }) : t(lang, 'memoryAny')}
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
       {/* Star Scale */}
       <div>
@@ -406,11 +438,11 @@ export function FilterSidebar({
         </div>
         <p className="leading-relaxed">{t(lang, 'searchTipsBody')}</p>
         <div className="flex flex-wrap gap-1 font-mono-num text-[10px]">
-          {['lang:python', 'stars:>500', 'license:mit', 'platform:huggingface', '-archived', '智能体 / agent'].map((ex) => (
+          {['lang:python', 'stars:>500', 'license:mit', 'params:<=8b', 'mem:<=16gb', '-archived', '智能体'].map((ex) => (
             <button
               key={ex}
               type="button"
-              onClick={() => onUpdate({ q: ex.includes('/') ? '核磁' : ex })}
+              onClick={() => onUpdate({ q: ex })}
               className="px-1.5 py-0.5 rounded border hover:bg-[var(--accent-primary-soft)] cursor-pointer"
               style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)' }}
             >
@@ -429,7 +461,7 @@ export function FilterSidebar({
         <div className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto pr-2 pb-4">
           {content}
           <a
-            href={`https://github.com/FelixJiashengFu/open-ai-index/releases/tag/v${version}`}
+            href={`https://github.com/FelixJiashengFu/open-ai-index/blob/main/CHANGELOG.md`}
             target="_blank"
             rel="noopener noreferrer"
             className="press mt-6 flex items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-[13px] font-medium"

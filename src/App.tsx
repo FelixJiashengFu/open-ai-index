@@ -1,8 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createInputController } from '@ui-sdk/react/input';
+import { CompareDialog, CompareTray } from './components/CompareView';
 import { DomainAtlas } from './components/DomainAtlas';
+import { EntryActionsContext } from './components/EntryActions';
 import { FilterSidebar } from './components/FilterSidebar';
 import { Divider, Rails } from './components/Frame';
+import { GuidesView } from './components/GuidesView';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { InsightsView, WeeklyView } from './components/InsightsView';
@@ -12,9 +15,10 @@ import { RepoDrawer } from './components/RepoDrawer';
 import { RepoListToolbar } from './components/RepoListToolbar';
 import { RepoRow } from './components/RepoRow';
 import { SiteFooter } from './components/SiteFooter';
-import { EmptyView, ErrorView, LoadingView } from './components/StatusViews';
-import { exportReposAsCsv, filterAndSortRepos } from './data/searchEngine';
+import { EmptyView, ErrorView, LoadingView, RestLoading } from './components/StatusViews';
+import { DEFAULT_FILTERS, exportReposAsCsv, filterAndSortRepos } from './data/searchEngine';
 import { useCatalog } from './hooks/useCatalog';
+import { useSaved } from './hooks/useSaved';
 import { useTheme } from './hooks/useTheme';
 import { useUrlFilters } from './hooks/useUrlFilters';
 import { t } from './i18n/translations';
@@ -38,8 +42,11 @@ function triggerDownload(content: string, filename: string, mime: string) {
 
 export function App() {
   const { dark, toggleTheme } = useTheme();
-  const { catalog, changelog, loading, error, reload } = useCatalog();
-  const { filters, activeTab, setActiveTab, updateFilters, resetFilters } = useUrlFilters();
+  const { catalog, changelog, loading, error, progress, restFailed, reload } = useCatalog();
+  const { saved, toggleSaved } = useSaved();
+  const { filters, activeTab, entry, compare, setActiveTab, setEntry, toggleCompare, clearCompare, updateFilters, resetFilters } =
+    useUrlFilters();
+  const [compareOpen, setCompareOpen] = useState(() => new URLSearchParams(window.location.search).has('cmp'));
 
   const [lang, setLang] = useState<Lang>(() => {
     try {
@@ -73,7 +80,16 @@ export function App() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   });
-  const [inspectedRepo, setInspectedRepo] = useState<RepoRecord | null>(null);
+  // The open entry lives in the URL, so any entry can be linked to
+  const inspectedRepo: RepoRecord | null = (entry && catalog?.repoByNameLower.get(entry.toLowerCase())) || null;
+  const setInspectedRepo = useCallback((r: RepoRecord | null) => setEntry(r ? r.fullName : ''), [setEntry]);
+  const closeDrawer = useCallback(() => setEntry(''), [setEntry]);
+  const closeCompare = useCallback(() => setCompareOpen(false), []);
+  const entryActions = useMemo(() => ({ saved, toggleSaved, compare, toggleCompare }), [saved, toggleSaved, compare, toggleCompare]);
+  const compareRepos = useMemo(
+    () => compare.map((n) => catalog?.repoByNameLower.get(n)).filter((r): r is RepoRecord => r !== undefined),
+    [compare, catalog],
+  );
   const [bilingualDesc, setBilingualDesc] = useState<boolean>(() => {
     try {
       const saved = localStorage.getItem('obi_bilingual');
@@ -103,14 +119,15 @@ export function App() {
 
   const filteredRepos = useMemo(() => {
     if (!catalog) return [];
-    return filterAndSortRepos(catalog, filters);
-  }, [catalog, filters]);
+    return filterAndSortRepos(catalog, filters, saved);
+  }, [catalog, filters, saved]);
 
   const totalPages = Math.max(1, Math.ceil(filteredRepos.length / filters.pageSize));
   const safePage = Math.min(filters.page, totalPages);
 
   useEffect(() => {
-    if (catalog && filters.page > totalPages) {
+    // Page 900 exists only once the whole catalog is in memory
+    if (catalog?.complete && filters.page > totalPages) {
       updateFilters({ page: totalPages }, false);
     }
   }, [catalog, filters.page, totalPages, updateFilters]);
@@ -153,6 +170,18 @@ export function App() {
     }
   };
 
+  const compareProps = (repos: RepoRecord[], cat: NonNullable<typeof catalog>) => ({
+    repos,
+    catalog: cat,
+    lang,
+    open: compareOpen,
+    onOpen: () => setCompareOpen(true),
+    onClose: closeCompare,
+    onRemove: toggleCompare,
+    onClear: clearCompare,
+    onInspect: setInspectedRepo,
+  });
+
   const goHome = () => {
     setActiveTab('catalog');
     resetFilters();
@@ -160,6 +189,7 @@ export function App() {
   };
 
   return (
+    <EntryActionsContext.Provider value={entryActions}>
     <div className="relative min-h-screen flex flex-col overflow-x-clip">
       <Rails />
       <a
@@ -182,12 +212,12 @@ export function App() {
       />
 
       {loading && (
-        <main id="main-content" className="relative flex-1">
+        <main id="main-content" className="scroll-mt-16 relative flex-1">
           <LoadingView lang={lang} />
         </main>
       )}
       {!loading && error && (
-        <main id="main-content" className="relative flex-1">
+        <main id="main-content" className="scroll-mt-16 relative flex-1">
           <ErrorView lang={lang} message={error} onRetry={reload} />
         </main>
       )}
@@ -230,7 +260,7 @@ export function App() {
 
               <main
                 id="main-content"
-                className="relative max-w-[1360px] w-full mx-auto px-4 sm:px-8 py-6 flex gap-8 flex-1 min-w-0"
+                className="scroll-mt-16 relative max-w-[1360px] w-full mx-auto px-4 sm:px-8 py-6 flex gap-8 flex-1 min-w-0"
               >
                 <FilterSidebar
                   meta={catalog.meta}
@@ -238,6 +268,7 @@ export function App() {
                   filters={filters}
                   lang={lang}
                   version={APP_VERSION}
+                  savedCount={saved.size}
                   onUpdate={(patch) => updateFilters(patch)}
                   onReset={resetFilters}
                   mobileOpen={mobileFiltersOpen}
@@ -260,8 +291,14 @@ export function App() {
                     onExportJson={handleExportJson}
                   />
 
+                  <RestLoading lang={lang} catalog={catalog} progress={progress} failed={restFailed} onRetry={reload} />
+
                   {pageSlice.length === 0 ? (
-                    <EmptyView lang={lang} onReset={resetFilters} />
+                    <EmptyView
+                      lang={lang}
+                      onReset={resetFilters}
+                      note={filters.preset === 'saved' && saved.size === 0 ? t(lang, 'savedEmpty') : undefined}
+                    />
                   ) : filters.viewMode === 'list' ? (
                     <div className="space-y-3">
                       {pageSlice.map((repo) => (
@@ -312,8 +349,23 @@ export function App() {
             </>
           )}
 
+          {activeTab === 'guides' && (
+            <main id="main-content" className="scroll-mt-16 relative flex-1 min-w-0">
+              <GuidesView
+                catalog={catalog}
+                lang={lang}
+                onInspect={setInspectedRepo}
+                onBrowseSub={(domain, sub) => {
+                  setActiveTab('catalog');
+                  updateFilters({ ...DEFAULT_FILTERS, domain, sub });
+                  requestAnimationFrame(() => document.getElementById('main-content')?.scrollIntoView({ block: 'start' }));
+                }}
+              />
+            </main>
+          )}
+
           {activeTab === 'weekly' && (
-            <main id="main-content" className="relative flex-1 min-w-0">
+            <main id="main-content" className="scroll-mt-16 relative flex-1 min-w-0">
               <WeeklyView
                 changelog={changelog}
                 catalog={catalog}
@@ -325,7 +377,7 @@ export function App() {
           )}
 
           {activeTab === 'insights' && (
-            <main id="main-content" className="relative flex-1 min-w-0">
+            <main id="main-content" className="scroll-mt-16 relative flex-1 min-w-0">
               <InsightsView
                 catalog={catalog}
                 lang={lang}
@@ -357,7 +409,7 @@ export function App() {
             repo={inspectedRepo}
             catalog={catalog}
             lang={lang}
-            onClose={() => setInspectedRepo(null)}
+            onClose={closeDrawer}
             onInspect={setInspectedRepo}
             onSelectDomain={(domId) => {
               setActiveTab('catalog');
@@ -368,6 +420,11 @@ export function App() {
               updateFilters({ platform: platformId });
             }}
           />
+
+          {!compareOpen && !inspectedRepo && (
+            <CompareTray {...compareProps(compareRepos, catalog)} />
+          )}
+          {!inspectedRepo && <CompareDialog {...compareProps(compareRepos, catalog)} />}
         </>
       )}
 
@@ -379,6 +436,7 @@ export function App() {
         onToggleLang={() => setLang((l) => (l === 'zh' ? 'en' : 'zh'))}
       />
     </div>
+    </EntryActionsContext.Provider>
   );
 }
 

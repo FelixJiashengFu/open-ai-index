@@ -28,5 +28,10 @@
   "academic:svmlight": "用于分类与排序的支持向量机实现",
   "academic:word2vec (original c release)": "用 CBOW 与 skip-gram 学习词向量的原始 C 语言工具",
   "academic:srilm": "构建与应用统计语言模型的工具包",
-  "academic:moses smt": "统计机器翻译系统"
+  "academic:moses smt": "统计机器翻译系统",
+  "hf-datasets:nyu-mll/glue": "包含九项句子理解任务的 GLUE 数据集",
+  "hf-datasets:rajpurkar/squad": "基于维基百科文章的 SQuAD 阅读理解问答数据集",
+  "hf-datasets:salesforce/xlam-function-calling-60k": "用于训练工具调用的 6 万条函数调用样本",
+  "hf-datasets:agibot-world/agibotworld-alpha": "智元 AgiBot 大规模真机操作数据集",
+  "hf-datasets:qiaojin/pubmedqa": "基于 PubMed 摘要的生物医学研究问答数据集"
 }

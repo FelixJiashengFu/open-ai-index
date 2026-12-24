@@ -62,16 +62,20 @@ AI is also the noisiest field on GitHub: tutorials, homework, thin API wrappers,
 
 | What you want to do | Entry point | What it gives you |
 |---|---|---|
-| **Explore and filter all {{total}} entries** | [**Live Web Atlas**](https://felixjiashengfu.github.io/open-ai-index/) (`src/`) | Search with `lang:`, `license:`, `platform:`, `stars:>` and `-negation`; ZH↔EN synonyms such as 大模型 ↔ LLM; {{domains_n}} domains; {{platforms_n}} platforms; Lorenz and reliability analytics; CSV/JSON export |
+| **Pick a tool for a task** | [**Task guides**](https://felixjiashengfu.github.io/open-ai-index/?tab=guides) · [`guides.json`](src/data/guides.json) | {{guides_n}} tasks (run a model locally, serve, fine-tune, RAG, agents, speech, vision, chemistry …), each pick with when to choose it |
+| **Explore and filter all {{total}} entries** | [**Live Web Atlas**](https://felixjiashengfu.github.io/open-ai-index/) (`src/`) | Search with `lang:`, `license:`, `platform:`, `stars:>`, `params:<=8b`, `mem:<=16gb` and `-negation`; side-by-side comparison, a saved list and a link for every entry; ZH↔EN synonyms such as 大模型 ↔ LLM; {{domains_n}} domains; {{platforms_n}} platforms; Lorenz and reliability analytics; CSV/JSON export |
 | **Read the math & architecture notes** | [`docs/METHODOLOGY_AND_ARCHITECTURE.md`](docs/METHODOLOGY_AND_ARCHITECTURE.md) | Derivations from the {{sources_n}}-bit provenance mask and Gini $`G={{gini}}`$ to $`s^\star=8{,}184\star`$ saturation, with 20 checks |
+| **Ask from an AI agent or a terminal** | [**MCP server and CLI**](mcp/README.md) (`mcp/`) | {{mcp_tools_n}} read-only tools for Claude Code, Codex and other MCP clients: search, compare, alternatives, models that fit your memory; no dependencies |
+| **Fetch small JSON files** | [Static JSON API](https://felixjiashengfu.github.io/open-ai-index/api/v1/index.json) · [Atom feed](https://felixjiashengfu.github.io/open-ai-index/feed.xml) · [llms.txt](https://felixjiashengfu.github.io/open-ai-index/llms.txt) | One file per domain and subfield, the guides and the weekly digest, rebuilt on every sync |
 | **Query the compact index from code** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | {{fields_n}}-column dictionary/bitmask schema (`{{compression}}×` smaller than keyed JSON) plus {{desc_zh_n}} curated [`desc_zh.json`](public/data/desc_zh.json) summaries |
 | **Suggest a missing project or run a local sync** | [Submit issue](https://github.com/FelixJiashengFu/open-ai-index/issues/new?template=submit-repo.yml) · [`scripts/sync_refresh.py`](scripts/sync_refresh.py) | Submissions from any of the {{platforms_n}} platforms, plus a batched refresh |
 
-Three engineering guarantees:
+Four engineering guarantees:
 
 1. **Noise is filtered before it reaches the catalog.** GitHub topics carry per-topic star floors; Hugging Face, Ollama, Kaggle, PyPI and the other registries carry like, pull or download floors; prolific low-star owners and Hugging Face authors are capped. [`score_ai_relevance`](scripts/taxonomy.py) rejects generic software that only mentions AI (`react`, `vscode`, `home-assistant`, `kubernetes`), homework and tutorial repos, crypto "AI" bots, insurance "agent" portals and transformer-winding hardware. Trusted AI orgs and curated seeds take precedence. Unit tests and catalog gates check this.
-2. **Each project appears once.** When a PyPI, conda-forge, Hugging Face, Zenodo or paper record shares a GitHub slug, DOI or specific homepage with another record, `merge_all_platforms.py` folds it into the canonical card. Provenance bits, normalized licenses, install commands and paper links carry over. The result has **zero duplicate `full_name` keys** across all {{total}} entries.
-3. **Counts add up and outputs are deterministic.** Platform, language and license partitions each sum to exactly $`{{total_tex}}`$. `scripts/gen_visuals.py` writes byte-identical SVG figures on every run.
+2. **Numbers belong to the project they are shown on.** A package shows a repository's stars only when it is that project: `hf-argparser` no longer inherits the stars of `transformers`. An install command is shown only when the package belongs to the repository, which keeps similarly named packages such as `tensorflows` out, and {{installs_n}} flagship commands are checked against PyPI and npm metadata. [`star_farms.py`](scripts/star_farms.py) leaves out near-identical repositories that were uploaded from hundreds of accounts and carry implausibly uniform star counts: {{farm_repos_n}} so far.
+3. **Each project appears once.** When a PyPI, conda-forge, Hugging Face, Zenodo or paper record shares a GitHub slug, DOI or specific homepage with another record, `merge_all_platforms.py` folds it into the canonical card. Provenance bits, normalized licenses, install commands and paper links carry over. The result has **zero duplicate `full_name` keys** across all {{total}} entries.
+4. **Counts add up and outputs are deterministic.** Platform, language and license partitions each sum to exactly $`{{total_tex}}`$. `scripts/gen_visuals.py` writes byte-identical SVG figures on every run.
 
 ---
 
@@ -187,6 +191,8 @@ Every record packs a {{sources_n}}-bit source mask $`\sigma_i`$:
 | [`scripts/crawl_github_ai.py`](scripts/crawl_github_ai.py) | GitHub crawler: topics with star floors and date sharding, README queries, orgs, awesome lists, JOSS, arXiv and Hugging Face Papers code links, crates/npm, plus links found by the external crawlers |
 | [`scripts/crawl_science_ai.py`](scripts/crawl_science_ai.py) · [`crawl_forges_pkgs.py`](scripts/crawl_forges_pkgs.py) · [`crawl_ecosystems_ext.py`](scripts/crawl_ecosystems_ext.py) | Hugging Face models, datasets and Spaces, Ollama, Kaggle, Zenodo, RSD; GitLab, Codeberg, SourceForge, PyPI; conda-forge and the ecosyste.ms keyword index (PyPI, npm, crates.io, CRAN, Julia) |
 | [`scripts/merge_all_platforms.py`](scripts/merge_all_platforms.py) · [`normalizers.py`](scripts/normalizers.py) | Cross-platform slug/DOI/homepage deduplication, owner flood caps, SPDX/language/URL normalization and the {{fields_n}}-column JSON builder |
+| [`scripts/star_farms.py`](scripts/star_farms.py) · [`package_metrics.py`](scripts/package_metrics.py) · [`verify_installs.py`](scripts/verify_installs.py) | Star-farm detection, ownership of package stars and install commands, and the check of [`official_installs.json`](data/official_installs.json) against PyPI and npm |
+| [`mcp/`](mcp/) · [`scripts/build_static.mjs`](scripts/build_static.mjs) | MCP server and command line; catalog shards, JSON API, Atom feed and `llms.txt` written into `dist/` after each build |
 | [`scripts/verify_catalog.py`](scripts/verify_catalog.py) · [`verify_methodology.py`](scripts/verify_methodology.py) | Schema, hygiene and benchmark gate, plus 20 mathematical, conservation and empirical checks |
 | [`scripts/gen_visuals.py`](scripts/gen_visuals.py) · [`render_docs.py`](scripts/render_docs.py) · [`check_math.mjs`](scripts/check_math.mjs) | Deterministic EN/ZH SVG figures (`docs/assets/`), README rendering from templates, MathJax and link linter |
 | [`data/`](data/) · [`public/data/`](public/data/) | {{seeds_gh_n}} GitHub seeds, {{seeds_ngh_n}} non-GitHub seeds, {{topics_n}} AI topics, `repos.json` (`{{repos_mb}} MB`), `meta.json`, `desc_zh.json` (`{{desc_zh_n}}` curated ZH) |
@@ -220,6 +226,23 @@ python3 scripts/gen_visuals.py && python3 scripts/render_docs.py
 ```
 
 Optional environment variables: `HF_TOKEN` raises Hugging Face rate limits; `ZENODO_TOKEN` raises the Zenodo page size; `CRAWLER_USER_AGENT` overrides the generic crawler user agent.
+
+### Ask from Claude Code, Codex or a terminal
+
+```bash
+claude mcp add open-ai-index -- node "$PWD/mcp/server.mjs"      # or: codex mcp add ...
+
+node mcp/cli.mjs search "rag lang:python stars:>5000" --limit 5
+node mcp/cli.mjs fits 8                                         # models that run in 8 GB at Q4
+node mcp/cli.mjs alternatives qdrant/qdrant
+curl -s https://felixjiashengfu.github.io/open-ai-index/api/v1/subfields/vector-databases.json
+```
+
+### Relabel the committed catalog after a taxonomy change
+
+```bash
+python3 scripts/merge_all_platforms.py --mode refresh           # no network, keeps the sync date
+```
 
 ### Query `public/data/repos.json` in Python
 
@@ -261,6 +284,9 @@ python3 scripts/gen_visuals.py
 
 # 5. TypeScript build and client latency benchmark (< 60 ms per query)
 npm run build && node scripts/verify_frontend.mjs
+
+# 6. MCP server and command line, end to end
+node scripts/verify_mcp.mjs
 ```
 
 * **License**: [MIT License](LICENSE). Catalog entries link to upstream projects, models and datasets, which keep their own licenses.

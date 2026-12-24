@@ -47,7 +47,29 @@ function attach<K extends typeof TEXT_KEY | typeof LABEL_KEY>(repos: RepoRecord[
   Object.defineProperty(repos, key, { value, enumerable: false, configurable: true });
 }
 
-function makeBlob(tokens: string[], lists: Map<string, number[]>): VocabBlob {
+/** Runs a step generator to its end without pausing. */
+export function runSteps<T>(steps: Generator<void, T>): T {
+  for (;;) {
+    const r = steps.next();
+    if (r.done) return r.value;
+  }
+}
+
+/** Runs a step generator in short slices, so the page keeps answering taps while a big index is built. */
+export async function runStepsAsync<T>(steps: Generator<void, T>, signal?: AbortSignal, sliceMs = 14): Promise<T> {
+  let start = performance.now();
+  for (;;) {
+    const r = steps.next();
+    if (r.done) return r.value;
+    if (performance.now() - start > sliceMs) {
+      await new Promise<void>((resolve) => setTimeout(resolve, 0));
+      if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+      start = performance.now();
+    }
+  }
+}
+
+function* makeBlob(tokens: string[], lists: Map<string, number[]>): Generator<void, VocabBlob> {
   const starts = new Int32Array(tokens.length + 1);
   const postings: Int32Array[] = new Array(tokens.length);
   let pos = 0;
@@ -55,15 +77,17 @@ function makeBlob(tokens: string[], lists: Map<string, number[]>): VocabBlob {
     starts[k] = pos;
     pos += tokens[k].length + 1;
     postings[k] = Int32Array.from(lists.get(tokens[k]) as number[]);
+    if ((k & 2047) === 2047) yield;
   }
   starts[tokens.length] = pos;
   return { blob: tokens.join(SEP) + SEP, tokens, starts, postings };
 }
 
-function buildBigrams(tokens: string[]): { bigramStart: Int32Array; bigramTokens: Int32Array } {
+function* buildBigrams(tokens: string[]): Generator<void, { bigramStart: Int32Array; bigramTokens: Int32Array }> {
   const counts = new Int32Array(65537);
   const lastSeen = new Int32Array(65536).fill(-1);
   for (let t = 0; t < tokens.length; t++) {
+    if ((t & 4095) === 4095) yield;
     const tok = tokens[t];
     for (let c = 0; c + 1 < tok.length; c++) {
       const k = (tok.charCodeAt(c) << 8) | tok.charCodeAt(c + 1);
@@ -79,6 +103,7 @@ function buildBigrams(tokens: string[]): { bigramStart: Int32Array; bigramTokens
   const bigramTokens = new Int32Array(bigramStart[65536]);
   lastSeen.fill(-1);
   for (let t = 0; t < tokens.length; t++) {
+    if ((t & 4095) === 4095) yield;
     const tok = tokens[t];
     for (let c = 0; c + 1 < tok.length; c++) {
       const k = (tok.charCodeAt(c) << 8) | tok.charCodeAt(c + 1);
@@ -92,11 +117,14 @@ function buildBigrams(tokens: string[]): { bigramStart: Int32Array; bigramTokens
 }
 
 export function buildTextIndex(repos: RepoRecord[]): TextIndex {
-  const cached = (repos as Holder)[TEXT_KEY];
-  if (cached) return cached;
+  return (repos as Holder)[TEXT_KEY] ?? runSteps(textIndexSteps(repos));
+}
+
+export function* textIndexSteps(repos: RepoRecord[]): Generator<void, TextIndex> {
   const lists = new Map<string, number[]>();
   const texts: string[] = new Array(repos.length);
   for (let i = 0; i < repos.length; i++) {
+    if ((i & 511) === 511) yield;
     const text = repos[i].searchTextLower;
     texts[i] = text;
     const toks = text.split(SPLIT_RE);
@@ -111,12 +139,12 @@ export function buildTextIndex(repos: RepoRecord[]): TextIndex {
   const narrowTokens: string[] = [];
   const wideTokens: string[] = [];
   for (const tok of lists.keys()) (WIDE_RE.test(tok) ? wideTokens : narrowTokens).push(tok);
-  const { bigramStart, bigramTokens } = buildBigrams(narrowTokens);
+  const { bigramStart, bigramTokens } = yield* buildBigrams(narrowTokens);
   const index: TextIndex = {
     size: repos.length,
     texts,
-    narrow: makeBlob(narrowTokens, lists),
-    wide: makeBlob(wideTokens, lists),
+    narrow: yield* makeBlob(narrowTokens, lists),
+    wide: yield* makeBlob(wideTokens, lists),
     bigramStart,
     bigramTokens,
   };

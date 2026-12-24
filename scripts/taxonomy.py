@@ -2,7 +2,7 @@
 OpenAIIndex 15-Domain AI Taxonomy, Noise Filter & Quality Scorer.
 
 Classifies open-source artificial-intelligence software, models and datasets across 15 AI
-domains and 82 subfields. AI is the largest and noisiest corner of open source, so the scorer
+domains and 95 subfields. AI is the largest and noisiest corner of open source, so the scorer
 does three jobs besides classification:
 
 * keeps homonyms out (LoRa radios, GPT partition tables, type inference, shell prompts,
@@ -22,7 +22,7 @@ from datetime import datetime, timezone
 from typing import Any
 
 # ---------------------------------------------------------------------------
-# 15 Primary AI Domains + 82 Subfields
+# 15 Primary AI Domains + 95 Subfields
 # ---------------------------------------------------------------------------
 
 DOMAINS: list[dict[str, Any]] = [
@@ -39,6 +39,7 @@ DOMAINS: list[dict[str, Any]] = [
             {"id": "llm-finetuning-alignment", "name_zh": "微调与对齐 (SFT/RLHF/DPO/LoRA)", "name_en": "Fine-Tuning & Alignment (SFT/RLHF/DPO/LoRA)"},
             {"id": "pretraining-architectures", "name_zh": "预训练与模型架构 (MoE/SSM/长上下文)", "name_en": "Pre-training & Architectures (MoE/SSM/Long Context)"},
             {"id": "embeddings-rerankers", "name_zh": "向量嵌入、分词与重排序", "name_en": "Embeddings, Tokenizers & Rerankers"},
+            {"id": "llm-toolkits", "name_zh": "大模型工具库与研究代码", "name_en": "LLM Libraries, Tools & Research Code"},
         ],
     },
     {
@@ -62,8 +63,8 @@ DOMAINS: list[dict[str, Any]] = [
         "id": "agents-apps",
         "name_zh": "智能体与大模型应用",
         "name_en": "Agents & LLM Applications",
-        "desc_zh": "智能体框架与多智能体、编程智能体、RAG 与知识库、MCP 与工具调用、提示与结构化输出、浏览器与电脑操作、聊天界面与助手。",
-        "desc_en": "Agent & multi-agent frameworks, coding agents, RAG & knowledge bases, MCP & tool use, prompting & structured output, browser/computer use, chat UIs.",
+        "desc_zh": "智能体框架与多智能体、编程智能体、RAG 与知识库、MCP 与工具调用、提示与结构化输出、浏览器与电脑操作、聊天界面与助手、技能与插件、记忆与上下文、工作流自动化。",
+        "desc_en": "Agent & multi-agent frameworks, coding agents, RAG & knowledge bases, MCP & tool use, prompting & structured output, browser/computer use, chat UIs, skills & plugins, agent memory, workflow automation.",
         "icon": "Bot",
         "subcategories": [
             {"id": "agent-frameworks", "name_zh": "智能体与多智能体框架", "name_en": "Agent & Multi-Agent Frameworks"},
@@ -73,6 +74,9 @@ DOMAINS: list[dict[str, Any]] = [
             {"id": "prompting-structured-output", "name_zh": "提示工程、结构化输出与 LLM 编程", "name_en": "Prompting, Structured Output & LLM Programming"},
             {"id": "browser-computer-use", "name_zh": "浏览器与电脑操作智能体", "name_en": "Browser & Computer-Use Agents"},
             {"id": "chat-uis-assistants", "name_zh": "聊天界面与个人助手", "name_en": "Chat UIs & Personal Assistants"},
+            {"id": "agent-skills-plugins", "name_zh": "智能体技能、插件与子智能体", "name_en": "Agent Skills, Plugins & Subagents"},
+            {"id": "agent-memory-context", "name_zh": "智能体记忆与上下文管理", "name_en": "Agent Memory & Context Management"},
+            {"id": "workflow-automation", "name_zh": "工作流自动化与低代码", "name_en": "Workflow Automation & Low-Code"},
         ],
     },
     {
@@ -94,8 +98,8 @@ DOMAINS: list[dict[str, Any]] = [
         "id": "classical-ml",
         "name_zh": "经典机器学习与数据科学",
         "name_en": "Classical ML & Data Science",
-        "desc_zh": "通用机器学习库、梯度提升与表格数据、时间序列预测、推荐系统、概率编程与因果推断、异常检测、特征工程与数据准备。",
-        "desc_en": "ML libraries, gradient boosting & tabular data, time-series forecasting, recommenders, probabilistic & causal ML, anomaly detection, feature engineering.",
+        "desc_zh": "通用机器学习库、梯度提升与表格数据、时间序列预测、推荐系统、概率编程与因果推断、异常检测、特征工程与数据准备、金融量化。",
+        "desc_en": "ML libraries, gradient boosting & tabular data, time-series forecasting, recommenders, probabilistic & causal ML, anomaly detection, feature engineering, finance & quant.",
         "icon": "BarChart3",
         "subcategories": [
             {"id": "ml-libraries", "name_zh": "通用机器学习库", "name_en": "General ML Libraries"},
@@ -105,6 +109,7 @@ DOMAINS: list[dict[str, Any]] = [
             {"id": "probabilistic-causal", "name_zh": "概率编程、贝叶斯与因果推断", "name_en": "Probabilistic, Bayesian & Causal ML"},
             {"id": "anomaly-detection", "name_zh": "异常检测与离群点", "name_en": "Anomaly & Outlier Detection"},
             {"id": "feature-engineering-dataprep", "name_zh": "特征工程与数据准备", "name_en": "Feature Engineering & Data Prep"},
+            {"id": "finance-quant", "name_zh": "金融、量化与商业分析", "name_en": "Finance, Quant & Business Analytics"},
         ],
     },
     {
@@ -220,8 +225,8 @@ DOMAINS: list[dict[str, Any]] = [
         "id": "datasets-data",
         "name_zh": "数据集与数据工程",
         "name_en": "Datasets & Data Engineering",
-        "desc_zh": "预训练语料、指令与偏好数据、视觉与多模态数据集、合成数据生成、面向 AI 的数据采集与清洗工具。",
-        "desc_en": "Pre-training corpora, instruction & preference data, vision & multimodal datasets, synthetic data generation, data collection & cleaning tools for AI.",
+        "desc_zh": "预训练语料、指令与偏好数据、视觉与多模态数据集、评测基准、机器人与智能体轨迹、领域数据集、合成数据生成、数据采集与清洗工具。",
+        "desc_en": "Pre-training corpora, instruction & preference data, vision & multimodal datasets, benchmarks, robotics & agent trajectories, domain datasets, synthetic data generation, data collection & cleaning tools.",
         "icon": "Database",
         "subcategories": [
             {"id": "pretraining-corpora", "name_zh": "预训练文本与代码语料", "name_en": "Pre-training Text & Code Corpora"},
@@ -229,6 +234,11 @@ DOMAINS: list[dict[str, Any]] = [
             {"id": "vision-multimodal-datasets", "name_zh": "视觉、语音与多模态数据集", "name_en": "Vision, Speech & Multimodal Datasets"},
             {"id": "synthetic-data-generation", "name_zh": "合成数据生成", "name_en": "Synthetic Data Generation"},
             {"id": "data-collection-tools", "name_zh": "数据采集、清洗与去重工具", "name_en": "Data Collection, Cleaning & Dedup Tools"},
+            {"id": "benchmark-datasets", "name_zh": "评测与基准数据集", "name_en": "Benchmark & Evaluation Datasets"},
+            {"id": "nlp-task-datasets", "name_zh": "文本任务标注数据集", "name_en": "Labelled Text & NLP Task Datasets"},
+            {"id": "robotics-agent-data", "name_zh": "机器人与智能体轨迹数据", "name_en": "Robotics & Agent Trajectory Data"},
+            {"id": "domain-datasets", "name_zh": "科学、医疗、金融与法律数据集", "name_en": "Science, Medical, Finance & Legal Datasets"},
+            {"id": "other-datasets", "name_zh": "其他数据集", "name_en": "Other Datasets"},
         ],
     },
     {
@@ -241,7 +251,10 @@ DOMAINS: list[dict[str, Any]] = [
         "subcategories": [
             {"id": "graph-neural-networks", "name_zh": "图神经网络与图学习", "name_en": "Graph Neural Networks & Graph Learning"},
             {"id": "scientific-ml", "name_zh": "科学机器学习 (PINN/神经算子)", "name_en": "Scientific ML (PINNs/Neural Operators)"},
-            {"id": "ai-for-science-domains", "name_zh": "AI for Science：化学、生物、医疗与气象", "name_en": "AI for Science: Chemistry, Biology, Health & Weather"},
+            {"id": "chemistry-materials-ml", "name_zh": "化学与材料 (分子、原子间势、晶体)", "name_en": "Chemistry & Materials (Molecules, Potentials, Crystals)"},
+            {"id": "biology-health-ml", "name_zh": "生物与医疗 (蛋白、基因组、医学影像)", "name_en": "Biology & Health (Proteins, Genomics, Medical Imaging)"},
+            {"id": "weather-earth-ml", "name_zh": "气象、气候与地球观测", "name_en": "Weather, Climate & Earth Observation"},
+            {"id": "ai-for-science-domains", "name_zh": "物理、数学与通用科学智能", "name_en": "Physics, Math & General AI for Science"},
         ],
     },
     {
@@ -808,10 +821,11 @@ score_relevance = score_ai_relevance
 
 SUBCATEGORY_RULES: dict[str, list[str]] = {
     # 1. LLMs & foundation models
-    "open-weight-llms": ["llama", "llama 2", "llama 3", "llama-3", "llama4", "mistral 7b", "mixtral", "qwen", "qwen2", "qwen2.5", "qwen3", "deepseek", "deepseek-v3", "deepseek-r1", "gemma", "phi-3", "phi-4", "falcon", "olmo", "chatglm", "glm-4", "baichuan", "internlm", "yi-34b", "minicpm", "kimi", "gpt-oss", "open-weight", "open weights", "open-source llm", "open llm", "base model", "chat model", "instruct model", "pretrained language model", "large language model", "large language models", "llm", "llms", "language model", "foundation model", "reasoning model", "model weights", "model card", "checkpoint"],
+    "open-weight-llms": ["llama", "llama 2", "llama 3", "llama-3", "llama4", "mistral 7b", "mixtral", "qwen", "qwen2", "qwen2.5", "qwen3", "deepseek", "deepseek-v3", "deepseek-r1", "gemma", "phi-3", "phi-4", "falcon", "olmo", "chatglm", "glm-4", "baichuan", "internlm", "yi-34b", "minicpm", "kimi", "gpt-oss", "open-weight", "open weights", "open-source llm", "open llm", "base model", "chat model", "instruct model", "pretrained language model", "foundation model", "reasoning model", "model weights", "model card", "checkpoint"],
     "multimodal-vlms": ["vision-language", "vision language model", "vlm", "vlms", "multimodal llm", "multimodal large language model", "mllm", "llava", "qwen-vl", "qwen2-vl", "internvl", "cogvlm", "minigpt-4", "blip", "blip-2", "clip", "open_clip", "siglip", "flamingo", "idefics", "paligemma", "molmo", "pixtral", "image-text", "visual instruction tuning", "visual question answering", "vqa", "image captioning", "video-llm", "video llm", "omni model", "any-to-any", "multimodal"],
     "llm-finetuning-alignment": ["fine-tuning", "fine tuning", "finetuning", "finetune", "fine-tune", "sft", "supervised fine-tuning", "instruction tuning", "instruction-tuning", "qlora", "peft", "adapter", "adapters", "rlhf", "dpo", "orpo", "kto", "grpo", "ppo for llm", "reward model", "reward modeling", "preference optimization", "trl", "axolotl", "unsloth", "llama-factory", "llamafactory", "torchtune", "openrlhf", "verl", "alignment-handbook", "model merging", "mergekit", "distill", "rl for llm", "reasoning rl", "r1-zero", "lora fine-tuning", "low-rank adaptation"],
     "pretraining-architectures": ["pretraining", "pre-training", "pretrain", "nanogpt", "mingpt", "transformer architecture", "attention is all you need", "mixture of experts", "mixture-of-experts", "moe", "state space model", "state-space model", "mamba", "rwkv", "retnet", "hyena", "linear attention", "long context", "long-context", "context extension", "rope", "rotary embedding", "positional encoding", "scaling laws", "megatron", "gpt-neox", "litgpt", "tinyllama", "small language model", "slm", "knowledge editing", "transformer"],
+    "llm-toolkits": ["llm toolkit", "llm library", "llm tools", "llm utilities", "llm application", "llm applications", "llm app", "llm apps", "llm-powered", "llms", "llm", "large language model", "large language models", "language model", "language models", "gpt-4", "openai api", "in-context learning", "hallucination", "llm research", "prompt compression"],
     "embeddings-rerankers": ["embedding", "embeddings", "embedding model", "text embedding", "text embeddings", "sentence embedding", "sentence embeddings", "sentence-transformers", "sentence transformers", "bge", "e5", "gte", "nomic-embed", "jina-embeddings", "instructor embedding", "colbert", "splade", "reranker", "rerank", "reranking", "cross-encoder", "tokenizer", "tokenizers", "tokenization", "bpe", "byte pair encoding", "sentencepiece", "tiktoken", "wordpiece", "mteb", "matryoshka"],
     # 2. Inference, serving & acceleration
     "llm-serving-engines": ["vllm", "sglang", "tgi", "text-generation-inference", "tensorrt-llm", "lmdeploy", "lightllm", "mlc-llm", "exllama", "exllamav2", "aphrodite", "inference server", "inference engine", "serving engine", "llm serving", "llm inference", "high-throughput inference", "continuous batching", "paged attention", "pagedattention", "kv cache", "kv-cache", "prefix caching", "speculative decoding", "disaggregated", "openai-compatible server", "triton inference server", "inference optimization"],
@@ -822,13 +836,16 @@ SUBCATEGORY_RULES: dict[str, list[str]] = {
     "llm-gateways": ["llm gateway", "ai gateway", "api gateway", "llm proxy", "openai proxy", "api proxy", "llm router", "model router", "routing", "litellm", "openrouter", "one-api", "new-api", "unified api", "openai-compatible", "openai compatible", "multiple providers", "100+ llms", "load balancing", "fallbacks", "rate limiting", "api key management", "token usage", "cost tracking", "ai sdk", "llm client", "llm sdk", "provider-agnostic"],
     "edge-mobile-ai": ["edge ai", "edge inference", "on-device", "on device", "mobile", "android", "ios", "iphone", "raspberry pi", "jetson", "microcontroller", "tinyml", "esp32", "arduino", "embedded", "ncnn", "mnn", "paddle-lite", "mediapipe", "webgpu", "webgl", "wasm", "webassembly", "in the browser", "in-browser", "browser-based", "transformers.js", "web-llm", "webllm", "onnxruntime-web", "tensorflow.js", "tfjs"],
     # 3. Agents & applications
-    "agent-frameworks": ["agent framework", "agents framework", "ai agent", "ai agents", "llm agent", "llm agents", "autonomous agent", "autonomous agents", "agentic", "agentic ai", "agentic workflow", "multi-agent", "multi agent", "multi-agent system", "langchain", "langgraph", "autogen", "ag2", "crewai", "camel", "metagpt", "autogpt", "babyagi", "smolagents", "pydantic-ai", "openai agents sdk", "agents sdk", "letta", "memgpt", "agent memory", "long-term memory", "mem0", "swarm", "agent orchestration", "workflow automation", "dify", "flowise", "langflow", "n8n", "low-code", "no-code ai", "agent platform", "react agent", "agent", "agents"],
+    "agent-frameworks": ["agent framework", "agents framework", "ai agent", "ai agents", "llm agent", "llm agents", "autonomous agent", "autonomous agents", "agentic", "agentic ai", "agentic workflow", "multi-agent", "multi agent", "multi-agent system", "langchain", "langgraph", "autogen", "ag2", "crewai", "camel", "metagpt", "autogpt", "babyagi", "smolagents", "pydantic-ai", "openai agents sdk", "agents sdk", "swarm", "agent orchestration", "agent platform", "agent runtime", "agent harness", "react agent", "agent", "agents"],
     "coding-agents": ["coding agent", "coding agents", "code agent", "ai coding", "ai coding assistant", "code assistant", "coding assistant", "copilot", "code completion", "autocomplete", "code generation", "codegen", "code llm", "code model", "swe-agent", "swe-bench", "openhands", "opendevin", "aider", "cline", "roo code", "continue.dev", "tabby", "claude code", "codex cli", "gemini cli", "cursor", "windsurf", "devin", "pull request review", "code review", "ai pair programmer", "vibe coding", "terminal agent", "cli agent", "starcoder", "codellama", "deepseek-coder", "qwen-coder"],
     "rag-knowledge": ["rag", "retrieval-augmented generation", "retrieval augmented generation", "retrieval-augmented", "graphrag", "lightrag", "agentic rag", "llamaindex", "llama index", "haystack", "ragflow", "knowledge base", "knowledge-base", "chat with your documents", "chat with pdf", "chat with your data", "document qa", "question answering over documents", "semantic search", "hybrid search", "retriever", "retrieval", "chunking", "document loader", "ingestion", "enterprise search", "ai search", "search engine", "perplexity", "deep research", "research agent"],
-    "mcp-tool-use": ["mcp", "mcp server", "mcp servers", "mcp client", "model context protocol", "fastmcp", "mcp tools", "tool use", "tool calling", "tool-calling", "function calling", "function-calling", "tools for llms", "agent tools", "plugins", "openapi tools", "api integration", "a2a", "agent2agent", "agent-to-agent", "skills"],
+    "mcp-tool-use": ["mcp", "mcp server", "mcp servers", "mcp client", "model context protocol", "fastmcp", "mcp tools", "tool use", "tool calling", "tool-calling", "function calling", "function-calling", "tools for llms", "agent tools", "plugins", "openapi tools", "api integration", "a2a", "agent2agent", "agent-to-agent"],
     "prompting-structured-output": ["prompt engineering", "prompt", "prompts", "prompt template", "prompt templates", "prompt management", "prompt optimization", "prompt library", "system prompt", "dspy", "guidance", "outlines", "instructor", "structured output", "structured outputs", "structured generation", "json schema", "json mode", "constrained decoding", "grammar-constrained", "lmql", "promptflow", "llm programming", "chain of thought", "chain-of-thought", "few-shot prompting", "context engineering"],
     "browser-computer-use": ["browser use", "browser-use", "browser agent", "browser automation", "web agent", "web agents", "computer use", "computer-use", "gui agent", "os agent", "desktop agent", "screen agent", "ui automation", "playwright", "web scraping agent", "operator", "stagehand", "skyvern", "web navigation", "mobile agent", "android agent", "phone agent", "ui-tars", "omniparser"],
     "chat-uis-assistants": ["chat ui", "chatui", "chat interface", "chatbot ui", "web ui", "webui", "open webui", "open-webui", "lobechat", "lobe chat", "librechat", "nextchat", "chatgpt-next-web", "chatbox", "big-agi", "chatgpt clone", "chatgpt alternative", "desktop client", "ai assistant", "personal assistant", "ai chatbot", "chatbot", "chat bot", "discord bot", "telegram bot", "slack bot", "wechat bot", "qq bot", "translation assistant", "writing assistant", "browser extension", "chrome extension", "vscode extension", "obsidian plugin", "raycast"],
+    "agent-skills-plugins": ["agent skill", "agent skills", "agent-skills", "claude skill", "claude skills", "claude code skill", "claude code skills", "claude code plugin", "claude code plugins", "claude-code-plugin", "claude code hooks", "codex skill", "codex skills", "codex plugin", "skill.md", "skills.sh", "skillset", "skill pack", "skills marketplace", "plugin marketplace", "subagent", "subagents", "slash command", "slash commands", "dsh-plugin", "dsh plugin", "agent plugin", "agent plugins", "agents.md", "claude.md", "cursor rules", "skills", "skill"],
+    "agent-memory-context": ["agent memory", "agent-memory", "ai memory", "memory layer", "memory system", "memory engine", "memory store", "memory for ai agents", "memory for llm", "long-term memory", "long term memory", "persistent memory", "persistent context", "mem0", "memgpt", "letta", "zep", "context engineering", "context management", "context compression", "context window", "session memory", "episodic memory", "memory"],
+    "workflow-automation": ["workflow automation", "n8n", "n8n workflows", "dify", "flowise", "langflow", "coze", "low-code", "low code", "no-code", "no code", "no-code ai", "visual workflow", "workflow builder", "workflow engine", "drag-and-drop", "drag and drop", "rpa", "zapier", "make.com", "automation platform", "ai workflow", "ai workflows"],
     # 4. Frameworks & training
     "dl-frameworks-core": ["pytorch", "tensorflow", "keras", "jax", "flax", "mxnet", "paddlepaddle", "paddle", "mindspore", "oneflow", "tinygrad", "candle", "burn", "dfdx", "tch-rs", "libtorch", "deeplearning4j", "dl4j", "flux.jl", "lux.jl", "caffe", "theano", "chainer", "cntk", "deep learning framework", "neural network library", "tensor library", "ml framework"],
     "distributed-training": ["distributed training", "distributed", "data parallel", "data parallelism", "model parallel", "model parallelism", "tensor parallel", "tensor parallelism", "pipeline parallel", "pipeline parallelism", "fsdp", "zero", "deepspeed", "megatron-lm", "colossalai", "colossal-ai", "horovod", "nccl", "multi-gpu", "multi-node", "large-scale training", "torchtitan", "nanotron", "picotron", "ray train", "elastic training", "gradient checkpointing", "mixed precision"],
@@ -838,9 +855,10 @@ SUBCATEGORY_RULES: dict[str, list[str]] = {
     # 5. Classical ML & data science
     "ml-libraries": ["scikit-learn", "sklearn", "machine learning library", "ml library", "mlpack", "shogun", "weka", "smile", "mlr3", "tidymodels", "caret", "mllib", "spark ml", "cuml", "rapids", "linfa", "machine learning algorithms", "algorithms from scratch", "classification", "regression", "clustering", "k-means", "kmeans", "svm", "support vector", "logistic regression", "linear regression", "decision tree", "dimensionality reduction", "pca", "umap", "t-sne", "tsne", "naive bayes", "knn"],
     "gradient-boosting-tabular": ["xgboost", "lightgbm", "catboost", "gradient boosting", "gbdt", "gbm", "boosting", "random forest", "random forests", "decision trees", "tree ensembles", "tabular", "tabular data", "tabular learning", "tabpfn", "tabnet", "structured data", "kaggle"],
-    "time-series-forecasting": ["time series", "time-series", "timeseries", "forecasting", "forecast", "prophet", "darts", "sktime", "statsforecast", "neuralforecast", "gluonts", "tsfresh", "chronos", "timesfm", "moirai", "temporal fusion", "arima", "temporal", "demand forecasting", "stock prediction", "sensor data"],
+    "time-series-forecasting": ["time series", "time-series", "timeseries", "forecasting", "forecast", "prophet", "darts", "sktime", "statsforecast", "neuralforecast", "gluonts", "tsfresh", "chronos", "timesfm", "moirai", "temporal fusion", "arima", "temporal", "demand forecasting", "sensor data"],
     "recommender-systems": ["recommender", "recommender system", "recommender systems", "recommendation", "recommendations", "recommendation system", "recsys", "collaborative filtering", "matrix factorization", "ctr prediction", "click-through", "learning to rank", "ranking", "two-tower", "implicit feedback", "personalization", "torchrec", "recbole", "lightfm", "implicit"],
     "probabilistic-causal": ["probabilistic", "probabilistic programming", "bayesian", "bayesian inference", "pymc", "stan", "pyro", "numpyro", "tensorflow probability", "turing.jl", "gaussian process", "gaussian processes", "gpytorch", "variational inference", "mcmc", "uncertainty", "uncertainty quantification", "conformal prediction", "causal", "causal inference", "causal discovery", "dowhy", "econml", "causalml", "treatment effect", "uplift", "counterfactual"],
+    "finance-quant": ["finance", "financial", "fintech", "quantitative finance", "quantitative trading", "algorithmic trading", "trading", "trading bot", "stock", "stocks", "stock market", "stock price prediction", "portfolio optimization", "backtesting", "hedge fund", "credit risk", "credit scoring", "customer churn", "marketing analytics", "business intelligence"],
     "anomaly-detection": ["anomaly detection", "anomaly", "anomalies", "outlier detection", "outlier", "outliers", "novelty detection", "fraud detection", "intrusion detection", "pyod", "isolation forest", "change point", "changepoint", "drift detection", "log anomaly"],
     "feature-engineering-dataprep": ["feature engineering", "feature selection", "feature extraction", "featuretools", "data preprocessing", "preprocessing", "data cleaning", "data wrangling", "imbalanced", "imbalanced-learn", "smote", "encoding", "categorical", "missing values", "imputation", "data validation", "great expectations", "pandas", "polars", "dataframe", "eda", "exploratory data analysis", "profiling", "ydata-profiling", "data visualization"],
     # 6. Computer vision
@@ -898,7 +916,10 @@ SUBCATEGORY_RULES: dict[str, list[str]] = {
     # 14. Graph ML & AI for science
     "graph-neural-networks": ["graph neural network", "graph neural networks", "gnn", "gnns", "graph learning", "graph representation learning", "graph embedding", "graph embeddings", "node classification", "link prediction", "graph classification", "pytorch geometric", "pyg", "dgl", "deep graph library", "spektral", "graph transformer", "graph convolutional", "gcn", "gat", "graphsage", "message passing", "geometric deep learning", "equivariant", "e3nn", "knowledge graph completion", "temporal graph", "heterogeneous graph", "graph mining", "node2vec", "deepwalk"],
     "scientific-ml": ["physics-informed", "physics informed", "pinn", "pinns", "neural operator", "neural operators", "fourier neural operator", "fno", "deeponet", "neural ode", "neural odes", "neural differential equations", "scientific machine learning", "sciml", "surrogate model", "surrogate modeling", "pde", "partial differential equations", "differentiable physics", "deepxde", "physicsnemo", "symbolic regression", "pysr", "equation discovery", "sindy", "operator learning", "neural fields", "implicit neural representation", "hamiltonian neural network", "koopman"],
-    "ai-for-science-domains": ["ai for science", "ai4science", "ai4s", "drug discovery", "molecular", "molecule", "molecules", "chemistry", "cheminformatics", "materials", "materials science", "crystal", "protein", "proteins", "protein structure", "alphafold", "protein design", "genomics", "single-cell", "biology", "bioinformatics", "medical", "medical imaging", "healthcare", "clinical", "radiology", "pathology", "ecg", "eeg", "weather", "weather forecasting", "climate", "earth observation", "remote sensing", "satellite", "astronomy", "physics", "particle physics", "quantum", "fluid", "cfd", "seismic", "geoscience", "agriculture", "finance", "quantitative finance", "trading", "legal", "math", "theorem proving", "lean", "formal verification"],
+    "chemistry-materials-ml": ["chemistry", "computational chemistry", "quantum chemistry", "cheminformatics", "molecular", "molecule", "molecules", "molecular dynamics", "molecular generation", "molecular property prediction", "drug discovery", "drug design", "retrosynthesis", "materials", "materials science", "materials informatics", "crystal", "crystal structure", "crystals", "catalysis", "interatomic potential", "interatomic potentials", "machine learning potential", "neural network potential", "force field", "force fields", "mlip", "dft", "density functional theory", "rdkit", "smiles", "docking", "battery", "polymer", "spectroscopy", "nmr"],
+    "biology-health-ml": ["protein", "proteins", "protein structure", "protein folding", "protein design", "protein language model", "alphafold", "genomics", "genome", "dna", "rna", "single-cell", "scrna-seq", "biology", "computational biology", "bioinformatics", "biomedical", "neuroscience", "medical", "medicine", "medical imaging", "medical image", "healthcare", "health", "clinical", "radiology", "pathology", "histopathology", "mri", "ct scan", "x-ray", "ultrasound", "ecg", "eeg", "cancer", "tumor", "diagnosis", "patient", "ehr", "electronic health records"],
+    "weather-earth-ml": ["weather", "weather forecasting", "weather prediction", "climate", "climate change", "atmospheric", "ocean", "earth observation", "earth science", "remote sensing", "satellite", "satellite imagery", "geospatial", "hydrology", "flood", "wildfire", "air quality", "seismic", "seismology", "geoscience", "agriculture", "crop", "land cover"],
+    "ai-for-science-domains": ["ai for science", "ai4science", "ai4s", "ai scientist", "scientific discovery", "scientific research", "astronomy", "astrophysics", "physics", "particle physics", "high energy physics", "quantum", "quantum machine learning", "quantum computing", "math", "mathematics", "theorem proving", "theorem prover", "lean", "lean4", "formal verification", "mathematical reasoning"],
     # 15. General, learning & paper code
     "courses-tutorials": ["course", "courses", "tutorial", "tutorials", "lecture", "lectures", "lecture notes", "book", "books", "textbook", "handbook", "guide", "guides", "cookbook", "recipes", "notebooks", "jupyter notebooks", "examples", "learn", "learning path", "roadmap", "from scratch", "zero to hero", "step by step", "beginner", "beginners", "interview questions", "cheatsheet", "cheat sheet", "cs229", "cs231n", "cs224n", "d2l", "dive into deep learning", "workshop", "bootcamp", "study notes", "exercises", "hands-on"],
     "awesome-lists": ["awesome", "awesome list", "awesome-list", "curated list", "curated", "list of", "collection of", "resources", "resource list", "directory", "catalog", "catalogue", "papers list", "paper list", "reading list", "survey", "a survey", "compilation"],
@@ -936,13 +957,13 @@ TOPIC_ONLY_KEYWORDS = {
     "glove", "marian", "seamless", "translate", "translation", "translator", "multilingual", "ontology",
     "triples", "summarization", "lean", "math", "finance", "trading", "legal", "quantum", "physics",
     "fluid", "cfd", "satellite", "weather", "climate", "biology", "chemistry", "molecular", "molecule",
-    "molecules", "materials", "crystal", "protein", "proteins", "medical", "healthcare", "clinical",
+    "molecules", "materials", "crystal", "alphafold", "protein", "proteins", "medical", "healthcare", "clinical",
     "radiology", "pathology", "ecg", "eeg", "genomics", "astronomy", "agriculture", "seismic",
     "course", "courses", "tutorial", "tutorials", "lecture", "lectures", "book", "books", "guide", "guides",
     "examples", "learn", "notebooks", "roadmap", "beginner", "beginners", "workshop", "bootcamp",
     "exercises", "hands-on", "resources", "directory", "catalog", "catalogue", "curated", "survey",
     "compilation", "paper", "arxiv", "acl", "kdd", "aaai", "reproduce",
-    "tokens", "corpus", "coco", "imagenet", "cifar", "mnist", "persona", "personas", "scraper", "crawler",
+    "tokens", "corpus", "health", "genome", "dna", "rna", "patient", "cancer", "ocean", "crop", "flood", "geospatial", "crystals", "polymer", "battery", "docking", "smiles", "dft", "nmr", "mathematics", "stock", "stocks", "financial", "tumor", "diagnosis", "medicine", "x-ray", "ultrasound", "mri", "coco", "imagenet", "cifar", "mnist", "persona", "personas", "scraper", "crawler",
     "face", "faces", "facial", "gait", "gaze", "liveness", "reid", "invoice", "receipt",
     "mesh", "3d", "bev", "occupancy", "lidar", "tracking", "tracker", "detection", "detector", "backbone",
     "backbones", "camera", "denoising", "animation", "animate", "avatar", "avatars", "lora", "loras",
@@ -963,7 +984,7 @@ TOPIC_ONLY_KEYWORDS = {
     "chrome extension", "vscode extension", "obsidian plugin", "raycast", "web ui", "webui", "retrieval",
     "retriever", "chunking", "ingestion", "search engine", "rag", "mcp", "a2a", "openrouter",
     "multiple providers", "provider-agnostic", "ai sdk", "llm client", "llm sdk", "hnsw", "chroma",
-    "vespa", "annoy", "labeling", "labelling", "annotation", "prodigy", "feast", "dvc", "lineage",
+    "vespa", "annoy", "labeling", "labelling", "annotation", "prodigy", "feast", "dvc", "lineage", "memory", "skill", "coze", "zep", "subagent", "subagents", "context window", "llm", "llms",
     "artifact store", "delta lake", "multimodal", "clip", "blip", "embedding", "embeddings", "bge", "e5",
     "gte", "colbert", "bpe", "falcon", "kimi", "olmo", "qwen", "gemma", "deepseek", "llama", "agent",
     "agents", "transformer", "distributed", "experiments", "dataset", "datasets", "apollo", "genesis",
@@ -975,6 +996,25 @@ TOPIC_ONLY_KEYWORDS = {
     "kaldi", "vosk", "pi0", "rt-1", "rt-2", "aloha", "trellis", "mvs", "sfm", "slam", "colmap", "art",
     "zero", "composer", "ignite", "supervision", "weak supervision", "neptune", "sacred", "truss", "seldon", "skypilot", "dstack",
 }
+
+# Naming the framework, model family or vendor a project uses does not make the project one: a topic
+# such as "pytorch" on an image classifier is a mention. These keywords score fully only in the name.
+MENTION_KEYWORDS = {
+    "pytorch", "tensorflow", "keras", "jax", "flax", "mxnet", "paddlepaddle", "mindspore", "caffe", "theano",
+    "llama", "llama 2", "llama 3", "llama-3", "qwen", "qwen2", "qwen2.5", "qwen3", "deepseek", "deepseek-v3", "deepseek-r1",
+    "gemma", "kimi", "mixtral", "mistral 7b", "chatglm", "gpt-oss", "minicpm", "foundation model",
+    "openai", "chatgpt", "gpt", "langchain", "langgraph", "ollama", "numpy", "pandas", "opencv", "scikit-learn", "sklearn",
+    "transformer", "llm", "llms", "large language model", "large language models", "language model", "language models",
+    "agent", "agents", "ai agent", "ai agents", "agentic", "agentic ai", "cuda", "docker", "fastapi", "gradio", "streamlit",
+    "openai-compatible", "openai compatible", "multimodal", "tool calling", "function calling", "ios", "android", "mobile",
+}
+MENTION_TOPIC_POINTS = 1.5
+MENTION_TEXT_POINTS = 1.0
+# However many frameworks are mentioned, mentions alone stay below SUBFIELD_MIN_POINTS
+MENTION_CAP = 1.9
+# A subfield must hold its own against the best one, or every passing mention becomes a label
+SUBFIELD_MIN_POINTS = 2.0
+SUBFIELD_MIN_SHARE = 0.3
 
 _FALLBACK_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("generative-media", re.compile(r"(?<![a-z0-9])(stable diffusion|diffusion\w*|comfyui|text-to-image|image generat\w*|text-to-video|video generat\w*)(?![a-z0-9])")),
@@ -1026,8 +1066,8 @@ _ARXIV_TOPIC_TO_SUB = {arxiv_topic(k): v for k, v in ARXIV_SUBCATEGORY.items()}
 # When no keyword fires, the hosting registry or a well-known owner says more than the generic fallback
 _PLATFORM_PRIORS: list[tuple[str, tuple[str, str]]] = [
     ("ollama:", ("llm-foundation", "open-weight-llms")),
-    ("hf-datasets:", ("datasets-data", "pretraining-corpora")),
-    ("hf-spaces:", ("agents-apps", "chat-uis-assistants")),
+    ("hf-datasets:", ("datasets-data", "other-datasets")),
+    ("hf-spaces:", (FALLBACK_DOMAIN, FALLBACK_SUBCATEGORY)),
     ("comfyanonymous/", ("generative-media", "image-gen-uis-workflows")),
     ("comfy-org/", ("generative-media", "image-gen-uis-workflows")),
     ("ltdrdata/", ("generative-media", "image-gen-uis-workflows")),
@@ -1048,7 +1088,9 @@ def _platform_prior(full_name: str, url: str) -> tuple[str, str] | None:
     for prefix, prior in _PLATFORM_PRIORS:
         if full_name.startswith(prefix):
             return prior
-    if full_name.startswith(("hf:", "huggingface:", "kaggle:")):
+    if full_name.startswith(("hf:", "huggingface:")):
+        return (FALLBACK_DOMAIN, FALLBACK_SUBCATEGORY)
+    if full_name.startswith("kaggle:"):
         return ("llm-foundation", "open-weight-llms")
     return None
 
@@ -1121,6 +1163,181 @@ def _hf_pipeline_prior(repo: dict[str, Any]) -> tuple[str, str] | None:
     return HF_PIPELINE_SUBCATEGORY.get(pipeline)
 
 
+# ---------------------------------------------------------------------------
+# Hugging Face records: tags describe file formats and libraries as often as they describe the task
+# ---------------------------------------------------------------------------
+
+# Present on nearly every upload, or implied by the library: no evidence about what a model is for
+HF_FORMAT_TAGS = {
+    "safetensors", "transformers", "pytorch", "tf", "jax", "tensorboard", "diffusers", "onnx", "gguf", "openvino", "coreml",
+    "text-generation-inference", "text-embeddings-inference", "endpoints-compatible", "custom-code", "conversational",
+    "model-index", "eval-results", "feature-extraction", "generated-from-trainer", "autotrain-compatible", "rust", "tflite",
+    "peft", "lora", "loras", "adapter", "diffusion-single-file", "checkpoint", "region-us", "arxiv", "quantized", "4-bit", "8-bit",
+    "fp8", "bitsandbytes", "compressed-tensors", "imatrix", "mlx", "merge", "mergekit", "unsloth", "trl", "sft", "dataset",
+    "space", "demo", "mcp-server", "mcp-server-track", "sdk-gradio", "sdk-static", "sdk-docker", "sdk-streamlit", "moe", "ai",
+    "library", "template-sd-lora", "text2text-generation", "uncensored", "abliterated", "tokenizers", "text-generation",
+}
+_HF_QUANT_RE = re.compile(r"(?:^|[-_. /])(gguf|awq|gptq|exl2|exl3|fp8|int4|int8|4bit|8bit|nf4|bnb|mlx|w4a16|mxfp4|q4|q8)(?:$|[-_. ])", re.I)
+_HF_FORMAT_NAME_RE = re.compile(r"(?:^|[-_. /])(onnx|openvino|coreml|tflite|tensorrt|litert|executorch)(?:$|[-_. ])", re.I)
+_HF_CODER_RE = re.compile(r"(?:coder?|codellama|starcoder|swe)(?:$|[-_. 0-9v])", re.I)
+_HF_LORA_RE = re.compile(r"(?:^|[-_. /])(?:q?lora|adapter|dpo|rlhf|orpo|grpo)s?(?:$|[-_. ])", re.I)
+_HF_LLM_FAMILY_RE = re.compile(
+    r"(?<![a-z])(llama|mistral|mixtral|qwen|deepseek|gemma|phi|falcon|glm|chatglm|internlm|yi|gpt|opt|bloom|mpt|olmo|"
+    r"granite|command-r|nemotron|minimax|kimi|hermes|vicuna|zephyr|rwkv|mamba|jamba|exaone|ernie|hunyuan|seed-oss|smollm|lfm)", re.I)
+
+
+def _hf_model_prior(repo: dict[str, Any]) -> tuple[str, str] | None:
+    """Task of a Hugging Face model without a usable pipeline tag, from its libraries and name."""
+    tags = {str(t).lower() for t in (repo.get("topics") or [])}
+    name = str(repo.get("full_name") or "").split("/", 1)[-1]
+    if tags & {"diffusers", "stable-diffusion", "stable-diffusion-xl", "flux", "diffusion-single-file", "comfyui", "text-to-image"}:
+        return ("generative-media", "image-diffusion-models")
+    if tags & {"sentence-transformers", "sentence-similarity"}:
+        return ("llm-foundation", "embeddings-rerankers")
+    if "kernels" in tags:
+        return ("inference-serving", "gpu-kernels")
+    if tags & {"timm"}:
+        return ("computer-vision", "vision-backbones")
+    if tags & {"nemo", "espnet", "whisper", "wav2vec2"}:
+        return ("speech-audio", "speech-recognition")
+    if tags & {"llama", "mistral", "mixtral", "qwen2", "qwen3", "gemma2", "gemma3", "phi3", "gpt2", "gpt-neox", "text-generation", "conversational"} or _HF_LLM_FAMILY_RE.search(name):
+        return ("llm-foundation", "open-weight-llms")
+    return None
+
+
+# Spaces rarely carry task tags: the title usually names the model behind the demo
+HF_SPACE_RULES: list[tuple[str, re.Pattern[str]]] = [
+    ("benchmarks-evals", re.compile(r"leaderboard|arena|benchmark|\bevals?\b", re.I)),
+    ("video-generation", re.compile(r"video|\bwan ?-?2|\bltx|animate|lip-?sync|talking|motion|\bfilm\b", re.I)),
+    ("3d-avatar-generation", re.compile(r"\b3d|\bmesh|trellis|hunyuan3d|avatar|gaussian|splat", re.I)),
+    ("tts-voice-cloning", re.compile(r"\btts\b|voice|text[- ]to[- ]speech|kokoro|xtts|\brvc\b", re.I)),
+    ("music-audio-generation", re.compile(r"music|song|\baudio|sound|melod|jukebox", re.I)),
+    ("speech-recognition", re.compile(r"whisper|transcri|\basr\b|speech|subtitle", re.I)),
+    ("ocr-document-ai", re.compile(r"\bocr\b|document|\bpdf|docling", re.I)),
+    ("image-editing-control", re.compile(r"upscal|inpaint|outpaint|background|\bedit|restor|try-?on|face ?swap|controlnet|relight|coloriz|style transfer|enhanc", re.I)),
+    ("detection-segmentation", re.compile(r"segment|detect|\bsam ?[23]?\b|yolo|\bdepth", re.I)),
+    ("multimodal-vlms", re.compile(r"\bvl\b|-vl|vision|caption|llava|\bvqa|image[- ]to[- ](?:text|prompt|story)|joycaption", re.I)),
+    ("image-diffusion-models", re.compile(r"diffusion|\bsdxl|\bsd ?[1-5x]|flux|\bimage|\bimg|cascade|picture|photo|\blora|text[- ]to[- ]image|dalle|midjourney|kolors|anime|\bart\b|logo|portrait|poster|generate images", re.I)),
+    ("coding-agents", re.compile(r"cod(?:e|er|ing)\b|website|web ?dev|\bhtml", re.I)),
+    ("rag-knowledge", re.compile(r"\brag\b|search|research|papers?\b", re.I)),
+]
+
+
+def _hf_space_prior(repo: dict[str, Any]) -> tuple[str, str] | None:
+    title = str(repo.get("full_name") or "").split("/", 1)[-1].replace("_", " ").replace("-", " ")
+    text = f"{title} {re.sub(r'[(]uses [^)]*[)]?', ' ', str(repo.get('description') or ''))}"
+    for sub, pat in HF_SPACE_RULES:
+        if pat.search(text):
+            return (SUBCATEGORY_LIST[SUBCATEGORY_INDEX[sub]]["domain_id"], sub)
+    if _HF_LLM_FAMILY_RE.search(text) or re.search(r"\bchat|\bllm|assistant|playground", text, re.I):
+        return ("agents-apps", "chat-uis-assistants")
+    return None
+
+
+# Labels that describe repositories or corpora, not a model or a demo
+_HF_NOT_FOR_MODELS = {"awesome-lists", "courses-tutorials", "paper-implementations", "general-ai-tools"}
+
+
+def _classify_hf_model(repo: dict[str, Any], sub_scores: dict[str, float]) -> None:
+    """Pipeline tag decides; the name adds format, coding and adapter facets."""
+    name = str(repo.get("full_name") or "").split(":", 1)[-1]
+    prior = _hf_pipeline_prior(repo) or _hf_model_prior(repo)
+    if prior:
+        sub_scores[prior[1]] = sub_scores.get(prior[1], 0) + 9.0
+    if _HF_QUANT_RE.search(name):
+        sub_scores["quantization-compression"] = sub_scores.get("quantization-compression", 0) + 5.0
+    if _HF_FORMAT_NAME_RE.search(name):
+        sub_scores["compilers-runtimes"] = sub_scores.get("compilers-runtimes", 0) + 5.0
+    if prior and prior[1] == "open-weight-llms" and _HF_CODER_RE.search(name):
+        sub_scores["coding-agents"] = sub_scores.get("coding-agents", 0) + 4.0
+    if prior and prior[0] == "llm-foundation" and _HF_LORA_RE.search(name):
+        sub_scores["llm-finetuning-alignment"] = sub_scores.get("llm-finetuning-alignment", 0) + 4.0
+
+
+def _w(pattern: str) -> re.Pattern[str]:
+    return re.compile(rf"(?<![a-z0-9])(?:{pattern})(?![a-z0-9])", re.I)
+
+
+# (subfield, task_categories / task_ids, words in name, description or topics). Order is priority.
+HF_DATASET_RULES: list[tuple[str, set[str], re.Pattern[str]]] = [
+    ("robotics-agent-data", {"robotics", "reinforcement-learning"},
+     _w(r"\w*robot\w*|agibot\w*|embodied(?:-ai)?|teleop\w*|manipulation|dexterous|humanoid|bimanual|egocentric|trajector(?:y|ies)|agentic|agents?|tool[- ](?:use|call\w*)|function[- ]calling|gui|web navigation|autonomous driving|self-driving")),
+    ("benchmark-datasets", set(),
+     _w(r"benchmarks?|\w*bench|leaderboard|evaluation|evals?|mmlu\w*|gsm8k|humaneval|mbpp|arc-agi|hellaswag|truthfulqa|swe-bench\w*|test set|arena|aptitude test|exams?|olympiad|competition problems")),
+    ("vision-multimodal-datasets",
+     {"image-classification", "image-to-text", "image-text-to-text", "visual-question-answering", "text-to-image", "object-detection",
+      "image-segmentation", "image-to-image", "video-classification", "text-to-video", "image-to-video", "video-text-to-text", "image-to-3d",
+      "text-to-3d", "automatic-speech-recognition", "text-to-speech", "audio-classification", "audio-to-audio", "text-to-audio",
+      "image-feature-extraction", "zero-shot-image-classification", "depth-estimation", "mask-generation", "unconditional-image-generation",
+      "document-question-answering", "any-to-any", "keypoint-detection", "audio-text-to-text", "voice-activity-detection"},
+     _w(r"images?|photos?|pictures?|videos?|vision|visual|multi-?modal|speech|audio|voices?|spoken|asr|tts|captions?|ocr|3d|point clouds?|segmentation|vqa|music|songs?|recitations?|hours of")),
+    ("instruction-preference-data", set(),
+     _w(r"instruct\w*|instruction\w*|sft|dpo|rlhf|preferences?|reward|chat\w*|conversations?|dialogu?es?|sharegpt|alpaca|chain[- ]of[- ]thought|cot|reasoning(?: traces?| data\w*)?|thoughts?|thinking|distill\w*|assistant|prompts?|roleplay|personas?|question-answer pairs")),
+    ("domain-datasets", {"time-series-forecasting", "tabular-classification", "tabular-regression", "graph-ml"},
+     _w(r"medical|medicine|clinical|biolog\w*|biomedical|health\w*|chemistry|chemical|molecul\w*|proteins?|genom\w*|dna|rna|materials?|physics|climate|weather|satellite|earth|geospatial|legal|law|laws|court|patents?|financ\w*|stocks?|trading|crypto|economic\w*|science|scientific|astronomy|agricultur\w*|patients?|drugs?")),
+    ("pretraining-corpora", {"language-modeling", "masked-language-modeling"},
+     _w(r"pre-?training|pretrain\w*|corpus|corpora|crawl\w*|common ?crawl|web ?text|fineweb\w*|c4|the pile|the stack|redpajama|dolma|wikipedia|wiki\w*|books?|billion|trillion|tokens|tb of|source code|github code|language modeling|raw text|articles")),
+    ("nlp-task-datasets",
+     {"text-classification", "token-classification", "question-answering", "summarization", "translation", "fill-mask", "sentence-similarity",
+      "text-retrieval", "multiple-choice", "zero-shot-classification", "table-question-answering", "text-ranking", "natural-language-inference",
+      "extractive-qa", "named-entity-recognition", "sentiment-classification", "feature-extraction", "text2text-generation"},
+     _w(r"sentiment|classification|named entity|ner|question answering|qa|summari[sz]ation|translat\w*|parallel corpus|bilingual|entailment|nli|paraphras\w*|retrieval|passages?|toxicity|hate speech|spam|reviews?|tweets?|questions?|grammar|annotated")),
+]
+_HF_SYNTHETIC_RE = _w(r"synthetic\w*|generated (?:by|with|using)|machine[- ]generated|distill\w*|evol-?instruct|magpie|self-instruct")
+_HF_DATASET_SECONDARY = {
+    "robotics-agent-data": None,  # resolved below: robots and software agents belong to different domains
+    "benchmark-datasets": ("evaluation-safety", "benchmarks-evals"),
+}
+_HF_ROBOT_RE = _w(r"robot\w*|lerobot|embodied(?:-ai)?|teleop\w*|manipulation|egocentric|bimanual")
+_HF_SPEECH_RE = _w(r"speech|asr|tts|voices?|spoken|automatic-speech-recognition|text-to-speech|hours of")
+_HF_CHEM_RE = _w(r"chemistry|chemical|chem\w*|molecul\w*|materials science|crystals?|smiles|reactions?")
+_HF_EARTH_RE = _w(r"climate|weather|satellite|geospatial|earth observation|remote sensing")
+_HF_BIO_RE = _w(r"medical|medicine|clinical|biolog\w*|biomedical|health\w*|proteins?|genom\w*|dna|rna|patients?|drugs?|pubmed\w*")
+_HF_SCIENCE_RE = _w(r"medical|medicine|clinical|biolog\w*|biomedical|chemistry|chemical|molecul\w*|proteins?|genom\w*|dna|rna|materials science|physics|climate|weather|scientific|astronomy|patients?|drugs?")
+
+
+def classify_hf_dataset(repo: dict[str, Any]) -> tuple[list[str], list[str]]:
+    """(domains, subfields) of a Hugging Face dataset. The dataset domain always leads."""
+    topics = [str(t).lower() for t in (repo.get("topics") or [])]
+    tasks = {t[5:] for t in topics if t.startswith("task-")}
+    name = str(repo.get("full_name") or "").split("/", 1)[-1].replace("_", " ").replace("-", " ").lower()
+    desc = re.sub(r"^dataset on hugging face$", "", str(repo.get("description") or "").strip(), flags=re.I).lower()
+    plain_topics = " ".join(t for t in topics if not t.startswith("task-") and t != "dataset")
+    head = f"{name} {plain_topics}"
+    scored: list[tuple[float, int, str]] = []
+    for order, (sub, task_set, words) in enumerate(HF_DATASET_RULES):
+        pts = 4.0 * bool(tasks & task_set) + 3.0 * bool(words.search(head)) + min(3.0, 1.5 * len(set(words.findall(desc))))
+        if pts >= 1.5:
+            scored.append((-pts, order, sub))
+    scored.sort()
+    subs = [sub for _, _, sub in scored[:1]]
+    if scored:
+        subs += [sub for neg, _, sub in scored[1:3] if -neg >= max(3.0, -scored[0][0] * 0.5)]
+    if _HF_SYNTHETIC_RE.search(f"{head} {desc}"):
+        subs = (subs + ["synthetic-data-generation"])[:3]
+    if not subs:
+        subs = ["pretraining-corpora" if tasks & {"text-generation"} else "other-datasets"]
+    doms = ["datasets-data"]
+    text = f"{head} {desc} {' '.join(tasks)}"
+    if "robotics-agent-data" in subs and _HF_ROBOT_RE.search(text):
+        doms.append("rl-robotics")
+        subs.append("robot-learning-vla")
+    elif "benchmark-datasets" in subs:
+        doms.append("evaluation-safety")
+        subs.append("benchmarks-evals")
+    elif "domain-datasets" in subs and _HF_SCIENCE_RE.search(text):
+        doms.append("graph-science-ml")
+        subs.append(
+            "chemistry-materials-ml" if _HF_CHEM_RE.search(text) else
+            "weather-earth-ml" if _HF_EARTH_RE.search(text) else
+            "biology-health-ml" if _HF_BIO_RE.search(text) else "ai-for-science-domains"
+        )
+    elif "vision-multimodal-datasets" in subs and _HF_SPEECH_RE.search(f"{head} {' '.join(tasks)}"):
+        doms.append("speech-audio")
+        subs.append("tts-voice-cloning" if "text-to-speech" in tasks or " tts" in f" {head}" else "speech-recognition")
+    return doms, subs[:4]
+
+
 def classify_repo(
     repo: dict[str, Any],
     signals: set[str],
@@ -1143,18 +1360,49 @@ def classify_repo(
             is_awesome = "awesome" in full_name or "awesome-lists" in subs
             return doms[0], doms[:3], subs[:4], is_awesome
 
+    platform = normalize_platform(repo.get("platform") or "github")
+    if platform == "hf-datasets" or full_name.startswith("hf-datasets:"):
+        doms, subs = classify_hf_dataset(repo)
+        return doms[0], doms, subs, False
+    is_hf_model = platform == "huggingface" or full_name.startswith("hf:")
+    is_hf_space = platform == "hf-spaces" or full_name.startswith("hf-spaces:")
+    if is_hf_model:
+        # The description is generated from the tags: reading it again would count every tag twice
+        desc = ""
+    if is_hf_model or is_hf_space:
+        full_name = full_name.split(":", 1)[-1].split("/", 1)[-1]
+        desc = re.sub(r"\(uses [^)]*\)?", " ", desc)
+        topics = [t for t in topics if t not in HF_FORMAT_TAGS and not t.startswith(("pipeline-", "sdk-"))]
+        topic_set = set(topics)
+
     # Names split on separators so "awesome-llm" and "llama_cpp" match word-wise
     name_text = re.sub(r"[/_.:\-]", " ", full_name)
     full_name_spaced = full_name.replace("/", " ").replace(":", " ")
 
+    # A plain substring test rules out almost every keyword before its regular expression runs
+    haystack = " \n".join(
+        [name_text, full_name_spaced, desc, query_hints, readme, " ".join(topics)]
+    )
     sub_scores: dict[str, float] = {}
     for sub_id, pat_list in SUBCATEGORY_PATTERNS.items():
         pts = 0.0
+        mentions = 0.0
         for kw, pat in pat_list:
-            if kw in topic_set or kw.replace(" ", "-") in topic_set:
+            if kw not in haystack and kw.replace(" ", "-") not in topic_set:
+                continue
+            in_topics = kw in topic_set or kw.replace(" ", "-") in topic_set
+            in_name = bool(pat.search(name_text) or pat.search(full_name_spaced))
+            if kw in MENTION_KEYWORDS:
+                if in_name:
+                    pts += 3
+                elif in_topics:
+                    mentions += MENTION_TOPIC_POINTS
+                elif pat.search(desc) or pat.search(query_hints):
+                    mentions += MENTION_TEXT_POINTS
+                continue
+            if in_topics:
                 pts += 5
                 continue
-            in_name = bool(pat.search(name_text) or pat.search(full_name_spaced))
             if kw in TOPIC_ONLY_KEYWORDS:
                 if in_name:
                     pts += 2
@@ -1165,15 +1413,24 @@ def classify_repo(
                 pts += 3
             elif pat.search(readme):
                 pts += 1.0
+        pts += min(MENTION_CAP, mentions)
         if pts > 0:
             if sub_id in GENERIC_SUBCATEGORIES:
                 pts *= 0.4
             sub_scores[sub_id] = pts
 
-    # Hugging Face pipeline tags weigh like a strong topic
-    hf_prior = _hf_pipeline_prior(repo)
-    if hf_prior:
-        sub_scores[hf_prior[1]] = sub_scores.get(hf_prior[1], 0) + 8.0
+    if is_hf_model:
+        # Keyword hits from names and leftover tags only refine what the pipeline tag says
+        sub_scores = {
+            k: v * 0.5 for k, v in sub_scores.items()
+            if k not in _HF_NOT_FOR_MODELS and SUBCATEGORY_LIST[SUBCATEGORY_INDEX[k]]["domain_id"] != "datasets-data"
+        }
+        _classify_hf_model(repo, sub_scores)
+    elif is_hf_space:
+        sub_scores = {k: v for k, v in sub_scores.items() if k not in _HF_NOT_FOR_MODELS}
+        space_prior = _hf_space_prior(repo)
+        if space_prior and max(sub_scores.values(), default=0.0) < 4.0:
+            sub_scores[space_prior[1]] = sub_scores.get(space_prior[1], 0) + 4.0
 
     for t in topic_set:
         hint_sub = _ARXIV_TOPIC_TO_SUB.get(t)
@@ -1185,13 +1442,21 @@ def classify_repo(
         dom_id = SUBCATEGORY_LIST[SUBCATEGORY_INDEX[sub_id]]["domain_id"]
         dom_scores[dom_id] = dom_scores.get(dom_id, 0) + pts
 
+    # The catch-all label is for projects nothing more specific describes
+    if any(k != FALLBACK_SUBCATEGORY and v >= SUBFIELD_MIN_POINTS for k, v in sub_scores.items()):
+        removed = sub_scores.pop(FALLBACK_SUBCATEGORY, 0.0)
+        if removed:
+            dom_scores[FALLBACK_DOMAIN] -= removed
+            if dom_scores[FALLBACK_DOMAIN] <= 1e-9:
+                del dom_scores[FALLBACK_DOMAIN]
+
     only_generic = bool(sub_scores) and set(sub_scores) <= GENERIC_SUBCATEGORIES
     if not dom_scores or only_generic:
         for dom_id, pat in _FALLBACK_PATTERNS:
             if pat.search(f"{name_text} {desc} {' '.join(topics)}"):
                 dom_scores[dom_id] = dom_scores.get(dom_id, 0) + 2.5
                 break
-        prior = _platform_prior(full_name, str(repo.get("url") or ""))
+        prior = _platform_prior((repo.get("full_name") or "").lower(), str(repo.get("url") or ""))
         if prior:
             dom_scores[prior[0]] = dom_scores.get(prior[0], 0) + 3
             sub_scores[prior[1]] = sub_scores.get(prior[1], 0) + 3
@@ -1205,7 +1470,16 @@ def classify_repo(
     top_score = sorted_doms[0][1]
     domains_out = [d for d, s in sorted_doms[:3] if s >= max(2.0, top_score * 0.34)] or [sorted_doms[0][0]]
     primary_dom = domains_out[0]
-    subs_out = [s for s, _ in sorted_subs if SUBCATEGORY_LIST[SUBCATEGORY_INDEX[s]]["domain_id"] in domains_out][:4]
+    sub_floor = max(SUBFIELD_MIN_POINTS, sorted_subs[0][1] * SUBFIELD_MIN_SHARE) if sorted_subs else 0.0
+    in_domains = [(s, p) for s, p in sorted_subs if SUBCATEGORY_LIST[SUBCATEGORY_INDEX[s]]["domain_id"] in domains_out]
+    subs_out = [s for s, p in in_domains if p >= sub_floor][:4]
+    # Every listed domain keeps at least its best subfield, so a domain filter never shows an unlabelled entry
+    for d in domains_out:
+        if not any(SUBCATEGORY_LIST[SUBCATEGORY_INDEX[s]]["domain_id"] == d for s in subs_out):
+            best = next((s for s, _ in in_domains if SUBCATEGORY_LIST[SUBCATEGORY_INDEX[s]]["domain_id"] == d), None)
+            if best:
+                subs_out = subs_out[:3] + [best]
+    subs_out.sort(key=lambda s: (SUBCATEGORY_LIST[SUBCATEGORY_INDEX[s]]["domain_id"] != primary_dom, -sub_scores[s], s))
     if not subs_out or SUBCATEGORY_LIST[SUBCATEGORY_INDEX[subs_out[0]]]["domain_id"] != primary_dom:
         # Fallback-pattern domains carry no subfield of their own: use the domain's broadest subfield
         dom = DOMAINS[DOMAIN_INDEX[primary_dom]]

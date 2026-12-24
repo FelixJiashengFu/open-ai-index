@@ -193,7 +193,7 @@ def build_hero_svg(lang: str, stats: dict[str, Any]) -> str:
     title = "人工智能开源项目的领域分布与交集" if zh else "AI fields and their overlap"
     summary = (f"共收录 {total:,} 条记录，涵盖 {n} 个领域。其中 {multi:,} 条（{multi / total:.1%}）涉及多个领域。"
                if zh else f"Of {total:,} entries across {n} fields, {multi:,} ({multi / total:.1%}) belong to more than one field.")
-    step, top = 28, 209
+    step, top, col = 28, 209, 26  # row height, first row, heatmap column width
     bottom = top + n * step
     f = Figure(lang, 1, title, summary, stats["sync_date"], bottom + 95)
     f.panel(LEFT, 157, "A", "各领域收录量" if zh else "Entries by field")
@@ -216,15 +216,15 @@ def build_hero_svg(lang: str, stats: dict[str, Any]) -> str:
         f.rect(bar_x, y - 6, bar_w * value / largest, 12, "bar", d["name_" + lang])
         f.text(555, y + 6, f"{value:,}", 17, "ink", "end", bold=True)
         f.text(644, y + 6, f"{value / total:.1%}", 16, "muted", "end")
-        f.text(676 + step * (i + .5), 191, f"{i+1:02}", 14, "muted", "middle", font=FONT_MONO)
+        f.text(676 + col * (i + .5), 191, f"{i+1:02}", 14, "muted", "middle", font=FONT_MONO)
         for j, other in enumerate(labels):
-            x = 676 + j * step
+            x = 676 + j * col
             if i == j:
-                f.line(x + 6, y - 8, x + 22, y + 8, "axis", 1.4)
+                f.line(x + 5, y - 8, x + 21, y + 8, "axis", 1.4)
                 continue
             count = pairs[tuple(sorted((i, j)))]
             level = bisect_right([1, 25, 100, 250, 500], count)
-            f.rect(x + 1, y - 13, 26, 26, f"heat{level}" if level else "paper",
+            f.rect(x + 1, y - 13, col - 2, 26, f"heat{level}" if level else "paper",
                    f"{label} × {other} · {count:,}")
     f.line(LEFT, bottom + 19, RIGHT, bottom + 19, "rule")
     f.text(LEFT, bottom + 50, "共同收录条数" if zh else "Shared entries", 16, bold=True)
@@ -271,16 +271,16 @@ def build_ecosystem_svg(lang: str, stats: dict[str, Any]) -> str:
     positive = [p["count"] for p in platforms if p["count"]]
     low = math.floor(math.log10(min(positive)))
     high = max(low + 1, math.ceil(2 * math.log10(max(positive))) / 2)
-    x0, x1, top, bottom = 258, 465, 217, 713
+    x0, x1, top, bottom = 296, 470, 217, 713
     step = (bottom - top) / len(platforms)
     for exp in range(low, int(high) + 1):
         x = x0 + (exp - low) / (high - low) * (x1 - x0)
         f.line(x, top, x, bottom, "rule")
-        f.text(x, 198, f"{10**exp:,}", 14, "muted", "middle")
+        f.text(x, 198, f"{10**(exp - 3)}k" if exp >= 3 else f"{10**exp}", 14, "muted", "middle")
     for i, entry in enumerate(platforms):
         y = top + (i + .5) * step
         count = entry["count"]
-        label = entry["name_" + lang]
+        label = entry["name_" + lang].replace("Research Software Directories", "software directories")
         f.text(LEFT, y + 6, label, 16.5)
         f.line(x0 - 8, y, x1 + 5, y, "rule", 1, "2 4")
         if count:
@@ -300,7 +300,7 @@ def build_ecosystem_svg(lang: str, stats: dict[str, Any]) -> str:
         ranked = sorted(meta[key], key=lambda e: (-e["count"], e["name"]))[:10]
         labels = {"Other": "其他", "Unspecified": "未注明"} if zh else {}
         items = [(labels.get(e["name"], e["name"]), e["count"]) for e in ranked]
-        rank_bars(f, items, 678, y + 35, 827, 993, RIGHT, 22, limit)
+        rank_bars(f, items, 678, y + 35, 838, 998, RIGHT, 22, limit)
     f.line(678, 422, RIGHT, 422, "rule")
     f.line(LEFT, 733, RIGHT, 733, "rule")
     f.text(LEFT, 770, "A  点的位置表示条目数，横轴为以 10 为底的对数刻度。" if zh
@@ -410,8 +410,8 @@ def build_architecture_svg(lang: str, stats: dict[str, Any]) -> str:
                if zh else "The Monday sync is scheduled for 03:00 UTC. GitHub Pages publishes the atlas after validation.")
     f = Figure(lang, 4, title, summary, stats["sync_date"], 580)
     f.panel(LEFT, 162, "A", "采集来源" if zh else "Sources")
-    f.panel(381, 162, "B", "合并与分类" if zh else "Merge and classify")
-    f.panel(381, 364, "C", "校验与构建" if zh else "Validate and build")
+    f.panel(390, 162, "B", "合并与分类" if zh else "Merge and classify")
+    f.panel(390, 364, "C", "校验与构建" if zh else "Validate and build")
     f.panel(794, 162, "D", "发布文件" if zh else "Published files")
 
     sources = [
@@ -433,12 +433,12 @@ def build_architecture_svg(lang: str, stats: dict[str, Any]) -> str:
         f.text(LEFT, y + 26, examples, 16, "muted")
         f.text(794, y, name, 17, font=FONT_MONO)
         f.text(794, y + 26, detail, 16, "muted")
-        f.line(274, y - 5, 314, y - 5, "axis", 1.5)
+        f.line(306, y - 5, 346, y - 5, "axis", 1.5)
         f.line(736, y - 5, 772, y - 5, "axis", 1.5)
         f.path(f"M764 {y-10}l8 5-8 5", "axis", 1.5)
-    f.line(314, 215, 314, 455, "axis", 1.5)
-    f.line(314, 245, 360, 245, "accent", 2)
-    f.path("M351 239l9 6-9 6", "accent", 2)
+    f.line(346, 215, 346, 455, "axis", 1.5)
+    f.line(346, 245, 376, 245, "accent", 2)
+    f.path("M367 239l9 6-9 6", "accent", 2)
     f.line(736, 215, 736, 455, "axis", 1.5)
     f.line(705, 425, 736, 425, "accent", 2)
     f.line(533, 296, 533, 331, "accent", 2)
@@ -458,9 +458,9 @@ def build_architecture_svg(lang: str, stats: dict[str, Any]) -> str:
         ]),
     ]
     for y, script, steps in stages:
-        f.text(381, y, script, 16, "accent", font=FONT_MONO)
+        f.text(390, y, script, 16, "accent", font=FONT_MONO)
         for i, detail in enumerate(steps):
-            f.text(381, y + 32 + 25 * i, detail, 16.5)
+            f.text(390, y + 32 + 25 * i, detail, 16.5)
     f.line(LEFT, 517, RIGHT, 517, "rule")
     channels, platforms = len(meta["sources"]), len(meta["platforms"])
     f.text(LEFT, 554, f"{platforms} 个平台，{channels} 个发现渠道" if zh else

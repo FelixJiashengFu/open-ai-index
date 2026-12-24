@@ -1,5 +1,6 @@
 import { safeHttpUrl } from './safeUrl';
-import { buildLabelLists, buildTextIndex } from './searchIndex';
+import { parseModelSize, parseSizeList, q4MemoryGb } from './modelSize';
+import { buildLabelLists, runSteps, runStepsAsync, textIndexSteps } from './searchIndex';
 import type {
   CatalogMeta,
   PlatformMeta,
@@ -11,6 +12,8 @@ import type {
 
 export interface LoadedCatalog {
   meta: CatalogMeta;
+  /** False while only the best-ranked slice of the catalog is in memory. */
+  complete: boolean;
   repos: RepoRecord[];
   /** Lower-cased full_name -> record, built once at hydration (weekly digest jumps, deep links). */
   repoByNameLower: Map<string, RepoRecord>;
@@ -57,6 +60,15 @@ export function hydrateCatalog(
   raw: RawReposJson,
   descZhMap: Record<string, string> = {}
 ): LoadedCatalog {
+  return runSteps(hydrateSteps(meta, raw.rows, descZhMap, true));
+}
+
+function* hydrateSteps(
+  meta: CatalogMeta,
+  rows: any[][],
+  descZhMap: Record<string, string>,
+  complete: boolean,
+): Generator<void, LoadedCatalog> {
   const domainIdByIdx = meta.domains.map((d) => d.id);
   const domainIdxById: Record<string, number> = {};
   const subcategories: (SubcategoryMeta & { domainId: string })[] = [];
@@ -73,7 +85,7 @@ export function hydrateCatalog(
   const platforms: PlatformMeta[] =
     Array.isArray(meta.platforms) && meta.platforms.length > 0
       ? meta.platforms
-      : [{ ...DEFAULT_GITHUB_PLATFORM, count: meta.total_repos || raw.rows.length }];
+      : [{ ...DEFAULT_GITHUB_PLATFORM, count: meta.total_repos || rows.length }];
 
   const platformIdxById: Record<string, number> = {};
   platforms.forEach((p, idx) => {
@@ -140,7 +152,7 @@ export function hydrateCatalog(
     return joined;
   };
 
-  const repos: RepoRecord[] = raw.rows.map((row, idx) => {
+  const toRecord = (row: any[], idx: number): RepoRecord => {
     const fullName = String(row[0] || '');
     const desc = String(row[1] || '');
     const stars = Number(row[2] || 0);
@@ -220,9 +232,32 @@ export function hydrateCatalog(
       ? `${fullNameLower} ${descLower} ${topicsLower} ${curatedZh.toLowerCase()}`
       : `${fullNameLower} ${descLower} ${topicsLower}`;
 
+    // Smallest and largest variant this entry offers (an Ollama entry lists several sizes)
+    let minParams = 0;
+    let maxParams = 0;
+    let activeParams = 0;
+    if (platformId === 'huggingface' || platformId === 'model-hubs') {
+      const list = platformId === 'model-hubs' ? parseSizeList(desc) : [];
+      if (list.length > 0) {
+        minParams = Math.min(...list);
+        maxParams = Math.max(...list);
+      } else {
+        const size = parseModelSize(fullName);
+        if (size) {
+          minParams = size.params;
+          maxParams = size.params;
+          activeParams = size.active ?? 0;
+        }
+      }
+    }
+
     return {
       id: idx,
       fullName,
+      minParams,
+      maxParams,
+      activeParams,
+      memGbQ4: minParams > 0 ? q4MemoryGb(minParams) : 0,
       fullNameLower,
       desc,
       descLower,
@@ -263,16 +298,24 @@ export function hydrateCatalog(
       url,
       installCmd,
     };
-  });
+  };
+
+  const repos: RepoRecord[] = new Array(rows.length);
+  for (let i = 0; i < rows.length; i++) {
+    repos[i] = toRecord(rows[i], i);
+    if ((i & 511) === 511) yield;
+  }
 
   const repoByNameLower = new Map<string, RepoRecord>();
   for (const r of repos) repoByNameLower.set(r.fullNameLower, r);
   // Build the search index once here, so the first query is as fast as every later one.
-  buildTextIndex(repos);
+  yield* textIndexSteps(repos);
+  yield;
   buildLabelLists(repos);
 
   return {
     meta,
+    complete,
     repos,
     repoByNameLower,
     descZhMap,
@@ -322,23 +365,70 @@ async function fetchJsonWithRetry<T>(
   throw lastError instanceof Error ? lastError : new Error(String(lastError));
 }
 
-export async function fetchCatalogData(signal?: AbortSignal): Promise<{
+interface ShardManifest {
+  v: number;
+  generated_at: string;
+  total: number;
+  /** Rows per file, in catalog order (best quality first). */
+  shards: { file: string; rows: number }[];
+}
+
+export interface LoadProgress {
+  loaded: number;
+  total: number;
+}
+
+/**
+ * Loads the catalog in two phases when the build shipped shards: the best-ranked slice is usable after
+ * about a tenth of the download, and the rest is parsed in the background in short time slices.
+ * Without shards (dev server, older deployments) it loads repos.json in one request.
+ */
+export async function fetchCatalogData(
+  signal?: AbortSignal,
+  onPartial?: (catalog: LoadedCatalog, changelog: WeeklyChangelog | null) => void,
+  onProgress?: (p: LoadProgress) => void,
+): Promise<{
   catalog: LoadedCatalog;
   changelog: WeeklyChangelog | null;
 }> {
-  const [meta, rawRepos, changelog, descZhMap] = await Promise.all([
+  const changelogReq = fetchJsonWithRetry<WeeklyChangelog>('./data/weekly_changelog.json', { signal, optional: true });
+  const [meta, descZh, manifest] = await Promise.all([
     fetchJsonWithRetry<CatalogMeta>('./data/meta.json', { signal }),
-    fetchJsonWithRetry<RawReposJson>('./data/repos.json', { signal }),
-    fetchJsonWithRetry<WeeklyChangelog>('./data/weekly_changelog.json', { signal, optional: true }),
     fetchJsonWithRetry<Record<string, string>>('./data/desc_zh.json', { signal, optional: true }),
+    fetchJsonWithRetry<ShardManifest>('./data/shards/manifest.json', { signal, optional: true }).catch(() => null),
   ]);
+  if (!meta) throw new Error('Failed to load catalog metadata');
+  const descZhMap = descZh ?? {};
 
-  if (!meta || !rawRepos) {
-    throw new Error('Failed to load catalog metadata or repository rows');
+  const usable = manifest && manifest.generated_at === meta.generated_at && manifest.total === meta.total_repos && manifest.shards.length > 1;
+  if (!usable) {
+    const [rawRepos, changelog] = await Promise.all([fetchJsonWithRetry<RawReposJson>('./data/repos.json', { signal }), changelogReq]);
+    if (!rawRepos) throw new Error('Failed to load catalog rows');
+    return { catalog: hydrateCatalog(meta, rawRepos, descZhMap), changelog };
   }
 
-  return {
-    catalog: hydrateCatalog(meta, rawRepos, descZhMap ?? {}),
-    changelog,
+  const fetchShard = (i: number) => fetchJsonWithRetry<any[][]>(`./data/shards/${manifest.shards[i].file}`, { signal });
+  const [head, changelog] = await Promise.all([fetchShard(0), changelogReq]);
+  if (!head) throw new Error('Failed to load catalog rows');
+  onPartial?.(await runStepsAsync(hydrateSteps(meta, head, descZhMap, false), signal), changelog);
+
+  let loaded = head.length;
+  onProgress?.({ loaded, total: manifest.total });
+  const parts: any[][][] = [head];
+  // Two at a time: enough to fill the connection, without parsing eight files in one long task
+  let next = 1;
+  const worker = async () => {
+    while (next < manifest.shards.length) {
+      const i = next++;
+      const rows = await fetchShard(i);
+      if (!rows) throw new Error(`Failed to load catalog shard ${i}`);
+      parts[i] = rows;
+      loaded += rows.length;
+      onProgress?.({ loaded, total: manifest.total });
+    }
   };
+  await Promise.all([worker(), worker()]);
+  const all = parts.flat();
+  if (all.length !== manifest.total) throw new Error(`Catalog shards hold ${all.length} rows, expected ${manifest.total}`);
+  return { catalog: await runStepsAsync(hydrateSteps(meta, all, descZhMap, true), signal), changelog };
 }

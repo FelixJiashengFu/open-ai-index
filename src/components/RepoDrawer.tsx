@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, Check, Copy, ExternalLink, GitFork, Star, Terminal, X } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, ExternalLink, GitFork, Link2, Star, Terminal, X } from 'lucide-react';
+import { EntryActions } from './EntryActions';
 import { MetricIcon, metricGlyph, metricLabel } from './MetricValue';
 import { getBilingualDescription } from '../data/bilingualDesc';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { GlassButton } from '@/components/liquid-glass/glass-button';
+import { formatGb, formatParams, RUNTIME_OVERHEAD, weightGb } from '../data/modelSize';
 import { safeHttpUrl } from '../data/safeUrl';
 import { findSimilarRepos } from '../data/searchEngine';
 import { SOURCE_LABELS, t } from '../i18n/translations';
@@ -210,6 +212,18 @@ export function RepoDrawer({
               <span>{t(lang, 'openHomepage')}</span>
             </a>
           )}
+
+          <EntryActions repo={repo} lang={lang} labelled />
+
+          <button
+            type="button"
+            onClick={() => copy(`${window.location.origin}${window.location.pathname}?entry=${encodeURI(repo.fullName)}`, 'link')}
+            className="press inline-flex items-center gap-1.5 h-10 px-4 rounded-full text-[13px] font-semibold border cursor-pointer hover:bg-[var(--accent-primary-soft)]"
+            style={{ borderColor: 'var(--border-default)', color: 'var(--text-primary)' }}
+          >
+            {copiedCmd === 'link' ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Link2 className="w-3.5 h-3.5" aria-hidden="true" />}
+            <span>{t(lang, copiedCmd === 'link' ? 'copied' : 'shareEntry')}</span>
+          </button>
         </div>
 
         {/* Metrics */}
@@ -272,6 +286,39 @@ export function RepoDrawer({
             <div className="mt-0.5 font-semibold truncate">{repo.license || '—'}</div>
           </div>
         </div>
+
+        {/* Model size and memory */}
+        {repo.maxParams > 0 && (
+          <div>
+            <h3 className="eyebrow mb-2.5">{t(lang, 'modelSizeLabel')}</h3>
+            <div className="overflow-x-auto rounded-2xl border" style={{ borderColor: 'var(--border-default)' }}>
+              <table className="w-full text-left text-xs font-mono-num">
+                <thead>
+                  <tr style={{ color: 'var(--text-muted)', backgroundColor: 'var(--bg-canvas)' }}>
+                    <th className="px-3.5 py-2 font-medium">{t(lang, 'memNeeded')}</th>
+                    <th className="px-3.5 py-2 font-medium">Q4</th>
+                    <th className="px-3.5 py-2 font-medium">Q8</th>
+                    <th className="px-3.5 py-2 font-medium">FP16</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {(repo.minParams === repo.maxParams ? [repo.maxParams] : [repo.minParams, repo.maxParams]).map((p) => (
+                    <tr key={p} className="border-t" style={{ borderColor: 'var(--border-default)' }}>
+                      <th scope="row" className="px-3.5 py-2 font-semibold">{formatParams(p)}</th>
+                      {(['q4', 'q8', 'fp16'] as const).map((f) => (
+                        <td key={f} className="px-3.5 py-2">{formatGb(weightGb(p, f) * RUNTIME_OVERHEAD)}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+              {repo.activeParams > 0 && `${t(lang, 'modelActive', { n: formatParams(repo.activeParams) })}${lang === 'zh' ? '。' : '. '}`}
+              {t(lang, 'modelSizeNote')}
+            </p>
+          </div>
+        )}
 
         {/* Clone / Install Commands */}
         {commands.length > 0 && (

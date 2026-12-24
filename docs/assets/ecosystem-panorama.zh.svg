@@ -1,147 +1,147 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 796" role="img" lang="zh" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" fill="currentColor">
 <title id="title">收录来源、编程语言与许可证</title>
-<desc id="desc">全库 81,036 条记录中，有 30,635 条（37.8%）来自 GitHub 以外的平台。</desc>
+<desc id="desc">全库 79,202 条记录中，有 30,549 条（38.6%）来自 GitHub 以外的平台。</desc>
 <style>.paper{color:#fcfcfa}.ink{color:#182731}.muted{color:#536472}.axis{color:#70818c}.rule{color:#bcc7cb}.grid{color:#dee4e5}.bar{color:#405f73}.accent{color:#006d6b}.heat1{color:#e1edeb}.heat2{color:#bad9d4}.heat3{color:#80b9b1}.heat4{color:#3d9188}.heat5{color:#005c5b}@media (prefers-color-scheme:dark){.paper{color:#10151b}.ink{color:#eef2f4}.muted{color:#a7b5c1}.axis{color:#8899a8}.rule{color:#394651}.grid{color:#28333e}.bar{color:#91afc3}.accent{color:#6ed2bf}.heat1{color:#20333c}.heat2{color:#2c5057}.heat3{color:#3b797a}.heat4{color:#57a69d}.heat5{color:#90e1cd}}text{font-variant-numeric:tabular-nums}</style>
 <rect class="paper" x="0" y="0" width="1100.00" height="796"></rect>
 <text class="accent" x="32" y="53" font-size="24" text-anchor="start" font-family="Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', SimSun, serif" font-weight="600">图 2</text>
 <path class="rule" d="M116 28L116 57" fill="none" stroke="currentColor" stroke-width="1.4"/>
 <text class="ink" x="139" y="55" font-size="34" text-anchor="start" font-family="Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', SimSun, serif" font-weight="600">收录来源、编程语言与许可证</text>
 <text class="muted" x="1068" y="51" font-size="16" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">2026-12-21</text>
-<text class="muted" x="32" y="94" font-size="18" text-anchor="start">全库 81,036 条记录中，有 30,635 条（37.8%）来自 GitHub 以外的平台。</text>
+<text class="muted" x="32" y="94" font-size="18" text-anchor="start">全库 79,202 条记录中，有 30,549 条（38.6%）来自 GitHub 以外的平台。</text>
 <path class="axis" d="M32 119L1068 119" fill="none" stroke="currentColor" stroke-width="1.3"/>
 <text class="accent" x="32" y="158" font-size="18" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-weight="600">A</text>
 <text class="ink" x="61" y="158" font-size="20" text-anchor="start" font-weight="600">各平台收录量</text>
 <text class="muted" x="32" y="198" font-size="15" text-anchor="start">平台</text>
 <text class="muted" x="543" y="198" font-size="15" text-anchor="end">条目数</text>
 <text class="muted" x="624" y="198" font-size="15" text-anchor="end">全库占比</text>
-<path class="rule" d="M258 217L258 713" fill="none" stroke="currentColor" stroke-width="1"/>
-<text class="muted" x="258" y="198" font-size="14" text-anchor="middle">1</text>
-<path class="rule" d="M299.4 217L299.4 713" fill="none" stroke="currentColor" stroke-width="1"/>
-<text class="muted" x="299.4" y="198" font-size="14" text-anchor="middle">10</text>
-<path class="rule" d="M340.8 217L340.8 713" fill="none" stroke="currentColor" stroke-width="1"/>
-<text class="muted" x="340.8" y="198" font-size="14" text-anchor="middle">100</text>
-<path class="rule" d="M382.2 217L382.2 713" fill="none" stroke="currentColor" stroke-width="1"/>
-<text class="muted" x="382.2" y="198" font-size="14" text-anchor="middle">1,000</text>
-<path class="rule" d="M423.6 217L423.6 713" fill="none" stroke="currentColor" stroke-width="1"/>
-<text class="muted" x="423.6" y="198" font-size="14" text-anchor="middle">10,000</text>
-<path class="rule" d="M465 217L465 713" fill="none" stroke="currentColor" stroke-width="1"/>
-<text class="muted" x="465" y="198" font-size="14" text-anchor="middle">100,000</text>
+<path class="rule" d="M296 217L296 713" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="296" y="198" font-size="14" text-anchor="middle">1</text>
+<path class="rule" d="M330.8 217L330.8 713" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="330.8" y="198" font-size="14" text-anchor="middle">10</text>
+<path class="rule" d="M365.6 217L365.6 713" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="365.6" y="198" font-size="14" text-anchor="middle">100</text>
+<path class="rule" d="M400.4 217L400.4 713" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="400.4" y="198" font-size="14" text-anchor="middle">1k</text>
+<path class="rule" d="M435.2 217L435.2 713" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="435.2" y="198" font-size="14" text-anchor="middle">10k</text>
+<path class="rule" d="M470 217L470 713" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="muted" x="470" y="198" font-size="14" text-anchor="middle">100k</text>
 <text class="ink" x="32" y="247.8" font-size="16.5" text-anchor="start">GitHub</text>
-<path class="rule" d="M250 241.8L470 241.8" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
-<circle class="accent" cx="452.68" cy="241.80" r="6"/>
-<text class="ink" x="543" y="247.8" font-size="17" text-anchor="end" font-weight="600">50,401</text>
-<text class="muted" x="624" y="247.8" font-size="16" text-anchor="end">62.2%</text>
+<path class="rule" d="M288 241.8L475 241.8" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
+<circle class="accent" cx="459.11" cy="241.80" r="6"/>
+<text class="ink" x="543" y="247.8" font-size="17" text-anchor="end" font-weight="600">48,653</text>
+<text class="muted" x="624" y="247.8" font-size="16" text-anchor="end">61.4%</text>
 <text class="ink" x="32" y="297.4" font-size="16.5" text-anchor="start">Hugging Face 模型</text>
-<path class="rule" d="M250 291.4L470 291.4" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
-<circle class="accent" cx="429.83" cy="291.40" r="6"/>
+<path class="rule" d="M288 291.4L475 291.4" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
+<circle class="accent" cx="440.44" cy="291.40" r="6"/>
 <text class="ink" x="543" y="297.4" font-size="17" text-anchor="end" font-weight="600">14,141</text>
-<text class="muted" x="624" y="297.4" font-size="16" text-anchor="end">17.5%</text>
+<text class="muted" x="624" y="297.4" font-size="16" text-anchor="end">17.9%</text>
 <text class="ink" x="32" y="347" font-size="16.5" text-anchor="start">Hugging Face 数据集</text>
-<path class="rule" d="M250 341L470 341" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
-<circle class="accent" cx="414.37" cy="341.00" r="6"/>
+<path class="rule" d="M288 341L475 341" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
+<circle class="accent" cx="427.44" cy="341.00" r="6"/>
 <text class="ink" x="543" y="347" font-size="17" text-anchor="end" font-weight="600">5,986</text>
-<text class="muted" x="624" y="347" font-size="16" text-anchor="end">7.4%</text>
+<text class="muted" x="624" y="347" font-size="16" text-anchor="end">7.6%</text>
 <text class="ink" x="32" y="396.6" font-size="16.5" text-anchor="start">npm / crates.io / CRAN / Julia</text>
-<path class="rule" d="M250 390.6L470 390.6" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
-<circle class="accent" cx="399.59" cy="390.60" r="6"/>
-<text class="ink" x="543" y="396.6" font-size="17" text-anchor="end" font-weight="600">2,630</text>
-<text class="muted" x="624" y="396.6" font-size="16" text-anchor="end">3.2%</text>
+<path class="rule" d="M288 390.6L475 390.6" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
+<circle class="accent" cx="414.74" cy="390.60" r="6"/>
+<text class="ink" x="543" y="396.6" font-size="17" text-anchor="end" font-weight="600">2,582</text>
+<text class="muted" x="624" y="396.6" font-size="16" text-anchor="end">3.3%</text>
 <text class="ink" x="32" y="446.2" font-size="16.5" text-anchor="start">PyPI / conda-forge</text>
-<path class="rule" d="M250 440.2L470 440.2" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
-<circle class="accent" cx="399.33" cy="440.20" r="6"/>
-<text class="ink" x="543" y="446.2" font-size="17" text-anchor="end" font-weight="600">2,593</text>
+<path class="rule" d="M288 440.2L475 440.2" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
+<circle class="accent" cx="414.58" cy="440.20" r="6"/>
+<text class="ink" x="543" y="446.2" font-size="17" text-anchor="end" font-weight="600">2,555</text>
 <text class="muted" x="624" y="446.2" font-size="16" text-anchor="end">3.2%</text>
 <text class="ink" x="32" y="495.8" font-size="16.5" text-anchor="start">Hugging Face Spaces 应用</text>
-<path class="rule" d="M250 489.8L470 489.8" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
-<circle class="accent" cx="395.87" cy="489.80" r="6"/>
+<path class="rule" d="M288 489.8L475 489.8" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
+<circle class="accent" cx="411.89" cy="489.80" r="6"/>
 <text class="ink" x="543" y="495.8" font-size="17" text-anchor="end" font-weight="600">2,139</text>
-<text class="muted" x="624" y="495.8" font-size="16" text-anchor="end">2.6%</text>
+<text class="muted" x="624" y="495.8" font-size="16" text-anchor="end">2.7%</text>
 <text class="ink" x="32" y="545.4" font-size="16.5" text-anchor="start">GitLab / Codeberg / SourceForge</text>
-<path class="rule" d="M250 539.4L470 539.4" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
-<circle class="accent" cx="386.30" cy="539.40" r="6"/>
+<path class="rule" d="M288 539.4L475 539.4" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
+<circle class="accent" cx="403.84" cy="539.40" r="6"/>
 <text class="ink" x="543" y="545.4" font-size="17" text-anchor="end" font-weight="600">1,256</text>
-<text class="muted" x="624" y="545.4" font-size="16" text-anchor="end">1.5%</text>
+<text class="muted" x="624" y="545.4" font-size="16" text-anchor="end">1.6%</text>
 <text class="ink" x="32" y="595" font-size="16.5" text-anchor="start">Ollama / Kaggle 模型库</text>
-<path class="rule" d="M250 589L470 589" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
-<circle class="accent" cx="383.85" cy="589.00" r="6"/>
+<path class="rule" d="M288 589L475 589" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
+<circle class="accent" cx="401.79" cy="589.00" r="6"/>
 <text class="ink" x="543" y="595" font-size="17" text-anchor="end" font-weight="600">1,096</text>
 <text class="muted" x="624" y="595" font-size="16" text-anchor="end">1.4%</text>
 <text class="ink" x="32" y="644.6" font-size="16.5" text-anchor="start">Zenodo 归档与研究软件目录</text>
-<path class="rule" d="M250 638.6L470 638.6" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
-<circle class="accent" cx="377.94" cy="638.60" r="6"/>
+<path class="rule" d="M288 638.6L475 638.6" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
+<circle class="accent" cx="396.82" cy="638.60" r="6"/>
 <text class="ink" x="543" y="644.6" font-size="17" text-anchor="end" font-weight="600">789</text>
 <text class="muted" x="624" y="644.6" font-size="16" text-anchor="end">1.0%</text>
 <text class="ink" x="32" y="694.2" font-size="16.5" text-anchor="start">官网与独立软件</text>
-<path class="rule" d="M250 688.2L470 688.2" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
-<circle class="accent" cx="286.94" cy="688.20" r="6"/>
+<path class="rule" d="M288 688.2L475 688.2" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
+<circle class="accent" cx="320.32" cy="688.20" r="6"/>
 <text class="ink" x="543" y="694.2" font-size="17" text-anchor="end" font-weight="600">5</text>
 <text class="muted" x="624" y="694.2" font-size="16" text-anchor="end">0.0%</text>
 <path class="rule" d="M651 143L651 713" fill="none" stroke="currentColor" stroke-width="1"/>
 <text class="accent" x="678" y="158" font-size="18" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-weight="600">B</text>
 <text class="ink" x="707" y="158" font-size="20" text-anchor="start" font-weight="600">语言标签前十位</text>
-<path class="rule" d="M827 182L827 402" fill="none" stroke="currentColor" stroke-width="1"/>
+<path class="rule" d="M838 182L838 402" fill="none" stroke="currentColor" stroke-width="1"/>
 <text class="ink" x="678" y="198" font-size="16" text-anchor="start">Python</text>
-<rect class="bar" x="827" y="188" width="166.00" height="10"></rect>
-<text class="ink" x="1068" y="198" font-size="16" text-anchor="end" font-weight="600">43,428</text>
+<rect class="bar" x="838" y="188" width="160.00" height="10"></rect>
+<text class="ink" x="1068" y="198" font-size="16" text-anchor="end" font-weight="600">42,237</text>
 <text class="ink" x="678" y="220" font-size="16" text-anchor="start">其他</text>
-<rect class="bar" x="827" y="210" width="48.41" height="10"></rect>
-<text class="ink" x="1068" y="220" font-size="16" text-anchor="end" font-weight="600">12,665</text>
+<rect class="bar" x="838" y="210" width="47.06" height="10"></rect>
+<text class="ink" x="1068" y="220" font-size="16" text-anchor="end" font-weight="600">12,422</text>
 <text class="ink" x="678" y="242" font-size="16" text-anchor="start">TypeScript</text>
-<rect class="bar" x="827" y="232" width="24.84" height="10"></rect>
-<text class="ink" x="1068" y="242" font-size="16" text-anchor="end" font-weight="600">6,498</text>
+<rect class="bar" x="838" y="232" width="24.49" height="10"></rect>
+<text class="ink" x="1068" y="242" font-size="16" text-anchor="end" font-weight="600">6,465</text>
 <text class="ink" x="678" y="264" font-size="16" text-anchor="start">JavaScript</text>
-<rect class="bar" x="827" y="254" width="13.19" height="10"></rect>
-<text class="ink" x="1068" y="264" font-size="16" text-anchor="end" font-weight="600">3,450</text>
+<rect class="bar" x="838" y="254" width="12.61" height="10"></rect>
+<text class="ink" x="1068" y="264" font-size="16" text-anchor="end" font-weight="600">3,330</text>
 <text class="ink" x="678" y="286" font-size="16" text-anchor="start">Jupyter Notebook</text>
-<rect class="bar" x="827" y="276" width="11.94" height="10"></rect>
-<text class="ink" x="1068" y="286" font-size="16" text-anchor="end" font-weight="600">3,124</text>
+<rect class="bar" x="838" y="276" width="11.83" height="10"></rect>
+<text class="ink" x="1068" y="286" font-size="16" text-anchor="end" font-weight="600">3,122</text>
 <text class="ink" x="678" y="308" font-size="16" text-anchor="start">Rust</text>
-<rect class="bar" x="827" y="298" width="8.97" height="10"></rect>
-<text class="ink" x="1068" y="308" font-size="16" text-anchor="end" font-weight="600">2,347</text>
+<rect class="bar" x="838" y="298" width="8.89" height="10"></rect>
+<text class="ink" x="1068" y="308" font-size="16" text-anchor="end" font-weight="600">2,346</text>
 <text class="ink" x="678" y="330" font-size="16" text-anchor="start">Go</text>
-<rect class="bar" x="827" y="320" width="5.64" height="10"></rect>
-<text class="ink" x="1068" y="330" font-size="16" text-anchor="end" font-weight="600">1,476</text>
+<rect class="bar" x="838" y="320" width="5.57" height="10"></rect>
+<text class="ink" x="1068" y="330" font-size="16" text-anchor="end" font-weight="600">1,470</text>
 <text class="ink" x="678" y="352" font-size="16" text-anchor="start">C++</text>
-<rect class="bar" x="827" y="342" width="5.33" height="10"></rect>
-<text class="ink" x="1068" y="352" font-size="16" text-anchor="end" font-weight="600">1,394</text>
+<rect class="bar" x="838" y="342" width="5.27" height="10"></rect>
+<text class="ink" x="1068" y="352" font-size="16" text-anchor="end" font-weight="600">1,392</text>
 <text class="ink" x="678" y="374" font-size="16" text-anchor="start">HTML</text>
-<rect class="bar" x="827" y="364" width="4.03" height="10"></rect>
-<text class="ink" x="1068" y="374" font-size="16" text-anchor="end" font-weight="600">1,055</text>
+<rect class="bar" x="838" y="364" width="3.87" height="10"></rect>
+<text class="ink" x="1068" y="374" font-size="16" text-anchor="end" font-weight="600">1,022</text>
 <text class="ink" x="678" y="396" font-size="16" text-anchor="start">Shell</text>
-<rect class="bar" x="827" y="386" width="2.69" height="10"></rect>
-<text class="ink" x="1068" y="396" font-size="16" text-anchor="end" font-weight="600">703</text>
+<rect class="bar" x="838" y="386" width="2.55" height="10"></rect>
+<text class="ink" x="1068" y="396" font-size="16" text-anchor="end" font-weight="600">673</text>
 <text class="accent" x="678" y="459" font-size="18" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-weight="600">C</text>
 <text class="ink" x="707" y="459" font-size="20" text-anchor="start" font-weight="600">许可证标签前十位</text>
-<path class="rule" d="M827 483L827 703" fill="none" stroke="currentColor" stroke-width="1"/>
+<path class="rule" d="M838 483L838 703" fill="none" stroke="currentColor" stroke-width="1"/>
 <text class="ink" x="678" y="499" font-size="16" text-anchor="start">MIT</text>
-<rect class="bar" x="827" y="489" width="111.40" height="10"></rect>
-<text class="ink" x="1068" y="499" font-size="16" text-anchor="end" font-weight="600">29,145</text>
+<rect class="bar" x="838" y="489" width="108.89" height="10"></rect>
+<text class="ink" x="1068" y="499" font-size="16" text-anchor="end" font-weight="600">28,746</text>
 <text class="ink" x="678" y="521" font-size="16" text-anchor="start">Apache-2.0</text>
-<rect class="bar" x="827" y="511" width="79.25" height="10"></rect>
-<text class="ink" x="1068" y="521" font-size="16" text-anchor="end" font-weight="600">20,732</text>
+<rect class="bar" x="838" y="511" width="77.90" height="10"></rect>
+<text class="ink" x="1068" y="521" font-size="16" text-anchor="end" font-weight="600">20,564</text>
 <text class="ink" x="678" y="543" font-size="16" text-anchor="start">未注明</text>
-<rect class="bar" x="827" y="533" width="76.15" height="10"></rect>
-<text class="ink" x="1068" y="543" font-size="16" text-anchor="end" font-weight="600">19,922</text>
+<rect class="bar" x="838" y="533" width="70.69" height="10"></rect>
+<text class="ink" x="1068" y="543" font-size="16" text-anchor="end" font-weight="600">18,662</text>
 <text class="ink" x="678" y="565" font-size="16" text-anchor="start">GPL-3.0</text>
-<rect class="bar" x="827" y="555" width="8.14" height="10"></rect>
-<text class="ink" x="1068" y="565" font-size="16" text-anchor="end" font-weight="600">2,130</text>
+<rect class="bar" x="838" y="555" width="8.06" height="10"></rect>
+<text class="ink" x="1068" y="565" font-size="16" text-anchor="end" font-weight="600">2,128</text>
 <text class="ink" x="678" y="587" font-size="16" text-anchor="start">AGPL-3.0</text>
-<rect class="bar" x="827" y="577" width="6.18" height="10"></rect>
-<text class="ink" x="1068" y="587" font-size="16" text-anchor="end" font-weight="600">1,617</text>
+<rect class="bar" x="838" y="577" width="6.12" height="10"></rect>
+<text class="ink" x="1068" y="587" font-size="16" text-anchor="end" font-weight="600">1,616</text>
 <text class="ink" x="678" y="609" font-size="16" text-anchor="start">CC-BY-4.0</text>
-<rect class="bar" x="827" y="599" width="4.98" height="10"></rect>
+<rect class="bar" x="838" y="599" width="4.94" height="10"></rect>
 <text class="ink" x="1068" y="609" font-size="16" text-anchor="end" font-weight="600">1,304</text>
 <text class="ink" x="678" y="631" font-size="16" text-anchor="start">BSD-3-Clause</text>
-<rect class="bar" x="827" y="621" width="3.98" height="10"></rect>
-<text class="ink" x="1068" y="631" font-size="16" text-anchor="end" font-weight="600">1,040</text>
+<rect class="bar" x="838" y="621" width="3.93" height="10"></rect>
+<text class="ink" x="1068" y="631" font-size="16" text-anchor="end" font-weight="600">1,038</text>
 <text class="ink" x="678" y="653" font-size="16" text-anchor="start">CC-BY-NC-4.0</text>
-<rect class="bar" x="827" y="643" width="3.23" height="10"></rect>
+<rect class="bar" x="838" y="643" width="3.20" height="10"></rect>
 <text class="ink" x="1068" y="653" font-size="16" text-anchor="end" font-weight="600">844</text>
 <text class="ink" x="678" y="675" font-size="16" text-anchor="start">CC0-1.0</text>
-<rect class="bar" x="827" y="665" width="1.93" height="10"></rect>
+<rect class="bar" x="838" y="665" width="1.91" height="10"></rect>
 <text class="ink" x="1068" y="675" font-size="16" text-anchor="end" font-weight="600">504</text>
 <text class="ink" x="678" y="697" font-size="16" text-anchor="start">CC-BY-NC-SA-4.0</text>
-<rect class="bar" x="827" y="687" width="1.44" height="10"></rect>
+<rect class="bar" x="838" y="687" width="1.43" height="10"></rect>
 <text class="ink" x="1068" y="697" font-size="16" text-anchor="end" font-weight="600">378</text>
 <path class="rule" d="M678 422L1068 422" fill="none" stroke="currentColor" stroke-width="1"/>
 <path class="rule" d="M32 733L1068 733" fill="none" stroke="currentColor" stroke-width="1"/>

@@ -3,7 +3,7 @@ Verification gate for the OpenAIIndex multi-platform catalog.
 
 Ensures:
   - Scale >= MIN_TOTAL verified entries & repos.json < 32 MB raw and < 12 MB gzip
-  - Valid v2 schema (21 fields, 10 platforms with >= 8 populated, 25 sources, 15 domains / 82 subfields)
+  - Valid v2 schema (21 fields, 10 platforms with >= 8 populated, 25 sources, 15 domains / 95 subfields)
   - All GitHub benchmark repos across every AI domain
   - Non-GitHub benchmarks (a Hugging Face model, dataset and Space, an Ollama model, a conda-forge
     package, an academic release) plus per-platform volume floors
@@ -155,7 +155,7 @@ def main() -> int:
         print(f"FAIL: Platforms below floor (count, floor): {low}")
         return 1
 
-    # 4. 15 domains / 82 subfields coverage
+    # 4. 15 domains / 95 subfields coverage
     domains = meta.get("domains") or []
     if len(domains) != len(DOMAINS) or len(DOMAINS) != 15:
         print(f"FAIL: Expected 15 domains, got {len(domains)}")

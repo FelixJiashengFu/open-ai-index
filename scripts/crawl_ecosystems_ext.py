@@ -23,6 +23,7 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from package_metrics import is_mirror_package, is_placeholder_package, owns_repo_stars, repo_slug  # noqa: E402
 from ext_common import (  # noqa: E402
     CACHE_DIR,
     GENERIC_TRAP_RE,
@@ -106,12 +107,18 @@ def crawl_ecosystems(mode: str) -> list[dict[str, Any]]:
                     continue
                 downloads = int(p.get("downloads") or 0)
                 deps = int(p.get("dependent_repos_count") or 0) + int(p.get("dependent_packages_count") or 0)
-                stars = int(repo_meta.get("stargazers_count") or 0)
+                # The registry reports the stars of whatever repository a package links to
+                repo_url = str(p.get("repository_url") or "")
+                slug = repo_slug(repo_url) or str(repo_meta.get("full_name") or "")
+                owns = owns_repo_stars(f"{eco}:{name}", slug)
+                stars = int(repo_meta.get("stargazers_count") or 0) if owns else 0
+                probe = {"full_name": f"{eco}:{name}", "description": desc}
+                if is_mirror_package(probe) or is_placeholder_package(probe):
+                    continue
                 # AI keywords attract a flood of tutorial and wrapper uploads: keep packages that someone uses
                 if not desc or (stars < 5 and downloads < 1000 and deps < 2):
                     continue
-                repo_url = str(p.get("repository_url") or "")
-                out[key] = make_record(
+                rec = out[key] = make_record(
                     rec_id=key,
                     full_name=f"{eco}:{name}",
                     platform=platform,
@@ -120,7 +127,7 @@ def crawl_ecosystems(mode: str) -> list[dict[str, Any]]:
                     github_url=extract_github_url(repo_url, p.get("homepage") or ""),
                     description=desc or str(repo_meta.get("description") or ""),
                     stars=stars,
-                    forks=int(repo_meta.get("forks_count") or 0),
+                    forks=int(repo_meta.get("forks_count") or 0) if owns else 0,
                     downloads=downloads,
                     language=str(repo_meta.get("language") or ""),
                     license_str=str(p.get("license_expression") or (p.get("normalized_licenses") or [""])[0] or ""),
@@ -131,6 +138,7 @@ def crawl_ecosystems(mode: str) -> list[dict[str, Any]]:
                     pushed_at=str(p.get("latest_release_published_at") or repo_meta.get("pushed_at") or ""),
                     install_cmd=(p.get("install_command") or tmpl.format(name=name)) if tmpl or p.get("install_command") else "",
                 )
+                rec["repo_slug"] = slug
             if len(pkgs) < 100:
                 break
     return list(out.values())

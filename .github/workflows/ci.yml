@@ -77,3 +77,7 @@ jobs:
       - name: Verify frontend catalog hydration, search accuracy & <60ms latency
         if: hashFiles('public/data/repos.json') != ''
         run: node scripts/verify_frontend.mjs
+
+      - name: Verify the MCP server and command line end to end
+        if: hashFiles('public/data/repos.json') != ''
+        run: node scripts/verify_mcp.mjs

@@ -1,66 +1,11 @@
+import synonymGroups from './synonyms.json';
 import type { FilterState, RepoRecord } from '../types/catalog';
 import type { LoadedCatalog } from './loadCatalog';
 import { markLabelHits, textHits } from './searchIndex';
 
 const SYSTEMS_LANGS = new Set(['rust', 'julia', 'c++', 'c', 'zig', 'fortran']);
 
-const SYNONYM_GROUPS: string[][] = [
-  ['llm', 'large language model', 'large language models', '大模型', '大语言模型'],
-  ['agent', 'agents', 'ai agent', 'agentic', '智能体', '代理'],
-  ['multi-agent', 'multi agent', '多智能体'],
-  ['mcp', 'model context protocol', 'mcp server'],
-  ['rag', 'retrieval-augmented generation', 'retrieval augmented generation', '检索增强', '检索增强生成'],
-  ['vector database', 'vector store', 'vector search', '向量数据库', '向量检索'],
-  ['embedding', 'embeddings', 'text embedding', '嵌入', '向量表示'],
-  ['inference', 'serving', 'llm inference', '推理', '推理部署'],
-  ['quantization', 'gguf', 'gptq', 'awq', '量化'],
-  ['local llm', 'on-device', 'offline', '本地部署', '端侧'],
-  ['fine-tuning', 'finetuning', 'fine tuning', 'lora', 'qlora', 'peft', '微调'],
-  ['rlhf', 'dpo', 'grpo', 'alignment', '对齐', '偏好优化'],
-  ['pretraining', 'pre-training', 'distributed training', '预训练', '分布式训练'],
-  ['multimodal', 'vision-language', 'vlm', '多模态', '视觉语言模型'],
-  ['prompt', 'prompt engineering', 'prompts', '提示词', '提示工程'],
-  ['chatbot', 'chat', 'chat ui', '聊天机器人', '对话'],
-  ['coding agent', 'code generation', 'copilot', 'code assistant', '编程助手', '代码生成'],
-  ['computer vision', 'cv', 'vision', '计算机视觉'],
-  ['object detection', 'yolo', 'detection', '目标检测'],
-  ['segmentation', 'image segmentation', 'segment anything', '图像分割'],
-  ['ocr', 'text recognition', 'document parsing', '文字识别', '文档解析'],
-  ['pose estimation', 'keypoint', '姿态估计'],
-  ['3d', 'nerf', 'gaussian splatting', '3d reconstruction', '三维重建'],
-  ['diffusion', 'diffusion model', 'stable diffusion', '扩散模型'],
-  ['text-to-image', 'image generation', 'ai art', '文生图', '图像生成'],
-  ['text-to-video', 'video generation', '文生视频', '视频生成'],
-  ['speech recognition', 'asr', 'speech-to-text', 'whisper', '语音识别'],
-  ['text-to-speech', 'tts', 'speech synthesis', 'voice cloning', '语音合成', '声音克隆'],
-  ['music generation', 'audio generation', '音乐生成', '音频生成'],
-  ['nlp', 'natural language processing', '自然语言处理'],
-  ['machine translation', 'translation', '机器翻译', '翻译'],
-  ['reinforcement learning', 'rl', 'deep rl', '强化学习'],
-  ['robotics', 'robot', 'embodied ai', '机器人', '具身智能'],
-  ['autonomous driving', 'self-driving', '自动驾驶'],
-  ['graph neural network', 'gnn', 'graph learning', '图神经网络'],
-  ['knowledge graph', '知识图谱'],
-  ['time series', 'forecasting', '时间序列', '预测'],
-  ['anomaly detection', '异常检测'],
-  ['recommender system', 'recommendation', '推荐系统'],
-  ['gradient boosting', 'xgboost', 'lightgbm', 'catboost', '梯度提升'],
-  ['automl', 'hyperparameter optimization', '自动机器学习', '超参数优化'],
-  ['explainability', 'interpretability', 'xai', '可解释性'],
-  ['evaluation', 'benchmark', 'leaderboard', 'eval', '评测', '基准'],
-  ['ai safety', 'guardrails', 'jailbreak', 'red teaming', 'AI 安全', '安全防护'],
-  ['mlops', 'experiment tracking', 'model registry', '模型运维'],
-  ['observability', 'tracing', 'monitoring', '可观测性', '监控'],
-  ['dataset', 'datasets', 'corpus', '数据集', '语料'],
-  ['data labeling', 'annotation tool', '数据标注'],
-  ['synthetic data', '合成数据'],
-  ['ai for science', 'scientific machine learning', 'pinn', 'neural operator', '科学智能'],
-  ['deep learning', 'neural network', '深度学习', '神经网络'],
-  ['machine learning', 'ml', '机器学习'],
-  ['transformer', 'transformers', 'attention'],
-  ['gpu', 'cuda', 'triton', 'kernel', '算子'],
-  ['tutorial', 'course', 'from scratch', '教程', '课程'],
-];
+const SYNONYM_GROUPS: string[][] = synonymGroups;
 
 const SYNONYM_MAP = new Map<string, string[]>();
 for (const group of SYNONYM_GROUPS) {
@@ -84,6 +29,10 @@ interface ParsedQuery {
   starsMin: number;
   starsMax: number;
   excludeArchivedOp: boolean;
+  /** Billions of parameters; a model matches when any size it offers lies in the range. */
+  paramsMin: number;
+  paramsMax: number;
+  memMax: number;
 }
 
 function parseSearchQuery(rawQ: string, catalog: LoadedCatalog): ParsedQuery {
@@ -98,6 +47,9 @@ function parseSearchQuery(rawQ: string, catalog: LoadedCatalog): ParsedQuery {
     starsMin: -1,
     starsMax: Infinity,
     excludeArchivedOp: false,
+    paramsMin: -1,
+    paramsMax: Infinity,
+    memMax: Infinity,
   };
   const trimmed = rawQ.trim();
   if (!trimmed) return parsed;
@@ -147,6 +99,28 @@ function parseSearchQuery(rawQ: string, catalog: LoadedCatalog): ParsedQuery {
           }
           continue;
         }
+        if (op === 'params' || op === 'size') {
+          const pm = /^(>=|<=|>|<)?(\d+(?:\.\d+)?)(b|m|t)?$/.exec(val);
+          if (pm) {
+            const n = Number(pm[2]) * (pm[3] === 'm' ? 0.001 : pm[3] === 't' ? 1000 : 1);
+            const cmp = pm[1] || '=';
+            if (cmp[0] === '>') parsed.paramsMin = Math.max(parsed.paramsMin, cmp === '>' ? n + 1e-9 : n);
+            else if (cmp[0] === '<') parsed.paramsMax = Math.min(parsed.paramsMax, cmp === '<' ? n - 1e-9 : n);
+            else {
+              // "params:8b" means the 8B class, not exactly 8.000B
+              parsed.paramsMin = n * 0.9;
+              parsed.paramsMax = n * 1.1;
+            }
+            continue;
+          }
+        }
+        if (op === 'mem' || op === 'vram' || op === 'ram') {
+          const mm = /^(?:<=|<)?(\d+(?:\.\d+)?)(?:gb?)?$/.exec(val);
+          if (mm) {
+            parsed.memMax = Math.min(parsed.memMax, Number(mm[1]));
+            continue;
+          }
+        }
         if (op === 'stars' || op === 'star') {
           const sm = /^(>=|<=|>|<)?(\d+)$/.exec(val);
           if (sm) {
@@ -186,6 +160,7 @@ export const DEFAULT_FILTERS: FilterState = {
   hideArchived: true,
   source: '',
   license: '',
+  memory: '',
   sort: 'quality',
   viewMode: 'list',
   page: 1,
@@ -247,7 +222,7 @@ function matchSharedLabels(catalog: LoadedCatalog, variants: string[]): LabelMat
   return { any, domBits, subs, plats, srcBits, langs };
 }
 
-export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState): RepoRecord[] {
+export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState, saved?: ReadonlySet<string>): RepoRecord[] {
   const pq = parseSearchQuery(filters.q, catalog);
   if (pq.opDomainImpossible) return [];
 
@@ -277,6 +252,9 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
 
   const langFilter = filters.lang ? filters.lang.toLowerCase() : '';
   const licFilter = filters.license ? filters.license.toLowerCase() : '';
+
+  const memLimit = Math.min(pq.memMax, filters.memory ? Number(filters.memory) : Infinity);
+  const hasSizeOp = pq.paramsMin >= 0 || pq.paramsMax < Infinity;
 
   const out: RepoRecord[] = [];
   const list = catalog.repos;
@@ -332,8 +310,14 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
     const sv = r.metric === 'citations' ? -1 : r.stars;
     if (hasStarOp && (sv < 0 || sv < pq.starsMin || sv > pq.starsMax)) continue;
 
+    if (memLimit < Infinity && (r.memGbQ4 <= 0 || r.memGbQ4 > memLimit)) continue;
+    if (hasSizeOp && (r.maxParams <= 0 || r.maxParams < pq.paramsMin || r.minParams > pq.paramsMax)) continue;
+
     // Quick preset
     switch (filters.preset) {
+      case 'saved':
+        if (!saved?.has(r.fullNameLower)) continue;
+        break;
       case 'beyond-github':
         if (!r.isNonGithub) continue;
         break;
@@ -454,23 +438,53 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
   return out;
 }
 
+const TOPIC_STOP = new Set(['ai', 'llm', 'python', 'machine-learning', 'deep-learning', 'pytorch', 'safetensors', 'transformers', 'dataset', 'space', 'demo']);
+const topicDf = new WeakMap<RepoRecord[], Map<string, number>>();
+
+function topicFrequency(repos: RepoRecord[]): Map<string, number> {
+  let df = topicDf.get(repos);
+  if (!df) {
+    df = new Map();
+    for (const r of repos) for (const tp of r.topics) df.set(tp, (df.get(tp) ?? 0) + 1);
+    topicDf.set(repos, df);
+  }
+  return df;
+}
+
+/**
+ * Alternatives to an entry. A shared rare topic says more than a shared domain, so topics are weighted by
+ * how rare they are (inverse document frequency); subfields, platform kind and traction do the rest.
+ */
 export function findSimilarRepos(catalog: LoadedCatalog, target: RepoRecord, limit = 6): RepoRecord[] {
-  const targetSubSet = new Set(target.subIdxs);
+  const targetSubs = new Set(target.subIdxs);
+  const df = topicFrequency(catalog.repos);
+  const n = catalog.repos.length;
+  const weights = new Map<string, number>();
+  for (const tp of target.topics) {
+    if (TOPIC_STOP.has(tp)) continue;
+    weights.set(tp, Math.log(n / (df.get(tp) ?? 1)));
+  }
+  const ownName = target.fullNameLower.slice(target.fullNameLower.lastIndexOf('/') + 1);
   const scored: { repo: RepoRecord; sim: number }[] = [];
 
   for (const r of catalog.repos) {
-    if (r.id === target.id) continue;
+    if (r.id === target.id || r.isArchived) continue;
     let sim = 0;
-    if (r.primaryDomIdx === target.primaryDomIdx) sim += 3;
-    for (const s of r.subIdxs) {
-      if (targetSubSet.has(s)) sim += 4;
+    for (let k = 0; k < r.subIdxs.length; k++) {
+      // The first subfield is the main one on both sides
+      if (targetSubs.has(r.subIdxs[k])) sim += r.subIdxs[k] === target.subIdxs[0] && k === 0 ? 9 : 4;
     }
-    if (sim > 0) {
-      scored.push({ repo: r, sim: sim * 10 + Math.min(10, Math.log10(r.stars + 1) * 2) });
-    }
+    if (sim === 0) continue;
+    for (const tp of r.topics) sim += weights.get(tp) ?? 0;
+    if (r.platformIdx === target.platformIdx) sim += 3;
+    if (r.isAwesome !== target.isAwesome) sim -= 6;
+    sim += Math.min(5, Math.log10(r.stars + 1)) * 1.6 + r.quality / 25;
+    // Re-uploads of the same model are not alternatives to it
+    if (r.fullNameLower.endsWith(`/${ownName}`)) sim -= 12;
+    scored.push({ repo: r, sim });
   }
 
-  scored.sort((a, b) => b.sim - a.sim);
+  scored.sort((a, b) => b.sim - a.sim || a.repo.id - b.repo.id);
   return scored.slice(0, limit).map((x) => x.repo);
 }
 

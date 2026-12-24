@@ -62,16 +62,20 @@
 
 | 你想做什么 | 入口 | 能得到什么 |
 |---|---|---|
-| **交互式浏览并筛选全部 {{total}} 个条目** | [**在线网页图谱**](https://felixjiashengfu.github.io/open-ai-index/)（`src/`） | 支持 `lang:`、`license:`、`platform:`、`stars:>`、`-排除词`；中英同义词（如 大模型 ↔ LLM）；{{domains_n}} 大领域、{{platforms_n}} 个平台；洛伦兹曲线与可靠性分析；CSV/JSON 导出 |
+| **按任务挑工具** | [**选型指南**](https://felixjiashengfu.github.io/open-ai-index/?tab=guides) · [`guides.json`](src/data/guides.json) | {{guides_n}} 类任务（本地跑模型、部署、微调、RAG、智能体、语音、视觉、化学……），每个推荐都写明什么情况下选它 |
+| **交互式浏览并筛选全部 {{total}} 个条目** | [**在线网页图谱**](https://felixjiashengfu.github.io/open-ai-index/)（`src/`） | 支持 `lang:`、`license:`、`platform:`、`stars:>`、`params:<=8b`、`mem:<=16gb`、`-排除词`；可并排对比、收藏，每个条目都有独立链接；中英同义词（如 大模型 ↔ LLM）；{{domains_n}} 大领域、{{platforms_n}} 个平台；洛伦兹曲线与可靠性分析；CSV/JSON 导出 |
 | **阅读 8 章数理与架构说明** | [`docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md`](docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md) | 从 {{sources_n}} 位来源掩码、基尼系数 $`G={{gini}}`$ 到 $`s^\star=8{,}184\star`$ 饱和点的推导，附 20 项核验 |
+| **在 AI 智能体或终端里提问** | [**MCP 服务器与命令行**](mcp/README.md)（`mcp/`） | 面向 Claude Code、Codex 等 MCP 客户端的 {{mcp_tools_n}} 个只读工具：搜索、对比、找替代品、按内存选模型；无依赖 |
+| **获取小体积 JSON** | [静态 JSON API](https://felixjiashengfu.github.io/open-ai-index/api/v1/index.json) · [Atom 订阅](https://felixjiashengfu.github.io/open-ai-index/feed.xml) · [llms.txt](https://felixjiashengfu.github.io/open-ai-index/llms.txt) | 每个领域与子方向一个文件，另有指南与每周摘要，随同步重建 |
 | **在代码中查询紧凑索引** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | {{fields_n}} 列字典/位掩码结构（比键值 JSON 小 `{{compression}}×`），外加 {{desc_zh_n}} 条 [`desc_zh.json`](public/data/desc_zh.json) 中文简介 |
 | **推荐遗漏的项目或本地同步** | [提交 Issue](https://github.com/FelixJiashengFu/open-ai-index/issues/new?template=submit-repo.yml) · [`scripts/sync_refresh.py`](scripts/sync_refresh.py) | 接受来自 {{platforms_n}} 个平台的推荐，并支持批量刷新 |
 
-三项工程保证：
+四项工程保证：
 
 1. **噪声在入库前就被过滤**：GitHub 话题按话题设星标门槛；Hugging Face、Ollama、Kaggle、PyPI 等注册表设点赞、拉取或下载门槛；大量低星仓库的账号与 Hugging Face 作者设收录上限。[`score_ai_relevance`](scripts/taxonomy.py) 拒收只是提到 AI 的通用软件（`react`、`vscode`、`home-assistant`、`kubernetes`）、作业与教程仓库、加密货币 “AI” 机器人、保险 “agent” 门户和变压器绕线硬件；可信 AI 组织与人工种子优先。单元测试与目录门禁会检查这一点。
-2. **每个项目只出现一次**：当 PyPI、conda-forge、Hugging Face、Zenodo 或论文记录与其他记录共享 GitHub 仓库名、DOI 或专属主页时，`merge_all_platforms.py` 把它并入同一张卡片。来源位、规范化许可证、安装命令与论文链接一并保留。全部 {{total}} 条记录中 **`full_name` 重复数为零**。
-3. **数量守恒、输出确定**：平台、语言、许可证三种划分各自精确加总为 $`{{total_tex}}`$；`scripts/gen_visuals.py` 每次运行都生成逐字节相同的 SVG 图。
+2. **数字只属于它所描述的项目**：软件包只有在“自己就是那个项目”时才显示仓库星数，`hf-argparser` 不再顶着 `transformers` 的星数。安装命令只有在包确实属于该仓库时才显示，`tensorflows` 这类名称相近的包因此不会混入；{{installs_n}} 条旗舰项目命令已与 PyPI、npm 元数据核对。[`star_farms.py`](scripts/star_farms.py) 会排除由数百个账号上传、内容几乎相同且星数整齐得反常的仓库，目前共 {{farm_repos_n}} 个。
+3. **每个项目只出现一次**：当 PyPI、conda-forge、Hugging Face、Zenodo 或论文记录与其他记录共享 GitHub 仓库名、DOI 或专属主页时，`merge_all_platforms.py` 把它并入同一张卡片。来源位、规范化许可证、安装命令与论文链接一并保留。全部 {{total}} 条记录中 **`full_name` 重复数为零**。
+4. **数量守恒、输出确定**：平台、语言、许可证三种划分各自精确加总为 $`{{total_tex}}`$；`scripts/gen_visuals.py` 每次运行都生成逐字节相同的 SVG 图。
 
 ---
 
@@ -187,6 +191,8 @@ G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = {{gini
 | [`scripts/crawl_github_ai.py`](scripts/crawl_github_ai.py) | GitHub 爬虫：带星标门槛、按创建日期分片的话题检索、README 查询、组织、awesome 清单、JOSS、arXiv 与 Hugging Face Papers 代码链接、crates/npm，以及外部爬虫发现的链接 |
 | [`scripts/crawl_science_ai.py`](scripts/crawl_science_ai.py) · [`crawl_forges_pkgs.py`](scripts/crawl_forges_pkgs.py) · [`crawl_ecosystems_ext.py`](scripts/crawl_ecosystems_ext.py) | Hugging Face 模型、数据集与 Spaces、Ollama、Kaggle、Zenodo、RSD；GitLab、Codeberg、SourceForge、PyPI；conda-forge 与 ecosyste.ms 关键词索引（PyPI、npm、crates.io、CRAN、Julia） |
 | [`scripts/merge_all_platforms.py`](scripts/merge_all_platforms.py) · [`normalizers.py`](scripts/normalizers.py) | 跨平台仓库名/DOI/主页去重、单账号收录上限、SPDX/语言/URL 规范化，生成 {{fields_n}} 列 JSON |
+| [`scripts/star_farms.py`](scripts/star_farms.py) · [`package_metrics.py`](scripts/package_metrics.py) · [`verify_installs.py`](scripts/verify_installs.py) | 刷星农场检测、软件包星数与安装命令的归属判断，以及 [`official_installs.json`](data/official_installs.json) 与 PyPI、npm 的核对 |
+| [`mcp/`](mcp/) · [`scripts/build_static.mjs`](scripts/build_static.mjs) | MCP 服务器与命令行；每次构建后向 `dist/` 写入目录分片、JSON API、Atom 订阅与 `llms.txt` |
 | [`scripts/verify_catalog.py`](scripts/verify_catalog.py) · [`verify_methodology.py`](scripts/verify_methodology.py) | 结构、规范度与基准门禁，以及 20 项数学、守恒与实证核验 |
 | [`scripts/gen_visuals.py`](scripts/gen_visuals.py) · [`render_docs.py`](scripts/render_docs.py) · [`check_math.mjs`](scripts/check_math.mjs) | 确定性中英文 SVG 图（`docs/assets/`）、从模板渲染 README、MathJax 与链接检查 |
 | [`data/`](data/) · [`public/data/`](public/data/) | {{seeds_gh_n}} 个 GitHub 种子、{{seeds_ngh_n}} 个非 GitHub 种子、{{topics_n}} 个 AI 话题、`repos.json`（`{{repos_mb}} MB`）、`meta.json`、`desc_zh.json`（`{{desc_zh_n}}` 条人工中文简介） |
@@ -220,6 +226,23 @@ python3 scripts/gen_visuals.py && python3 scripts/render_docs.py
 ```
 
 可选环境变量：`HF_TOKEN` 提高 Hugging Face 速率上限；`ZENODO_TOKEN` 提高 Zenodo 每页条数；`CRAWLER_USER_AGENT` 覆盖默认的通用爬虫 UA。
+
+### 在 Claude Code、Codex 或终端里查询
+
+```bash
+claude mcp add open-ai-index -- node "$PWD/mcp/server.mjs"      # 或：codex mcp add ...
+
+node mcp/cli.mjs search "向量数据库 stars:>5000" --limit 5 --zh
+node mcp/cli.mjs fits 8                                         # 8 GB 内存在 Q4 下能跑的模型
+node mcp/cli.mjs alternatives qdrant/qdrant
+curl -s https://felixjiashengfu.github.io/open-ai-index/api/v1/subfields/vector-databases.json
+```
+
+### 修改分类规则后重新标注现有目录
+
+```bash
+python3 scripts/merge_all_platforms.py --mode refresh           # 不联网，保留同步日期
+```
 
 ### 用 Python 直接读取 `public/data/repos.json`
 
@@ -261,6 +284,9 @@ python3 scripts/gen_visuals.py
 
 # 5. TypeScript 构建与前端检索延迟基准（单次查询 < 60 ms）
 npm run build && node scripts/verify_frontend.mjs
+
+# 6. MCP 服务器与命令行端到端检查
+node scripts/verify_mcp.mjs
 ```
 
 * **开源协议**：[MIT License](LICENSE)。目录条目链接到各上游项目，上游项目、模型与数据集保留各自的许可证。

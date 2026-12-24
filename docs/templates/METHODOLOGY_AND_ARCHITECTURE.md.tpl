@@ -84,6 +84,22 @@ Here "paper" means a code link from arXiv or Hugging Face Papers, $`T_{\mathrm{s
 
 Every repository in `FORBIDDEN_TRAPS` must be absent from the catalog. These include `torvalds/linux`, `facebook/react`, `microsoft/vscode`, `electron/electron`, `sindresorhus/awesome`, `home-assistant/core`, `spf13/cobra` and `kubernetes/kubernetes`. Unit tests ([`test_taxonomy.py`](../scripts/tests/test_taxonomy.py)) and catalog gates ([`verify_catalog.py`](../scripts/verify_catalog.py), and check #14 in [`verify_methodology.py`](../scripts/verify_methodology.py)) enforce this.
 
+### 2.1 Star farms ([`star_farms.py`](../scripts/star_farms.py))
+
+A star floor stops empty repositories, but not one product page uploaded to hundreds of accounts that all end up with nearly the same number of stars. Keyword lists only catch the last campaign, so the detector looks for the shape a campaign leaves:
+
+1. Repositories that share a description template (the first 48 letters, digits and prices ignored) or an identical set of at least six common topics form a cluster $`C`$.
+2. A cluster is a farm when it is large, spread over many accounts, and has implausibly uniform stars:
+
+```math
+\lvert C \rvert \ge 12, \qquad \lvert \mathrm{owners}(C) \rvert \ge 8, \qquad \frac{q_{0.75}(s_C)}{\max\bigl(1,\, q_{0.25}(s_C)\bigr)} \le 1.6 .
+```
+
+3. A topic that farm repositories account for at least 75% of marks the campaign. Repositories of the same period with two such topics join it, and so does an account with ten or more marked repositories. The step repeats until nothing new joins.
+
+Organic look-alikes pass. Plugins for one host application also share topics and appear within weeks of each other, but their stars spread over orders of magnitude. Curated seeds, trusted AI organizations and repositories created more than 60 days before the campaign are exempt, so a vendor's genuine older SDK survives its own marketing. The names of removed repositories are kept in [`star_farms.json`](../data/state/star_farms.json) ({{farm_repos_n}} so far). The finding describes a group and proves nothing about a single account, so adding a name to `allow` in the same file lets that repository back in for good.
+
+
 ---
 
 ## 3. Multi-label bitmask taxonomy, Shannon entropy and co-occurrence (`classify_repo`)
@@ -105,6 +121,17 @@ H(D) = -\sum_{d} p_d \log_2 p_d = {{entropy}}\text{ bits}
 ```
 
 A normalized entropy of $`{{entropy_pct}}\%`$ means coverage is balanced across the fields, from foundation models, inference and agents through deep-learning frameworks, classical machine learning, vision, generative media, speech, language, reinforcement learning and robotics, MLOps, evaluation and safety, datasets and graph or scientific ML to learning resources and paper code.
+
+### 3.1 Evidence, mentions and file formats
+
+[`classify_repo`](../scripts/taxonomy.py) adds points per subfield: `5` for a keyword that is an exact topic, `4` in the name and `3` in the description. Three rules keep passing mentions from becoming labels:
+
+- **Using is not being.** Frameworks, model families and vendors (`pytorch`, `llama`, `openai` …) score fully only in the name. As topics or in text they add at most `1.9` points, below the minimum of `2.0` that a label needs.
+- **A label must hold its own.** A subfield is kept when it reaches `2.0` points and 30% of the best subfield. "General AI Tools" is used only when nothing more specific applies.
+- **A file format is not a task.** For a Hugging Face model the pipeline tag decides. Tags such as `safetensors`, `transformers` or `text-generation-inference` are ignored, and quantization or ONNX counts only when the model's own name says so. Datasets are sorted by task tags and content words into corpora, instruction data, multimodal data, benchmarks, NLP tasks, robot and agent trajectories, and domain data.
+
+`python3 scripts/merge_all_platforms.py --mode refresh` applies a rule change to the committed catalog without crawling. Rows store subfield positions, and the loader maps them by ID, so adding a subfield never shifts existing labels.
+
 
 ---
 
@@ -198,6 +225,14 @@ Three caps keep any single source, and the catalog as a whole, from growing with
 - **Hub caps.** The Hugging Face crawler ranks every candidate by $`2\log_{10}(\ell+1) + \log_{10}(d+1)`$ (likes $`\ell`$, downloads $`d`$) and keeps at most `14,000` models, `5,000` datasets and `2,000` Spaces. Models below `10` likes and `5,000` downloads, datasets below `5` likes and `2,000` downloads, and Spaces below `30` likes are dropped first, together with re-quantization mirrors, test fixtures and NSFW tags.
 - **Catalog size budget.** The browser downloads `repos.json` in one request, so the merged catalog is held near `29 MB` (the hard checks fail above `32 MB` raw or `12 MB` gzip). When the estimated size $`\sum_j b_j`$ of all rows exceeds that budget, GitHub repositories are dropped in increasing order of quality $`Q`$ (ties toward fewer stars) until it fits. Non-GitHub records, which are already capped per hub, curated repositories (seed list or JOSS) and repositories with at least `1,000` stars are never dropped; the star guard keeps stale landmarks such as `openai/gpt-2` whose recency score has decayed. On the 2026-12-18 full crawl this trimmed the lowest-quality GitHub long tail from 112,736 to 81,878 records. Trimmed repositories stay in the star history, so one that climbs back over the cut is not reported as new.
 
+**Whose numbers are these?** A package index reports the stars of whatever repository a package links to, and anyone can link to `huggingface/transformers`. [`package_metrics.py`](../scripts/package_metrics.py) therefore applies four rules:
+
+- A package keeps repository stars only when its name matches the repository's. Otherwise its stars are `0` and downloads decide its impact.
+- A package with the same name and nearly the same star count (within 20%) as a GitHub entry is that project after a rename, and is folded into it.
+- An install command appears on a GitHub entry only when the package belongs to that repository by name, by npm scope or through a short list of known exceptions. {{installs_n}} flagship commands come from [`official_installs.json`](../data/official_installs.json), where [`verify_installs.py`](../scripts/verify_installs.py) checked that the package's own PyPI or npm page links back to the repository.
+- Name-reservation stubs, retired packages and bulk re-uploads of other people's MCP servers are dropped.
+
+
 ---
 
 ## 7. Columnar bitmask encoding and client-side retrieval (`loadCatalog.ts`, `searchEngine.ts`)
@@ -211,7 +246,22 @@ The browser filters all {{total}} entries instantly with no backend server. `pub
   - sanitizes URLs (`safeHttpUrl`)
   - caches mask expansions
   - merges `public/data/desc_zh.json` (`{{desc_zh_n}}` curated entries)
-- Query execution ([`filterAndSortRepos`](../src/data/searchEngine.ts)) parses the structured operators `lang:`, `license:`, `platform:`, `domain:`, `stars:>`, `-negation` and `"exact"`. It expands ZH↔EN AI synonym groups (大模型 ↔ LLM, 智能体 ↔ agent, 微调 ↔ fine-tuning, 检索增强 ↔ RAG, …) and applies bitwise `AND` predicates (`domMask & domBit`, `srcMask & srcBit`). Each term is compiled once per query. Its matches against domain, subfield, platform, registry and language labels become bitmasks. Its matches in record text come from a word index that [`searchIndex.ts`](../src/data/searchIndex.ts) builds once at load. A variant is found in the vocabulary of distinct tokens through its rarest character bigram, and those tokens' posting lists give the records. A phrase takes the records holding its longest word as candidates and confirms the exact phrase in their text. The results equal a full substring scan, without one `includes` call per record. A variant that contains a shorter variant is skipped, because its hits are a subset. [`verify_frontend.mjs`](../scripts/verify_frontend.mjs) times every benchmark query and domain filter. It fails the build if any single query takes 60 ms or more.
+- Query execution ([`filterAndSortRepos`](../src/data/searchEngine.ts)) parses the structured operators `lang:`, `license:`, `platform:`, `domain:`, `stars:>`, `params:`, `mem:`, `-negation` and `"exact"`. It expands ZH↔EN AI synonym groups (大模型 ↔ LLM, 智能体 ↔ agent, 微调 ↔ fine-tuning, 检索增强 ↔ RAG, …) and applies bitwise `AND` predicates (`domMask & domBit`, `srcMask & srcBit`). Each term is compiled once per query. Its matches against domain, subfield, platform, registry and language labels become bitmasks. Its matches in record text come from a word index that [`searchIndex.ts`](../src/data/searchIndex.ts) builds once at load. A variant is found in the vocabulary of distinct tokens through its rarest character bigram, and those tokens' posting lists give the records. A phrase takes the records holding its longest word as candidates and confirms the exact phrase in their text. The results equal a full substring scan, without one `includes` call per record. A variant that contains a shorter variant is skipped, because its hits are a subset. [`verify_frontend.mjs`](../scripts/verify_frontend.mjs) times every benchmark query and domain filter. It fails the build if any single query takes 60 ms or more.
+
+### 7.1 Progressive loading
+
+After each build, [`build_static.mjs`](../scripts/build_static.mjs) cuts the catalog into shards in catalog order: the 4,000 best-ranked entries first, then 10,000 per file. The page is usable after the first shard. The rest is fetched two files at a time, and the records and the word index are built in slices of about 14 ms, so scrolling and typing stay responsive. Record IDs are positions in the same order, so they do not change when the full catalog replaces the first shard. If the manifest does not match `meta.json`, the page loads `repos.json` in one request.
+
+### 7.2 Model size and memory
+
+[`modelSize.ts`](../src/data/modelSize.ts) reads the number of parameters $`P`$ (in billions) from a model's name, for example `Qwen3-30B-A3B` or `Mixtral-8x7B`, or from the size list of an Ollama entry. The memory estimate behind `mem:<=16gb` is
+
+```math
+M_{\mathrm{Q4}} = 0.61 \times 1.15 \times P \;\text{GB},
+```
+
+where $`0.61`$ GB per billion parameters is typical of Q4_K_M files and $`1.15`$ leaves room for a moderate context. It is an estimate from a name, not a measurement, and the site says so. Models without a size in the name do not match size filters.
+
 
 ---
 
@@ -235,6 +285,8 @@ Every Monday at `03:00 UTC`, [`.github/workflows/weekly-sync.yml`](../.github/wo
 |---|---|---|---|
 | Provenance bitmask | $`\sigma_i = \sum_{k} \mathbf{1}_k 2^k`$, $`\operatorname{popcount}(\sigma_i)\ge 1`$ | [`taxonomy.py`](../scripts/taxonomy.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) #10, #18 |
 | Spam and homonym guards | Hard blocks + spam traps + homonym guard + star floors + weak-evidence gate | [`taxonomy.py`](../scripts/taxonomy.py) | [`test_taxonomy.py`](../scripts/tests/test_taxonomy.py), #14 |
+| Star farms | $`\lvert C\rvert\ge 12`$, $`\ge 8`$ owners, $`q_{0.75}/q_{0.25}\le 1.6`$ | [`star_farms.py`](../scripts/star_farms.py) | [`test_star_farms.py`](../scripts/tests/test_star_farms.py) |
+| Ownership of stars and installs | Package name matches repository name | [`package_metrics.py`](../scripts/package_metrics.py) | [`test_package_metrics.py`](../scripts/tests/test_package_metrics.py) |
 | Multi-label bitmask | $`m_i^{\mathrm{dom}} \neq 0`$, $`(m_i^{\mathrm{dom}} \mathbin{\&} 2^{d_i^\star}) \neq 0`$ | [`taxonomy.py`](../scripts/taxonomy.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) #9, #17 |
 | Impact saturation | $`I_{\mathrm{GH}} = \min(45, 11.5\log_{10}(s+1))`$ ($`s^\star = 8{,}184`$) | [`taxonomy.py`](../scripts/taxonomy.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) #1, #3 |
 | Recency half-life | $`R(\Delta t) = 22 e^{-\Delta t/270}`$ ($`t_{1/2} = 187\text{ d}`$) | [`taxonomy.py`](../scripts/taxonomy.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) #2, #4 |

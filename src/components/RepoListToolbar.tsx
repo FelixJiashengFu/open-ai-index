@@ -27,6 +27,7 @@ const PRESET_LABEL_KEYS: Record<Exclude<QuickPreset, 'all'>, Parameters<typeof t
   joss: 'presetJoss',
   systems: 'presetSystems',
   awesome: 'presetAwesome',
+  saved: 'presetSavedChip',
 };
 
 export function RepoListToolbar({
@@ -86,6 +87,9 @@ export function RepoListToolbar({
       label: SOURCE_LABELS[filters.source]?.[lang] || filters.source,
       clear: () => onUpdate({ source: '' }),
     });
+  }
+  if (filters.memory) {
+    chips.push({ key: 'mem', label: t(lang, 'memoryUpTo', { n: filters.memory }), clear: () => onUpdate({ memory: '' }) });
   }
   if (filters.license) chips.push({ key: 'lic', label: filters.license, clear: () => onUpdate({ license: '' }) });
 

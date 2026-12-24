@@ -44,10 +44,10 @@ OpenAIIndex 是一个确定性的开源人工智能软件、模型与数据集�
 c_i = \operatorname{popcount}(\sigma_i) \ge 1.
 ```
 
-当前目录共有 **79,202** 条已核验记录：GitHub 上 **48,653** 条，GitHub 之外 **30,549** 条。捕获-再捕获重数 $`c_i`$ 衡量各通道的互补程度：
+当前目录共有 **82,212** 条已核验记录：GitHub 上 **50,854** 条，GitHub 之外 **31,358** 条。捕获-再捕获重数 $`c_i`$ 衡量各通道的互补程度：
 
-- **60,641 条记录（`76.6%`）** 只被单一通道发现（$`c_i = 1`$），少了这个通道就会漏掉。例如 Hugging Face 上的模型权重、Ollama 的模型标签、CRAN 包，以及只在论文里被链接的仓库。
-- **18,561 条记录（`23.4%`）** 被两个或更多通道确认：$`c_i=2`$ 的 12,583 条，$`c_i=3`$ 的 4,293 条，$`c_i \ge 4`$ 的 1,685 条。
+- **63,278 条记录（`77.0%`）** 只被单一通道发现（$`c_i = 1`$），少了这个通道就会漏掉。例如 Hugging Face 上的模型权重、Ollama 的模型标签、CRAN 包，以及只在论文里被链接的仓库。
+- **18,934 条记录（`23.0%`）** 被两个或更多通道确认：$`c_i=2`$ 的 12,839 条，$`c_i=3`$ 的 4,363 条，$`c_i \ge 4`$ 的 1,732 条。
 
 外部爬虫找到的 GitHub 链接还会回流给 GitHub 爬虫。因此被 PyPI 页面、Hugging Face 模型卡或 Zenodo 记录链接的 GitHub 仓库，会在其规范卡片上保留这些来源位。
 
@@ -114,15 +114,15 @@ m_i^{\mathrm{dom}} = \sum_{d \in D_i} 2^d \neq 0,
 \bigl(m_i^{\mathrm{dom}} \mathbin{\&} 2^{d_i^\star}\bigr) \neq 0.
 ```
 
-在全部 **79,202** 条记录与 **95 个子方向**上，领域归属总数为 $`\sum_{d} N_d = 106{,}379`$，即**平均每条记录 1.343 个领域**。记领域占比 $`p_d = N_d / \sum_{k} N_k`$，香农熵为：
+在全部 **82,212** 条记录与 **95 个子方向**上，领域归属总数为 $`\sum_{d} N_d = 111{,}329`$，即**平均每条记录 1.354 个领域**。记领域占比 $`p_d = N_d / \sum_{k} N_k`$，香农熵为：
 
 ```math
-H(D) = -\sum_{d} p_d \log_2 p_d = 3.639\text{ bits}
+H(D) = -\sum_{d} p_d \log_2 p_d = 3.641\text{ bits}
 \qquad
-\left(\frac{H(D)}{\log_2 15} = 93.1\%\text{ of maximum uniformity}\right).
+\left(\frac{H(D)}{\log_2 15} = 93.2\%\text{ of maximum uniformity}\right).
 ```
 
-归一化熵达到 $`93.1\%`$，说明覆盖在各领域间是均衡的：从大模型、推理与智能体，到深度学习框架、经典机器学习、视觉、生成式媒体、语音、自然语言处理、强化学习与机器人、MLOps、评测与安全、数据集、图学习与科学智能，再到学习资源与论文代码。
+归一化熵达到 $`93.2\%`$，说明覆盖在各领域间是均衡的：从大模型、推理与智能体，到深度学习框架、经典机器学习、视觉、生成式媒体、语音、自然语言处理、强化学习与机器人、MLOps、评测与安全、数据集、图学习与科学智能，再到学习资源与论文代码。
 
 ### 3.1 证据、提及与文件格式
 
@@ -183,19 +183,19 @@ GitHub 之外日期未知的记录，若是种子或官网则固定得 `10` 分�
 - **来源 $`P_{\mathrm{prov}} \in [0, 13]`$**：$`\min(13.0, S_{\mathrm{rel}} / 10.0)`$。
 - **归档惩罚**：`is_archived` 为真时扣 `18.0` 分。第 4 项核验检查这个精确值。
 
-全部 79,202 条记录的质量分落在 $`[7.0, 100.0]`$ 之间，中位数 **59.8**，均值 **60.49**。
+全部 82,212 条记录的质量分落在 $`[7.0, 100.0]`$ 之间，中位数 **59.5**，均值 **60.25**。
 
 ---
 
 ## 5. 星标长尾集中度（洛伦兹曲线、基尼系数）与小众宝藏
 
-把 GitHub 仓库按星标非降序排列，$`s_{(1)} \le s_{(2)} \le \dots \le s_{(N)}`$，$`N = 48{,}653`$。基尼系数为：
+把 GitHub 仓库按星标非降序排列，$`s_{(1)} \le s_{(2)} \le \dots \le s_{(N)}`$，$`N = 50{,}854`$。基尼系数为：
 
 ```math
-G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.8348.
+G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.8369.
 ```
 
-分布极度偏斜（$`G = 0.8348`$）：**前 1% 的仓库占有 37.7% 的星标**，而 **37.3% 的 GitHub 人工智能仓库不足 150 星**。所以 OpenAIIndex 设有**小众宝藏**检测（`flags & 4`）：
+分布极度偏斜（$`G = 0.8369`$）：**前 1% 的仓库占有 38.2% 的星标**，而 **37.9% 的 GitHub 人工智能仓库不足 150 星**。所以 OpenAIIndex 设有**小众宝藏**检测（`flags & 4`）：
 
 ```math
 \begin{aligned}
@@ -204,7 +204,7 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.83
 \end{aligned}
 ```
 
-精选信号指种子、JOSS 论文、可信人工智能组织成员身份，或来自 arXiv、Hugging Face Papers 的代码链接。10 星的下限把空的实验仓库挡在外面；只靠宽泛检索找到的仓库大多要 50 星才能入库，所以它们的小众窗口是 $`50 \le s < 150`$。对 GitHub 之外的记录，规则是点赞或星标 $`5 \le s < 150`$、下载量 $`d < 50{,}000`$、活跃窗口 $`\Delta t \le 365`$ 天（有发布、是种子或是 Zenodo 存档也算活跃），并且 $`S_{\mathrm{rel}} \ge 45`$ 或是种子。当前目录中有 **20,046 条记录（`25.3%`）**属于活跃的小众宝藏。
+精选信号指种子、JOSS 论文、可信人工智能组织成员身份，或来自 arXiv、Hugging Face Papers 的代码链接。10 星的下限把空的实验仓库挡在外面；只靠宽泛检索找到的仓库大多要 50 星才能入库，所以它们的小众窗口是 $`50 \le s < 150`$。对 GitHub 之外的记录，规则是点赞或星标 $`5 \le s < 150`$、下载量 $`d < 50{,}000`$、活跃窗口 $`\Delta t \le 365`$ 天（有发布、是种子或是 Zenodo 存档也算活跃），并且 $`S_{\mathrm{rel}} \ge 45`$ 或是种子。当前目录中有 **20,601 条记录（`25.1%`）**属于活跃的小众宝藏。
 
 ---
 
@@ -219,7 +219,7 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.83
    - 具体的项目主页
    - `(platform, id)` 对
 
-   [`normalizers.py`](../scripts/normalizers.py) 还规范化 SPDX 许可证（不区分大小写）、语言别名与 URL。因此全部 $`79{,}202`$ 条记录中**没有重复的 `full_name` 键**（第 15 项核验）。
+   [`normalizers.py`](../scripts/normalizers.py) 还规范化 SPDX 许可证（不区分大小写）、语言别名与 URL。因此全部 $`82{,}212`$ 条记录中**没有重复的 `full_name` 键**（第 15 项核验）。
 
 三道上限防止任何单一来源刷屏，也防止整个目录无限增长：
 
@@ -239,9 +239,9 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.83
 
 ## 7. 列式位掩码编码与前端检索（`loadCatalog.ts`、`searchEngine.ts`）
 
-浏览器无需后端即可瞬时筛选全部 79,202 条记录。`public/data/repos.json` 把每条记录压成一个 **21 元组**：语言（`langIdx`）、许可证（`licIdx`）与平台（`platformIdx`）用字典编码，`flags`、`domMask` 与 `srcMask` 是整数位掩码。在当前目录上实测：
+浏览器无需后端即可瞬时筛选全部 82,212 条记录。`public/data/repos.json` 把每条记录压成一个 **21 元组**：语言（`langIdx`）、许可证（`licIdx`）与平台（`platformIdx`）用字典编码，`flags`、`domMask` 与 `srcMask` 是整数位掩码。在当前目录上实测：
 
-- 列式 `repos.json` 为 **`28.06 MB`**，键值对象 JSON 为 **`44.5 MB`**，压缩比 **1.61×**（**小 37.8%**，gzip 传输约 `9.5 MB`）。
+- 列式 `repos.json` 为 **`28.99 MB`**，键值对象 JSON 为 **`46.1 MB`**，压缩比 **1.61×**（**小 37.9%**，gzip 传输约 `9.8 MB`）。
 - 前端加载（[`hydrateCatalog`](../src/data/loadCatalog.ts)）会：
   - 一次性把字符串转成小写
   - 把每条记录自身的文本（名称、描述、话题、精选中文）打包成约 1,024 条一块；含中日韩或其他宽字符的记录单独成块，其余块在 V8 中保持单字节
@@ -292,7 +292,7 @@ M_{\mathrm{Q4}} = 0.61 \times 1.15 \times P \;\text{GB},
 | 多标签位掩码 | $`m_i^{\mathrm{dom}} \neq 0`$，$`(m_i^{\mathrm{dom}} \mathbin{\&} 2^{d_i^\star}) \neq 0`$ | [`taxonomy.py`](../scripts/taxonomy.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) 第 9、17 项 |
 | 影响力饱和 | $`I_{\mathrm{GH}} = \min(45, 11.5\log_{10}(s+1))`$（$`s^\star = 8{,}184`$） | [`taxonomy.py`](../scripts/taxonomy.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) 第 1、3 项 |
 | 时效半衰期 | $`R(\Delta t) = 22 e^{-\Delta t/270}`$（$`t_{1/2} = 187\text{ d}`$） | [`taxonomy.py`](../scripts/taxonomy.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) 第 2、4 项 |
-| 星标洛伦兹曲线与基尼系数 | $`G = \frac{\sum (2i-N-1)s_{(i)}}{N\sum s_{(i)}} = 0.8348`$ | [`InsightsView.tsx`](../src/components/InsightsView.tsx) | [`verify_methodology.py`](../scripts/verify_methodology.py) 第 11、12 项 |
-| 分区守恒 | 平台 = 语言 = 许可证 = $`79{,}202`$ | [`merge_all_platforms.py`](../scripts/merge_all_platforms.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) 第 5–7、15 项 |
+| 星标洛伦兹曲线与基尼系数 | $`G = \frac{\sum (2i-N-1)s_{(i)}}{N\sum s_{(i)}} = 0.8369`$ | [`InsightsView.tsx`](../src/components/InsightsView.tsx) | [`verify_methodology.py`](../scripts/verify_methodology.py) 第 11、12 项 |
+| 分区守恒 | 平台 = 语言 = 许可证 = $`82{,}212`$ | [`merge_all_platforms.py`](../scripts/merge_all_platforms.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) 第 5–7、15 项 |
 | 规范去重与上限 | `extract_github_slug` + DOI + 规范 URL/主页；账号刷屏上限 20；模型库上限；29 MB 目录预算 | [`normalizers.py`](../scripts/normalizers.py)、[`merge_all_platforms.py`](../scripts/merge_all_platforms.py) | [`test_merge_dedup.py`](../scripts/tests/test_merge_dedup.py)、第 13 项 |
 | 列式检索 | 21 列元组（`1.61×`），运算符 + 位掩码筛选（单次查询 < 60 ms） | [`loadCatalog.ts`](../src/data/loadCatalog.ts)、[`searchEngine.ts`](../src/data/searchEngine.ts) | [`verify_frontend.mjs`](../scripts/verify_frontend.mjs)、第 19 项 |

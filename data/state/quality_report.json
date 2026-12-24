@@ -1,172 +1,136 @@
 {
-  "generated_at": "2026-12-24T00:28:20Z",
-  "mode": "refresh",
+  "generated_at": "2026-12-24T04:01:51Z",
+  "mode": "weekly",
   "reclassified": false,
-  "total_repos": 79202,
-  "github_count": 48653,
-  "non_github_count": 30549,
-  "github_before_reclassify": 50401,
+  "total_repos": 82212,
+  "github_count": 50854,
+  "non_github_count": 31358,
+  "github_before_reclassify": 61055,
   "github_purged_count": 0,
-  "carried_over_non_github": 30635,
+  "carried_over_non_github": 19608,
   "carried_over_purged": 0,
-  "filtered_out_count": 1815,
+  "filtered_out_count": 10964,
   "top_reject_reasons": {
-    "star_farm": 1748,
-    "package_placeholders": 36,
-    "package_mirrors": 31
+    "catalog_budget": 10101,
+    "insufficient_evidence": 547,
+    "non_github_no_ai_evidence": 190,
+    "star_farm": 100,
+    "empty_record": 8,
+    "spam:ai humanizer": 3,
+    "spam:nsfw": 3,
+    "trap:type inference": 3,
+    "spam:jailbreak prompts": 2,
+    "spam:pump.fun": 2,
+    "spam:aimbot": 1,
+    "spam:jailbreak prompt": 1,
+    "spam:like bot": 1,
+    "spam:memecoin": 1,
+    "spam:reverse engineered api": 1
   },
   "star_farms": [
     {
       "marker": "ai-api-gateway",
-      "repos": 1183,
-      "owners": 776,
-      "stars_p25": 59.0,
-      "stars_p75": 75.0,
+      "repos": 79,
+      "owners": 66,
+      "stars_p25": 72.5,
+      "stars_p75": 82.5,
       "samples": [
-        "a-kiecshv/gemini-nano-banana-2-1-api-id",
-        "a04qbov86mrd/wan-2-7-videoedit-api-ja",
-        "a04qbov86mrd/wan-2-7-videoedit-prompts-ja"
-      ]
-    },
-    {
-      "marker": "biometrics",
-      "repos": 344,
-      "owners": 244,
-      "stars_p25": 68.0,
-      "stars_p75": 69.0,
-      "samples": [
-        "03AlAmine/active-liveness-challenge-demo",
-        "03AlAmine/kyc-risk-scoring-rules-engine",
-        "03AlAmine/nextjs-library-guide"
-      ]
-    },
-    {
-      "marker": "gemeni",
-      "repos": 148,
-      "owners": 96,
-      "stars_p25": 125.0,
-      "stars_p75": 138.0,
-      "samples": [
-        "Abdoandqsnk/ai-manus",
-        "Abdul-Rehman7826/ai-manus",
-        "AcgBoss/ai--manus"
-      ]
-    },
-    {
-      "marker": "openai-compatible",
-      "repos": 37,
-      "owners": 28,
-      "stars_p25": 72.0,
-      "stars_p75": 91.0,
-      "samples": [
-        "apimart-22w/claude-opus-5-api",
-        "apimart-22w/gpt-5.5-api",
-        "bx0idu7sqebwpgu8/grokimagine2.0-grok-imagine-2.0-prompts"
-      ]
-    },
-    {
-      "marker": "apimart",
-      "repos": 36,
-      "owners": 4,
-      "stars_p25": 64.0,
-      "stars_p75": 108.5,
-      "samples": [
-        "apimart-API-Gateway/grok-imagine-api",
-        "apimart-awesome-ai-api-proxy/nano-banana-pro-prompts",
-        "apimartyrdf8/nano-banana-2.1-prompts"
+        "apimart-API-Gateway/grok-image-api",
+        "apimart-awesome-ai-api-proxy/nano-banana-pro-api",
+        "apimartafuez/unified-ai-api-catalog"
       ]
     }
   ],
   "package_metrics": {
-    "kept": 1738,
-    "zeroed": 2216,
-    "folded": 19,
-    "placeholders": 36,
-    "mirrors": 31,
-    "foreign_installs": 461,
-    "official_installs": 182
+    "kept": 1882,
+    "zeroed": 156,
+    "folded": 6,
+    "placeholders": 0,
+    "mirrors": 0,
+    "foreign_installs": 392,
+    "official_installs": 187
   },
   "top_dropped_github_samples": [],
   "hygiene": {
-    "unspecified_license_count": 18662,
-    "unspecified_license_pct": 23.56,
-    "other_language_count": 12422,
-    "other_language_pct": 15.68,
+    "unspecified_license_count": 19543,
+    "unspecified_license_pct": 23.77,
+    "other_language_count": 12789,
+    "other_language_pct": 15.56,
     "malformed_homepage_count": 0,
     "case_duplicate_licenses": 0,
     "case_duplicate_languages": 0,
-    "unique_full_names": 79202
+    "unique_full_names": 82212
   },
   "platforms": {
-    "github": 48653,
-    "huggingface": 14141,
-    "hf-datasets": 5986,
-    "hf-spaces": 2139,
-    "model-hubs": 1096,
-    "pypi": 2555,
-    "packages": 2582,
-    "gitlab": 1256,
-    "zenodo": 789,
+    "github": 50854,
+    "huggingface": 14229,
+    "hf-datasets": 6197,
+    "hf-spaces": 2186,
+    "model-hubs": 1097,
+    "pypi": 2749,
+    "packages": 2844,
+    "gitlab": 1261,
+    "zenodo": 790,
     "academic-web": 5
   },
   "domains": {
-    "llm-foundation": 13726,
-    "inference-serving": 6996,
-    "agents-apps": 21618,
-    "dl-frameworks": 3244,
-    "classical-ml": 4665,
-    "computer-vision": 8364,
-    "generative-media": 7878,
-    "speech-audio": 4720,
-    "nlp": 5197,
-    "rl-robotics": 3491,
-    "mlops-data": 3029,
-    "evaluation-safety": 4395,
-    "datasets-data": 7074,
-    "graph-science-ml": 2846,
-    "general-education": 9136
+    "llm-foundation": 14259,
+    "inference-serving": 7314,
+    "agents-apps": 22756,
+    "dl-frameworks": 3422,
+    "classical-ml": 4828,
+    "computer-vision": 8685,
+    "generative-media": 8330,
+    "speech-audio": 4988,
+    "nlp": 5444,
+    "rl-robotics": 3690,
+    "mlops-data": 3261,
+    "evaluation-safety": 4645,
+    "datasets-data": 7364,
+    "graph-science-ml": 3024,
+    "general-education": 9319
   },
   "thinnest_subcategories": [
     {
       "id": "feature-stores-versioning",
-      "count": 122
-    },
-    {
-      "id": "data-collection-tools",
-      "count": 239
+      "count": 132
     },
     {
       "id": "scientific-ml",
-      "count": 246
+      "count": 256
     },
     {
       "id": "distributed-training",
-      "count": 253
+      "count": 262
+    },
+    {
+      "id": "data-collection-tools",
+      "count": 277
     },
     {
       "id": "experiment-tracking",
-      "count": 253
+      "count": 286
     },
     {
       "id": "weather-earth-ml",
-      "count": 294
+      "count": 313
     },
     {
       "id": "adversarial-robustness",
-      "count": 299
+      "count": 316
     },
     {
       "id": "data-labeling",
-      "count": 321
+      "count": 340
     },
     {
       "id": "anomaly-detection",
-      "count": 331
+      "count": 344
     },
     {
       "id": "game-ai-multiagent",
-      "count": 354
+      "count": 368
     }
   ],
-  "repos_json_bytes": 29423138
+  "repos_json_bytes": 30396781
 }

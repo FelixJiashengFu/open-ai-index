@@ -7,10 +7,10 @@
 <h1>OpenAIIndex</h1>
 
 <p><b>A weekly-updated, multi-platform atlas of open-source AI: LLMs and foundation models, inference and serving, agents and RAG, deep learning frameworks, classical ML, computer vision, generative media, speech, NLP, reinforcement learning and robotics, MLOps, evaluation and safety, datasets, and AI for science</b><br>
-79,202 verified entries · 10 platforms · 25 discovery channels · 15 domains · 95 subfields · bilingual ZH+EN search under 60 ms</p>
+82,212 verified entries · 10 platforms · 25 discovery channels · 15 domains · 95 subfields · bilingual ZH+EN search under 60 ms</p>
 
 <p>
-  <a href="https://felixjiashengfu.github.io/open-ai-index/"><img alt="Live Web Atlas" src="https://img.shields.io/badge/live%20atlas-79%2C202%20entries-7c3aed?style=flat-square"></a>
+  <a href="https://felixjiashengfu.github.io/open-ai-index/"><img alt="Live Web Atlas" src="https://img.shields.io/badge/live%20atlas-82%2C212%20entries-7c3aed?style=flat-square"></a>
   <a href="#ecosystem-panorama-10-platforms"><img alt="platforms and channels" src="https://img.shields.io/badge/platforms-10%20%C2%B7%2025%20channels-0f766e?style=flat-square"></a>
   <a href="#15-ai-domains"><img alt="domains and subfields" src="https://img.shields.io/badge/domains-15%20%C2%B7%2095%20subfields-ea580c?style=flat-square"></a>
   <a href="docs/METHODOLOGY_AND_ARCHITECTURE.md"><img alt="20 methodology checks" src="https://img.shields.io/badge/methodology-20%20checks-15803d?style=flat-square"></a>
@@ -33,7 +33,7 @@
 
 <img src="docs/assets/hero-preview.svg" width="920" alt="Entry counts and shares for 15 AI fields, with a heatmap of the number of entries shared by each pair.">
 
-<sub>Panel A shows shares of all 79,202 entries. An entry can belong to several fields. Both axes in B use the field numbers from A. Slashes mark self-comparisons.</sub>
+<sub>Panel A shows shares of all 82,212 entries. An entry can belong to several fields. Both axes in B use the field numbers from A. Slashes mark self-comparisons.</sub>
 
 </div>
 
@@ -55,18 +55,18 @@ AI is also the noisiest field on GitHub: tutorials, homework, thin API wrappers,
 
 <table>
   <tr>
-    <td align="center" width="25%"><h3>79,202</h3><sub>Verified AI entries<br>48,653 GitHub · 30,549 beyond GitHub</sub></td>
+    <td align="center" width="25%"><h3>82,212</h3><sub>Verified AI entries<br>50,854 GitHub · 31,358 beyond GitHub</sub></td>
     <td align="center" width="25%"><h3>10 × 25</h3><sub>Populated platforms<br>× discovery channels</sub></td>
-    <td align="center" width="25%"><h3>20,046</h3><sub>Active niche gems (&lt;150★)<br>from a G = 0.8348 long tail</sub></td>
-    <td align="center" width="25%"><h3>&lt; 60 ms</h3><sub>Search latency gate (CI)<br>28.06 MB columnar index (1.61×)</sub></td>
+    <td align="center" width="25%"><h3>20,601</h3><sub>Active niche gems (&lt;150★)<br>from a G = 0.8369 long tail</sub></td>
+    <td align="center" width="25%"><h3>&lt; 60 ms</h3><sub>Search latency gate (CI)<br>28.99 MB columnar index (1.61×)</sub></td>
   </tr>
 </table>
 
 | What you want to do | Entry point | What it gives you |
 |---|---|---|
 | **Pick a tool for a task** | [**Task guides**](https://felixjiashengfu.github.io/open-ai-index/?tab=guides) · [`guides.json`](src/data/guides.json) | 14 tasks (run a model locally, serve, fine-tune, RAG, agents, speech, vision, chemistry …), each pick with when to choose it |
-| **Explore and filter all 79,202 entries** | [**Live Web Atlas**](https://felixjiashengfu.github.io/open-ai-index/) (`src/`) | Search with `lang:`, `license:`, `platform:`, `stars:>`, `params:<=8b`, `mem:<=16gb` and `-negation`; side-by-side comparison, a saved list and a link for every entry; ZH↔EN synonyms such as 大模型 ↔ LLM; 15 domains; 10 platforms; Lorenz and reliability analytics; CSV/JSON export |
-| **Read the math & architecture notes** | [`docs/METHODOLOGY_AND_ARCHITECTURE.md`](docs/METHODOLOGY_AND_ARCHITECTURE.md) | Derivations from the 25-bit provenance mask and Gini $`G=0.8348`$ to $`s^\star=8{,}184\star`$ saturation, with 20 checks |
+| **Explore and filter all 82,212 entries** | [**Live Web Atlas**](https://felixjiashengfu.github.io/open-ai-index/) (`src/`) | Search with `lang:`, `license:`, `platform:`, `stars:>`, `params:<=8b`, `mem:<=16gb` and `-negation`; side-by-side comparison, a saved list and a link for every entry; ZH↔EN synonyms such as 大模型 ↔ LLM; 15 domains; 10 platforms; Lorenz and reliability analytics; CSV/JSON export |
+| **Read the math & architecture notes** | [`docs/METHODOLOGY_AND_ARCHITECTURE.md`](docs/METHODOLOGY_AND_ARCHITECTURE.md) | Derivations from the 25-bit provenance mask and Gini $`G=0.8369`$ to $`s^\star=8{,}184\star`$ saturation, with 20 checks |
 | **Ask from an AI agent or a terminal** | [**MCP server and CLI**](mcp/README.md) (`mcp/`) | 8 read-only tools for Claude Code, Codex and other MCP clients: search, compare, alternatives, models that fit your memory; no dependencies |
 | **Fetch small JSON files** | [Static JSON API](https://felixjiashengfu.github.io/open-ai-index/api/v1/index.json) · [Atom feed](https://felixjiashengfu.github.io/open-ai-index/feed.xml) · [llms.txt](https://felixjiashengfu.github.io/open-ai-index/llms.txt) | One file per domain and subfield, the guides and the weekly digest, rebuilt on every sync |
 | **Query the compact index from code** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | 21-column dictionary/bitmask schema (`1.61×` smaller than keyed JSON) plus 778 curated [`desc_zh.json`](public/data/desc_zh.json) summaries |
@@ -76,30 +76,30 @@ Four engineering guarantees:
 
 1. **Noise is filtered before it reaches the catalog.** GitHub topics carry per-topic star floors; Hugging Face, Ollama, Kaggle, PyPI and the other registries carry like, pull or download floors; prolific low-star owners and Hugging Face authors are capped. [`score_ai_relevance`](scripts/taxonomy.py) rejects generic software that only mentions AI (`react`, `vscode`, `home-assistant`, `kubernetes`), homework and tutorial repos, crypto "AI" bots, insurance "agent" portals and transformer-winding hardware. Trusted AI orgs and curated seeds take precedence. Unit tests and catalog gates check this.
 2. **Numbers belong to the project they are shown on.** A package shows a repository's stars only when it is that project: `hf-argparser` no longer inherits the stars of `transformers`. An install command is shown only when the package belongs to the repository, which keeps similarly named packages such as `tensorflows` out, and 187 flagship commands are checked against PyPI and npm metadata. [`star_farms.py`](scripts/star_farms.py) leaves out near-identical repositories that were uploaded from hundreds of accounts and carry implausibly uniform star counts: 1,748 so far.
-3. **Each project appears once.** When a PyPI, conda-forge, Hugging Face, Zenodo or paper record shares a GitHub slug, DOI or specific homepage with another record, `merge_all_platforms.py` folds it into the canonical card. Provenance bits, normalized licenses, install commands and paper links carry over. The result has **zero duplicate `full_name` keys** across all 79,202 entries.
-4. **Counts add up and outputs are deterministic.** Platform, language and license partitions each sum to exactly $`79{,}202`$. `scripts/gen_visuals.py` writes byte-identical SVG figures on every run.
+3. **Each project appears once.** When a PyPI, conda-forge, Hugging Face, Zenodo or paper record shares a GitHub slug, DOI or specific homepage with another record, `merge_all_platforms.py` folds it into the canonical card. Provenance bits, normalized licenses, install commands and paper links carry over. The result has **zero duplicate `full_name` keys** across all 82,212 entries.
+4. **Counts add up and outputs are deterministic.** Platform, language and license partitions each sum to exactly $`82{,}212`$. `scripts/gen_visuals.py` writes byte-identical SVG figures on every run.
 
 ---
 
 ## Ecosystem Panorama (10 Platforms)
 
 <div align="center">
-<img src="docs/assets/ecosystem-panorama.svg" width="920" alt="Platform counts on a logarithmic scale, with the ten most common language and license labels. 38.6% of entries come from outside GitHub.">
+<img src="docs/assets/ecosystem-panorama.svg" width="920" alt="Platform counts on a logarithmic scale, with the ten most common language and license labels. 38.1% of entries come from outside GitHub.">
 </div>
 
 <!-- oci:sort-rows col=4 -->
 
 | # | Platform ID | Integrated sources & coverage | Entries | Share |
 |---:|---|---|---:|---:|
-| 0 | `github` | 603 AI topics with star floors, 90 README queries, 203 AI orgs and labs, 22 awesome lists, JOSS, arXiv and Hugging Face Papers code links, crates.io, npm, 504 curated seeds | **48,653** | 61.4% |
-| 1 | `huggingface` | Hugging Face models above a likes and downloads floor, capped per author, without quantized re-uploads and merge spam (`Llama 3.1`, `Qwen`, `Whisper`) | **14,141** | 17.9% |
-| 2 | `hf-datasets` | Hugging Face datasets above a likes floor (`FineWeb`, `The Stack`, `OpenAssistant`) | **5,986** | 7.6% |
-| 3 | `packages` | npm, crates.io, CRAN, Julia and other registries via the ecosyste.ms keyword index | **2,582** | 3.3% |
-| 4 | `pypi` | PyPI and conda-forge packages with a description and real usage, via ecosyste.ms and conda-forge's channel index | **2,555** | 3.2% |
-| 5 | `hf-spaces` | Hugging Face Spaces: leaderboards, demos and tools above a likes floor | **2,139** | 2.7% |
-| 6 | `gitlab` | GitLab.com, Codeberg and SourceForge AI projects | **1,256** | 1.6% |
-| 7 | `model-hubs` | Ollama library (pulls) and Kaggle Models (votes) | **1,096** | 1.4% |
-| 8 | `zenodo` | DOI-minted AI software and model archives on Zenodo | **789** | 1.0% |
+| 0 | `github` | 603 AI topics with star floors, 90 README queries, 203 AI orgs and labs, 22 awesome lists, JOSS, arXiv and Hugging Face Papers code links, crates.io, npm, 504 curated seeds | **50,854** | 61.9% |
+| 1 | `huggingface` | Hugging Face models above a likes and downloads floor, capped per author, without quantized re-uploads and merge spam (`Llama 3.1`, `Qwen`, `Whisper`) | **14,229** | 17.3% |
+| 2 | `hf-datasets` | Hugging Face datasets above a likes floor (`FineWeb`, `The Stack`, `OpenAssistant`) | **6,197** | 7.5% |
+| 3 | `packages` | npm, crates.io, CRAN, Julia and other registries via the ecosyste.ms keyword index | **2,844** | 3.5% |
+| 4 | `pypi` | PyPI and conda-forge packages with a description and real usage, via ecosyste.ms and conda-forge's channel index | **2,749** | 3.3% |
+| 5 | `hf-spaces` | Hugging Face Spaces: leaderboards, demos and tools above a likes floor | **2,186** | 2.7% |
+| 6 | `gitlab` | GitLab.com, Codeberg and SourceForge AI projects | **1,261** | 1.5% |
+| 7 | `model-hubs` | Ollama library (pulls) and Kaggle Models (votes) | **1,097** | 1.3% |
+| 8 | `zenodo` | DOI-minted AI software and model archives on Zenodo | **790** | 1.0% |
 | 9 | `academic-web` | Classic releases distributed from project or lab pages (`word2vec`) | **5** | 0.0% |
 
 <!-- /oci:sort-rows -->
@@ -108,27 +108,27 @@ Four engineering guarantees:
 
 ## 15 AI Domains
 
-Every entry carries a 15-bit domain bitmask (`domMask`) and a list of indices into the 95 subfields (`subIdxs`). Across the 79,202 entries there are **106,379** domain assignments in total, or **1.343 domains per entry**. The Shannon entropy is $`H = 3.639\text{ bits}`$, which is **93.1%** of $`\log_2 15`$:
+Every entry carries a 15-bit domain bitmask (`domMask`) and a list of indices into the 95 subfields (`subIdxs`). Across the 82,212 entries there are **111,329** domain assignments in total, or **1.354 domains per entry**. The Shannon entropy is $`H = 3.641\text{ bits}`$, which is **93.2%** of $`\log_2 15`$:
 
 <!-- oci:sort-rows col=5 -->
 
 | # | Domain ID | Name · 名称 | Subfields | Entries | Landmark projects |
 |---:|---|---|---:|---:|---|
-| 1 | `agents-apps` | Agents & LLM Applications · 智能体与大模型应用 | 10 | **21,618** | `LangChain`, `LangGraph`, `AutoGen`, `CrewAI`, `LlamaIndex`, `Open WebUI` |
-| 2 | `llm-foundation` | LLMs & Foundation Models · 大模型与基础模型 | 6 | **13,726** | `Llama`, `Qwen`, `DeepSeek-V3`, `Gemma`, `PEFT`, `TRL` |
-| 3 | `general-education` | General, Learning & Paper Code · 通用工具、学习资源与论文代码 | 4 | **9,136** | `nanoGPT`, `d2l`, `LLMs-from-scratch`, `micrograd`, courses, awesome lists |
-| 4 | `computer-vision` | Computer Vision · 计算机视觉 | 7 | **8,364** | `Ultralytics YOLO`, `Detectron2`, `Segment Anything`, `timm`, `OpenCV`, `PaddleOCR` |
-| 5 | `generative-media` | Generative Image & Video · 图像与视频生成 | 5 | **7,878** | `Diffusers`, `ComfyUI`, `Stable Diffusion WebUI`, `FLUX`, `ControlNet` |
-| 6 | `datasets-data` | Datasets & Data Engineering · 数据集与数据工程 | 10 | **7,074** | `datasets`, `datatrove`, `Dolma`, `RedPajama`, `distilabel`, `Crawl4AI` |
-| 7 | `inference-serving` | Inference, Serving & Acceleration · 推理、部署与加速 | 7 | **6,996** | `vLLM`, `SGLang`, `llama.cpp`, `Ollama`, `TensorRT-LLM`, `Triton` |
-| 8 | `nlp` | Natural Language Processing · 自然语言处理 | 4 | **5,197** | `spaCy`, `tokenizers`, `SentencePiece`, `NLTK`, `HanLP`, `fairseq` |
-| 9 | `speech-audio` | Speech & Audio · 语音与音频 | 5 | **4,720** | `Whisper`, `faster-whisper`, `whisper.cpp`, `ESPnet`, `Coqui TTS`, `ChatTTS` |
-| 10 | `classical-ml` | Classical ML & Data Science · 经典机器学习与数据科学 | 8 | **4,665** | `scikit-learn`, `XGBoost`, `LightGBM`, `CatBoost`, `Prophet`, `Optuna` |
-| 11 | `evaluation-safety` | Evaluation, Interpretability & Safety · 评测、可解释性与安全 | 6 | **4,395** | `lm-evaluation-harness`, `OpenCompass`, `HELM`, `SHAP`, `Captum`, `promptfoo` |
-| 12 | `rl-robotics` | Reinforcement Learning & Robotics · 强化学习与机器人 | 5 | **3,491** | `Gymnasium`, `Stable-Baselines3`, `CleanRL`, `MuJoCo`, `LeRobot`, `OpenVLA` |
-| 13 | `dl-frameworks` | Deep Learning Frameworks & Training · 深度学习框架与训练 | 5 | **3,244** | `PyTorch`, `TensorFlow`, `JAX`, `Keras`, `MLX`, `DeepSpeed` |
-| 14 | `mlops-data` | MLOps & AI Infrastructure · MLOps 与 AI 基础设施 | 7 | **3,029** | `MLflow`, `Ray`, `Weights & Biases`, `Faiss`, `BentoML`, `Gradio` |
-| 15 | `graph-science-ml` | Graph ML & AI for Science · 图机器学习与科学智能 | 6 | **2,846** | `PyG`, `DGL`, `OGB`, `AlphaFold`, `GraphCast`, `DeepXDE` |
+| 1 | `agents-apps` | Agents & LLM Applications · 智能体与大模型应用 | 10 | **22,756** | `LangChain`, `LangGraph`, `AutoGen`, `CrewAI`, `LlamaIndex`, `Open WebUI` |
+| 2 | `llm-foundation` | LLMs & Foundation Models · 大模型与基础模型 | 6 | **14,259** | `Llama`, `Qwen`, `DeepSeek-V3`, `Gemma`, `PEFT`, `TRL` |
+| 3 | `general-education` | General, Learning & Paper Code · 通用工具、学习资源与论文代码 | 4 | **9,319** | `nanoGPT`, `d2l`, `LLMs-from-scratch`, `micrograd`, courses, awesome lists |
+| 4 | `computer-vision` | Computer Vision · 计算机视觉 | 7 | **8,685** | `Ultralytics YOLO`, `Detectron2`, `Segment Anything`, `timm`, `OpenCV`, `PaddleOCR` |
+| 5 | `generative-media` | Generative Image & Video · 图像与视频生成 | 5 | **8,330** | `Diffusers`, `ComfyUI`, `Stable Diffusion WebUI`, `FLUX`, `ControlNet` |
+| 6 | `datasets-data` | Datasets & Data Engineering · 数据集与数据工程 | 10 | **7,364** | `datasets`, `datatrove`, `Dolma`, `RedPajama`, `distilabel`, `Crawl4AI` |
+| 7 | `inference-serving` | Inference, Serving & Acceleration · 推理、部署与加速 | 7 | **7,314** | `vLLM`, `SGLang`, `llama.cpp`, `Ollama`, `TensorRT-LLM`, `Triton` |
+| 8 | `nlp` | Natural Language Processing · 自然语言处理 | 4 | **5,444** | `spaCy`, `tokenizers`, `SentencePiece`, `NLTK`, `HanLP`, `fairseq` |
+| 9 | `speech-audio` | Speech & Audio · 语音与音频 | 5 | **4,988** | `Whisper`, `faster-whisper`, `whisper.cpp`, `ESPnet`, `Coqui TTS`, `ChatTTS` |
+| 10 | `classical-ml` | Classical ML & Data Science · 经典机器学习与数据科学 | 8 | **4,828** | `scikit-learn`, `XGBoost`, `LightGBM`, `CatBoost`, `Prophet`, `Optuna` |
+| 11 | `evaluation-safety` | Evaluation, Interpretability & Safety · 评测、可解释性与安全 | 6 | **4,645** | `lm-evaluation-harness`, `OpenCompass`, `HELM`, `SHAP`, `Captum`, `promptfoo` |
+| 12 | `rl-robotics` | Reinforcement Learning & Robotics · 强化学习与机器人 | 5 | **3,690** | `Gymnasium`, `Stable-Baselines3`, `CleanRL`, `MuJoCo`, `LeRobot`, `OpenVLA` |
+| 13 | `dl-frameworks` | Deep Learning Frameworks & Training · 深度学习框架与训练 | 5 | **3,422** | `PyTorch`, `TensorFlow`, `JAX`, `Keras`, `MLX`, `DeepSpeed` |
+| 14 | `mlops-data` | MLOps & AI Infrastructure · MLOps 与 AI 基础设施 | 7 | **3,261** | `MLflow`, `Ray`, `Weights & Biases`, `Faiss`, `BentoML`, `Gradio` |
+| 15 | `graph-science-ml` | Graph ML & AI for Science · 图机器学习与科学智能 | 6 | **3,024** | `PyG`, `DGL`, `OGB`, `AlphaFold`, `GraphCast`, `DeepXDE` |
 
 <!-- /oci:sort-rows -->
 
@@ -139,7 +139,7 @@ Every entry carries a 15-bit domain bitmask (`domMask`) and a list of indices in
 > **Full methodology**: [**`docs/METHODOLOGY_AND_ARCHITECTURE.md`**](docs/METHODOLOGY_AND_ARCHITECTURE.md) ([简体中文版](docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md)) derives every ranking equation, trap guard, deduplication rule and client retrieval bound. [`scripts/verify_methodology.py`](scripts/verify_methodology.py) backs it with **20 automated checks**.
 
 <div align="center">
-<img src="docs/assets/analytics-math-panels.svg" width="920" alt="GitHub star concentration (Gini 0.8348), source counts, impact and recency scores. The top 1% of GitHub repositories account for 37.7% of stars.">
+<img src="docs/assets/analytics-math-panels.svg" width="920" alt="GitHub star concentration (Gini 0.8369), source counts, impact and recency scores. The top 1% of GitHub repositories account for 38.2% of stars.">
 </div>
 
 ### 1. Normalized quality score (`compute_quality_and_flags`)
@@ -160,13 +160,13 @@ GitHub impact saturates at $`s^{\star} = 10^{45/11.5} - 1 \approx 8{,}184.47`$ s
 
 ### 2. Star concentration (Gini $`G`$) and niche-gem detection
 
-Across all $`N = 48{,}653`$ GitHub AI repositories, ordered by stars, the Gini coefficient shows extreme skew:
+Across all $`N = 50{,}854`$ GitHub AI repositories, ordered by stars, the Gini coefficient shows extreme skew:
 
 ```math
-G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = 0.8348 \qquad (\text{top }1\% = 37.7\%\text{ of stars},\;\; s < 150\text{ accounts for }37.3\%).
+G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = 0.8369 \qquad (\text{top }1\% = 38.2\%\text{ of stars},\;\; s < 150\text{ accounts for }37.9\%).
 ```
 
-Sorting by stars alone hides specialised research code. OpenAIIndex surfaces **20,046 active niche gems** (`25.3%` of the catalog) with this rule:
+Sorting by stars alone hides specialised research code. OpenAIIndex surfaces **20,601 active niche gems** (`25.1%` of the catalog) with this rule:
 
 ```math
 \mathrm{IsNicheGem}(r) \iff \neg\mathrm{archived} \;\land\; 10 \le s < 150 \;\land\; (\Delta t \le 270 \lor \mathrm{has\_release}) \;\land\; S_{\mathrm{rel}} \ge 45.
@@ -176,8 +176,8 @@ Sorting by stars alone hides specialised research code. OpenAIIndex surfaces **2
 
 Every record packs a 25-bit source mask $`\sigma_i`$:
 
-- **60,641 entries (`76.6%`)** are found by one channel alone ($`\operatorname{popcount}(\sigma_i)=1`$).
-- **18,561 entries (`23.4%`)** are confirmed by 2 to 10 independent channels: `12,583` by 2 channels, `4,293` by 3 and `1,685` by 4 or more.
+- **63,278 entries (`77.0%`)** are found by one channel alone ($`\operatorname{popcount}(\sigma_i)=1`$).
+- **18,934 entries (`23.0%`)** are confirmed by 2 to 10 independent channels: `12,839` by 2 channels, `4,363` by 3 and `1,732` by 4 or more.
 
 ---
 
@@ -197,7 +197,7 @@ Every record packs a 25-bit source mask $`\sigma_i`$:
 | [`mcp/`](mcp/) · [`scripts/build_static.mjs`](scripts/build_static.mjs) | MCP server and command line; catalog shards, JSON API, Atom feed and `llms.txt` written into `dist/` after each build |
 | [`scripts/verify_catalog.py`](scripts/verify_catalog.py) · [`verify_methodology.py`](scripts/verify_methodology.py) | Schema, hygiene and benchmark gate, plus 20 mathematical, conservation and empirical checks |
 | [`scripts/gen_visuals.py`](scripts/gen_visuals.py) · [`render_docs.py`](scripts/render_docs.py) · [`check_math.mjs`](scripts/check_math.mjs) | Deterministic EN/ZH SVG figures (`docs/assets/`), README rendering from templates, MathJax and link linter |
-| [`data/`](data/) · [`public/data/`](public/data/) | 504 GitHub seeds, 35 non-GitHub seeds, 603 AI topics, `repos.json` (`28.06 MB`), `meta.json`, `desc_zh.json` (`778` curated ZH) |
+| [`data/`](data/) · [`public/data/`](public/data/) | 504 GitHub seeds, 35 non-GitHub seeds, 603 AI topics, `repos.json` (`28.99 MB`), `meta.json`, `desc_zh.json` (`778` curated ZH) |
 | [`src/`](src/) | React 19 + TypeScript + Tailwind v4 web atlas (insights view, Lorenz and license analytics, structured and ZH↔EN synonym search); WebGL2 glass controls from [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass) (MIT, see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)) |
 | [`.github/workflows/`](.github/workflows/) | [`ci.yml`](.github/workflows/ci.yml) (Python, MathJax, SVG and Vite checks) and [`weekly-sync.yml`](.github/workflows/weekly-sync.yml) (Monday `03:00 UTC` sync and Pages deploy, each crawler under a time budget) |
 

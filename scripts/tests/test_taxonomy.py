@@ -27,9 +27,9 @@ def accepted(repo, signals=("topic",), **kw):
 
 
 class TaxonomyContractTests(unittest.TestCase):
-    def test_fifteen_domains_eighty_two_subfields(self):
+    def test_fifteen_domains_ninety_five_subfields(self):
         self.assertEqual(len(DOMAINS), 15)
-        self.assertEqual(len(SUBCATEGORY_LIST), 82)
+        self.assertEqual(len(SUBCATEGORY_LIST), 95)
         ids = [s["id"] for s in SUBCATEGORY_LIST]
         self.assertEqual(len(ids), len(set(ids)), "subcategory ids must be unique")
         for d in DOMAINS:
@@ -121,6 +121,48 @@ class ClassificationTests(unittest.TestCase):
             self.assertIn(want, doms, f"{repo['full_name']}: {primary} {doms} {subs}")
             for s in subs:
                 self.assertIn(s, {x["id"] for x in SUBCATEGORY_LIST})
+
+    def _subs(self, name, desc="", topics=(), platform="github"):
+        return classify_repo({"full_name": name, "description": desc, "topics": list(topics), "platform": platform}, {"topic"})
+
+    def test_hf_file_formats_say_nothing_about_the_task(self):
+        # "safetensors" once put 5,000 chat models under compilers, and "pytorch" put BERT under frameworks
+        _, doms, subs, _ = self._subs(
+            "hf:ibm-granite/granite-3.0-8b-instruct", "Text generation model for transformers on Hugging Face (tags: transformers, safetensors)",
+            ["pipeline-text-generation", "transformers", "safetensors", "pytorch", "text-generation-inference", "feature-extraction"], "huggingface")
+        self.assertEqual((doms, subs), (["llm-foundation"], ["open-weight-llms"]))
+        _, _, subs, _ = self._subs("hf:unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF", "", ["pipeline-text-generation", "gguf"], "huggingface")
+        self.assertEqual(set(subs), {"open-weight-llms", "quantization-compression", "coding-agents"})
+        primary, _, _, _ = self._subs("hf:stepfun-ai/Step-Image", "", ["diffusers", "safetensors"], "huggingface")
+        self.assertEqual(primary, "generative-media")
+
+    def test_datasets_are_not_all_pretraining_corpora(self):
+        cases = [
+            ("hf-datasets:cais/mmlu", "A benchmark of 57 subjects", ["task-question-answering", "dataset"], "benchmark-datasets", "evaluation-safety"),
+            ("hf-datasets:lerobot/pusht", "Robot manipulation episodes", ["task-robotics", "lerobot", "dataset"], "robotics-agent-data", "rl-robotics"),
+            ("hf-datasets:org/speech", "1,000 hours of speech", ["task-automatic-speech-recognition", "dataset"], "vision-multimodal-datasets", "speech-audio"),
+            ("hf-datasets:org/ultrachat", "Multi-turn conversations for instruction tuning", ["dataset"], "instruction-preference-data", None),
+            ("hf-datasets:HuggingFaceFW/fineweb", "15 trillion tokens of web text for pretraining", ["task-text-generation", "dataset"], "pretraining-corpora", None),
+            ("hf-datasets:org/x1", "Dataset on Hugging Face", ["dataset"], "other-datasets", None),
+        ]
+        for name, desc, topics, sub, extra in cases:
+            primary, doms, subs, _ = self._subs(name, desc, topics, "hf-datasets")
+            self.assertEqual(primary, "datasets-data", name)
+            self.assertEqual(subs[0], sub, name)
+            if extra:
+                self.assertIn(extra, doms, name)
+
+    def test_using_a_framework_is_not_being_one(self):
+        _, doms, subs, _ = self._subs("x/skin-lesion-classifier", "Image classification of skin lesions", ["pytorch", "tensorflow", "image-classification"])
+        self.assertNotIn("dl-frameworks-core", subs)
+        self.assertIn("vision-backbones", subs)
+        primary, _, subs, _ = self._subs("pytorch/pytorch", "Tensors and dynamic neural networks in Python", ["deep-learning", "autograd", "tensor"])
+        self.assertEqual(primary, "dl-frameworks")
+
+    def test_catch_all_label_only_without_a_better_one(self):
+        _, _, subs, _ = self._subs("x/memory", "Long-term memory layer for AI agents", ["agent-memory", "ai", "machine-learning"])
+        self.assertIn("agent-memory-context", subs)
+        self.assertNotIn("general-ai-tools", subs)
 
     def test_seed_entry_overrides_domains(self):
         sub = SUBCATEGORY_LIST[0]

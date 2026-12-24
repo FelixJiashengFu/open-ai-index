@@ -82,12 +82,12 @@ class SeedsIntegrityTests(unittest.TestCase):
             desc = str(entry.get("description") or "").strip()
             self.assertGreaterEqual(len(desc), 20, f"Short description for {rid}")
 
-    def test_all_80_subcategories_have_at_least_one_seed(self) -> None:
+    def test_every_subfield_has_a_seed(self) -> None:
         sub_counts: Counter[str] = Counter()
         for entry in self.seeds + self.ng_seeds:
             for s in entry.get("subcategories") or []:
                 sub_counts[s] += 1
-        for sub_id in self.valid_subs:
+        for sub_id in self.valid_subs - {"other-datasets"}:  # the catch-all has no flagship by definition
             self.assertGreaterEqual(sub_counts[sub_id], 1, f"Subcategory {sub_id} has 0 seeds")
 
 

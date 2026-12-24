@@ -66,6 +66,8 @@ from taxonomy import (  # noqa: E402
     score_ai_relevance,
 )
 from journal_consolidate import consolidate_journal_records  # noqa: E402
+from package_metrics import settle_package_metrics  # noqa: E402
+from star_farms import detect_star_farms  # noqa: E402
 
 V2_FIELDS = [
     "fullName", "desc", "stars", "forks", "langIdx", "licIdx",
@@ -154,6 +156,11 @@ def _load_existing_catalog(
     lics = [entry["name"] for entry in (meta.get("licenses") or [])]
     old_sources = meta.get("sources") or SOURCES
     old_platforms = [p["id"] for p in (meta.get("platforms") or PLATFORMS)]
+    # Rows store positions, so read them against the taxonomy they were written with
+    old_domains = [d["id"] for d in (meta.get("domains") or DOMAINS)]
+    old_subs = [x["id"] for d in (meta.get("domains") or DOMAINS) for x in (d.get("subcategories") or [])]
+    sub_remap = {i: SUBCATEGORY_INDEX[sid] for i, sid in enumerate(old_subs) if sid in SUBCATEGORY_INDEX}
+    dom_remap = {i: DOMAIN_INDEX[did] for i, did in enumerate(old_domains) if did in DOMAIN_INDEX}
 
     release_dates: dict[str, str] = {}
     if changelog_path and changelog_path.exists():
@@ -201,6 +208,11 @@ def _load_existing_catalog(
         topics = [str(t) for t in (row[13] or [])[:10]]
         homepage = normalize_homepage(str(row[14] or ""))
 
+        new_dom_mask = 0
+        for old_i, new_i in dom_remap.items():
+            if int(row[10]) & (1 << old_i):
+                new_dom_mask |= 1 << new_i
+
         rec = {
             "full_name": full_name,
             "desc": str(row[1] or "")[:240],
@@ -217,9 +229,9 @@ def _load_existing_catalog(
             "pushed_days": int(row[6]),
             "created_date": str(row[7] or "")[:10],
             "flags": int(row[8]),
-            "primary_dom_idx": int(row[9]),
-            "dom_mask": int(row[10]),
-            "sub_idxs": [int(x) for x in (row[11] or [])],
+            "primary_dom_idx": dom_remap.get(int(row[9]), DOMAIN_INDEX["general-education"]),
+            "dom_mask": new_dom_mask or 1 << DOMAIN_INDEX["general-education"],
+            "sub_idxs": [sub_remap[int(x)] for x in (row[11] or []) if int(x) in sub_remap],
             "src_mask": new_src_mask,
             "topics": topics,
             "homepage": homepage,
@@ -456,6 +468,26 @@ def _reclassify_existing_record(
     return True, "accepted", updated
 
 
+def _relabel_record(rec: dict[str, Any], seed_entry: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Re-run classification only. Acceptance, quality and dates stay as the last crawl left them."""
+    norm_rec = {
+        "full_name": rec["full_name"],
+        "platform": rec.get("platform") or "github",
+        "description": rec.get("desc") or "",
+        "topics": list(rec.get("topics") or []),
+        "url": rec.get("url") or "",
+    }
+    primary, doms, subs, is_awesome = classify_repo(norm_rec, _signals_from_mask(int(rec.get("src_mask") or 0)), seed_entry=seed_entry)
+    out = dict(rec)
+    out["primary_dom_idx"] = DOMAIN_INDEX[primary]
+    out["dom_mask"] = 0
+    for d in doms:
+        out["dom_mask"] |= 1 << DOMAIN_INDEX[d]
+    out["sub_idxs"] = [SUBCATEGORY_INDEX[x] for x in subs if x in SUBCATEGORY_INDEX]
+    out["flags"] = (int(rec.get("flags") or 0) & ~16) | (16 if is_awesome else 0)
+    return out
+
+
 OWNER_FLOOD_CAP = 20
 OWNER_FLOOD_STARS = 5
 # Platforms whose records are their own canonical home even when the URL text mentions GitHub
@@ -544,8 +576,12 @@ def trim_to_catalog_budget(
 
 
 def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> None:
+    refresh = mode == "refresh"
     if reclassify is None:
         reclassify = mode == "full"
+    prev_meta: dict[str, Any] = {}
+    if refresh:
+        prev_meta = json.loads((PUBLIC_DATA_DIR / "meta.json").read_text(encoding="utf-8"))
     now = datetime.now(timezone.utc)
     now_iso = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     today_str = now.strftime("%Y-%m-%d")
@@ -576,7 +612,7 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
     # with GitHub-only rows. Recover previous non-GitHub rows from .cache/prev_public_* snapshot if present.
     prev_meta_snap = CACHE_DIR / "prev_public_meta.json"
     prev_repos_snap = CACHE_DIR / "prev_public_repos.json"
-    if prev_meta_snap.exists() and prev_repos_snap.exists():
+    if not refresh and prev_meta_snap.exists() and prev_repos_snap.exists():
         snap_gh, snap_non_gh = _load_existing_catalog(prev_meta_snap, prev_repos_snap, None, only_github=False)
         recovered_non_gh = 0
         for dk, rec in snap_non_gh.items():
@@ -595,7 +631,7 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
 
     # Optional incremental GitHub refresh overlay (produced by scripts/sync_refresh.py)
     gh_refresh_path = CACHE_DIR / "github_refresh.json"
-    if gh_refresh_path.exists():
+    if not refresh and gh_refresh_path.exists():
         try:
             refreshed = json.loads(gh_refresh_path.read_text(encoding="utf-8"))
             if isinstance(refreshed, list):
@@ -672,6 +708,34 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
             f"(purged {gh_before_reclass - len(gh_records)} false positives)"
         )
 
+    if refresh:
+        gh_records = {k: _relabel_record(rec, gh_seeds_map.get(k)) for k, rec in gh_records.items()}
+        print(f"[Refresh] Relabelled {len(gh_records)} GitHub records")
+
+    # Star farms: one template uploaded by many accounts, with implausibly uniform star counts
+    farm_state_path = STATE_DIR / "star_farms.json"
+    farm_state = json.loads(farm_state_path.read_text(encoding="utf-8")) if farm_state_path.exists() else {}
+    farm_allow = {str(x).lower() for x in farm_state.get("allow") or []}
+    farm_exempt = set(gh_seeds_map) | farm_allow
+    farm_names, farm_report = detect_star_farms(gh_records.values(), protected=farm_exempt, trusted_owners=ai_orgs)
+    # Names are remembered, so a campaign stays out when a small weekly crawl sees only a few of its repos
+    listed_farms = {str(x).lower() for x in farm_state.get("repos") or []}
+    known_farms = listed_farms - farm_exempt
+    if (farm_names | known_farms) != listed_farms:
+        write_json_atomic(farm_state_path, {
+            "note": "Repos left out because their group matches the pattern in scripts/star_farms.py. The pattern describes "
+                    "the group and proves nothing about a single account. To let a repo back in, add its name to allow.",
+            "allow": sorted(farm_allow),
+            "repos": sorted(known_farms | farm_names),
+        }, indent=0)
+    farm_names = (farm_names | known_farms) & set(gh_records)
+    if farm_names:
+        gh_records = {k: v for k, v in gh_records.items() if k not in farm_names}
+        filtered_out += len(farm_names)
+        reject_reasons["star_farm"] = reject_reasons.get("star_farm", 0) + len(farm_names)
+        print(f"[Farms] Removed {len(farm_names)} repos from {len(farm_report)} star-farm campaigns: "
+              + ", ".join(f"{c['marker']} ({c['repos']} repos, {c['owners']} accounts)" for c in farm_report[:5]))
+
     # Owner-flood cap: one account mass-producing near-zero-star repos must not swamp the long tail
     gh_records, flood_dropped = cap_owner_floods(gh_records, ai_orgs, set(gh_seeds_map))
     if flood_dropped:
@@ -680,9 +744,9 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
         print(f"[Flood] Capped {len(flood_dropped)} low-star repos from {len({k.split('/', 1)[0] for k in flood_dropped})} prolific owners")
 
     # 2. Load external platform crawls + curated non-GitHub seeds
-    raw_forges = _load_json_list(CACHE_DIR / "ext_forges_pkgs.json")
-    raw_eco = _load_json_list(CACHE_DIR / "ext_ecosystems.json")
-    raw_science = _load_json_list(CACHE_DIR / "ext_science_ai.json")
+    raw_forges = [] if refresh else _load_json_list(CACHE_DIR / "ext_forges_pkgs.json")
+    raw_eco = [] if refresh else _load_json_list(CACHE_DIR / "ext_ecosystems.json")
+    raw_science = [] if refresh else _load_json_list(CACHE_DIR / "ext_science_ai.json")
     raw_seeds = _load_json_list(DATA_DIR / "non_github_seeds.json")
 
     ng_seeds_by_name: dict[str, dict[str, Any]] = {}
@@ -712,7 +776,7 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
         rec["_is_seed"] = False
         all_ext.append(rec)
 
-    for seed in raw_seeds:
+    for seed in ([] if refresh else raw_seeds):  # a refresh keeps the crawled seed records, metrics included
         rec = dict(seed)
         if not rec.get("full_name"):
             rec["full_name"] = rec.get("name") or rec.get("id") or ""
@@ -1016,7 +1080,7 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
     #    failed or was incremental during weekly sync
     carried_over = 0
     carried_purged = 0
-    if mode == "weekly" and existing_non_gh:
+    if mode in ("weekly", "refresh") and existing_non_gh:
         for dk, prev_rec in existing_non_gh.items():
             prev_url = prev_rec.get("url")
             norm_u = normalize_url(prev_url)
@@ -1035,8 +1099,8 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
                 if gh_slug and gh_slug in gh_records:
                     continue
 
-            record_out = prev_rec
-            if reclassify:
+            record_out = _relabel_record(prev_rec, seed_entry) if refresh else prev_rec
+            if reclassify and not refresh:
                 ok_prev, reason_prev, updated_prev = _reclassify_existing_record(
                     prev_rec,
                     is_github=False,
@@ -1072,6 +1136,17 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
         reject_reasons["journal_not_software"] = (
             reject_reasons.get("journal_not_software", 0) + journal_stats["dropped_non_software"]
         )
+
+    # 6b'. A package shows the stars of the repository it is, not of the repository it links to
+    installs_path = DATA_DIR / "official_installs.json"
+    official = json.loads(installs_path.read_text(encoding="utf-8")) if installs_path.exists() else {}
+    verified_records, pkg_stats = settle_package_metrics(verified_records, {k.lower(): v["cmd"] for k, v in official.items()})
+    print("[Packages] stars kept={kept} zeroed={zeroed} | folded into repo={folded} | dropped placeholders={placeholders} mirrors={mirrors}"
+          " | installs: foreign removed={foreign_installs} official={official_installs}".format(**pkg_stats))
+    for reason in ("placeholders", "mirrors"):
+        if pkg_stats[reason]:
+            filtered_out += pkg_stats[reason]
+            reject_reasons[f"package_{reason}"] = reject_reasons.get(f"package_{reason}", 0) + pkg_stats[reason]
 
     # Update repo_history for every verified record
     for r in verified_records:
@@ -1238,7 +1313,7 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
         "total_repos": len(verified_records),
         "non_github_count": non_github_count,
         "total_candidates_scanned": len(gh_records) + len(standalone_by_key) + enriched_github_count,
-        "filtered_out_count": filtered_out,
+        "filtered_out_count": filtered_out + (int(prev_meta.get("filtered_out_count") or 0) if refresh else 0),
         "weekly_new_count": len(weekly_new),
         "weekly_rising_count": len(rising_repos),
         "niche_gems_count": len(niche_gems),
@@ -1249,6 +1324,11 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
         "sources": SOURCES,
         "channel_stats": channel_stats,
     }
+
+    if refresh:
+        # Same crawl, better labels: the sync dates and the scan totals still describe that crawl
+        for k in ("generated_at", "next_scheduled_sync", "run_mode", "total_candidates_scanned"):
+            meta_out[k] = prev_meta.get(k, meta_out[k])
 
     repos_out = {
         "v": 2,
@@ -1272,7 +1352,10 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
         "new_count": len(weekly_new),
         "rising_count": len(rising_repos),
     }
-    sync_history = ([sync_entry] + [h for h in prev_history_log if h.get("date") != today_str])[:24]
+    if refresh and prev_history_log:
+        sync_entry["date"] = prev_history_log[0].get("date") or today_str
+        sync_entry["mode"] = prev_history_log[0].get("mode") or mode
+    sync_history = ([sync_entry] + [h for h in prev_history_log if h.get("date") != sync_entry["date"]])[:24]
 
     def compact_digest(r: dict[str, Any]) -> dict[str, Any]:
         return {
@@ -1292,8 +1375,8 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
         }
 
     changelog_out = {
-        "generated_at": now_iso,
-        "run_mode": mode,
+        "generated_at": meta_out["generated_at"],
+        "run_mode": meta_out["run_mode"],
         "summary": sync_entry,
         "new_repos": [compact_digest(r) for r in sorted(weekly_new, key=lambda x: (-x["stars"], x["pushed_days"]))[:100]],
         "rising_repos": [compact_digest(r) for r in rising_repos[:100]],
@@ -1335,6 +1418,8 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
         "carried_over_purged": carried_purged,
         "filtered_out_count": filtered_out,
         "top_reject_reasons": dict(sorted(reject_reasons.items(), key=lambda kv: (-kv[1], kv[0]))[:25]),
+        "star_farms": farm_report,
+        "package_metrics": pkg_stats,
         "top_dropped_github_samples": [
             {"full_name": fn, "stars": st, "reason": rs} for st, fn, rs in dropped_gh_samples[:30]
         ],
@@ -1359,7 +1444,7 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
     active_plats = sum(1 for p in platforms_meta if p["count"] > 0)
     print(
         f"MERGE v2 DONE! Total={len(verified_records)} (GitHub={plat_counts[0]}, Non-GitHub={non_github_count}) | "
-        f"Platforms={active_plats}/13 | NicheGems={len(niche_gems)} | FilteredOut={filtered_out} | "
+        f"Platforms={active_plats}/{len(PLATFORMS)} | NicheGems={len(niche_gems)} | FilteredOut={filtered_out} | "
         f"repos.json={size_mb:.2f} MB"
     )
     for p in platforms_meta:
@@ -1371,7 +1456,8 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="OpenAIIndex Multi-Platform Merger")
-    parser.add_argument("--mode", choices=["full", "weekly"], default="full")
+    parser.add_argument("--mode", choices=["full", "weekly", "refresh"], default="full",
+                        help="refresh: relabel and clean the committed catalog without any crawl input")
     parser.add_argument(
         "--reclassify",
         action=argparse.BooleanOptionalAction,

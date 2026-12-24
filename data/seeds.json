@@ -885,6 +885,7 @@
    "agents-apps"
   ],
   "subcategories": [
+   "workflow-automation",
    "agent-frameworks"
   ],
   "note": "Platform for building LLM apps and agent workflows"
@@ -895,6 +896,7 @@
    "agents-apps"
   ],
   "subcategories": [
+   "workflow-automation",
    "agent-frameworks"
   ],
   "note": "Drag-and-drop UI for building LLM flows"
@@ -905,6 +907,7 @@
    "agents-apps"
   ],
   "subcategories": [
+   "workflow-automation",
    "agent-frameworks"
   ],
   "note": "Visual builder for agents and RAG pipelines"
@@ -915,6 +918,7 @@
    "agents-apps"
   ],
   "subcategories": [
+   "agent-memory-context",
    "agent-frameworks"
   ],
   "note": "Memory layer for AI agents and assistants"
@@ -3835,7 +3839,7 @@
    "graph-science-ml"
   ],
   "subcategories": [
-   "ai-for-science-domains"
+   "biology-health-ml"
   ],
   "note": "AlphaFold protein structure prediction"
  },
@@ -3845,7 +3849,7 @@
    "graph-science-ml"
   ],
   "subcategories": [
-   "ai-for-science-domains"
+   "chemistry-materials-ml"
   ],
   "note": "Deep learning interatomic potentials and force fields"
  },
@@ -3855,7 +3859,7 @@
    "graph-science-ml"
   ],
   "subcategories": [
-   "ai-for-science-domains"
+   "chemistry-materials-ml"
   ],
   "note": "Equivariant message passing interatomic potentials"
  },
@@ -4062,9 +4066,11 @@
  {
   "repo": "n8n-io/n8n",
   "domains": [
+   "agents-apps",
    "general-education"
   ],
   "subcategories": [
+   "workflow-automation",
    "general-ai-tools"
   ],
   "note": "Workflow automation platform with native AI nodes"
@@ -4158,5 +4164,1004 @@
    "quantization-compression"
   ],
   "note": "Inference framework for 1-bit LLMs"
+ },
+ {
+  "repo": "anomalyco/opencode",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "coding-agents",
+   "agent-frameworks"
+  ],
+  "note": "Open-source terminal coding agent that works with any model provider",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "kohya-ss/sd-scripts",
+  "domains": [
+   "generative-media"
+  ],
+  "subcategories": [
+   "image-gen-uis-workflows",
+   "image-diffusion-models"
+  ],
+  "note": "Training scripts for Stable Diffusion, SDXL and FLUX, including LoRA and DreamBooth",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "jwohlwend/boltz",
+  "domains": [
+   "graph-science-ml"
+  ],
+  "subcategories": [
+   "biology-health-ml"
+  ],
+  "note": "Open biomolecular structure and binding affinity prediction models (Boltz-1, Boltz-2)",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "google-deepmind/graphcast",
+  "domains": [
+   "graph-science-ml"
+  ],
+  "subcategories": [
+   "weather-earth-ml",
+   "graph-neural-networks"
+  ],
+  "note": "Graph neural network for medium-range global weather forecasting",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "orbital-materials/orb-models",
+  "domains": [
+   "graph-science-ml"
+  ],
+  "subcategories": [
+   "chemistry-materials-ml"
+  ],
+  "note": "Pretrained universal interatomic potentials for atomistic simulation",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "safety-research/petri",
+  "domains": [
+   "evaluation-safety"
+  ],
+  "subcategories": [
+   "alignment-safety",
+   "benchmarks-evals"
+  ],
+  "note": "Automated auditing agent that probes models for misaligned behaviour",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "a-ghorbani/pocketpal-ai",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "edge-mobile-ai",
+   "local-llm-runtimes"
+  ],
+  "note": "Phone app that runs small language models fully offline",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "thinking-machines-lab/tinker-cookbook",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "llm-finetuning-alignment"
+  ],
+  "note": "Post-training recipes built on the Tinker fine-tuning API",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "resemble-ai/chatterbox",
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "tts-voice-cloning"
+  ],
+  "note": "Open text-to-speech models with voice cloning and emotion control",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "Fission-AI/OpenSpec",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "coding-agents",
+   "prompting-structured-output"
+  ],
+  "note": "Spec-driven development workflow for AI coding assistants",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "bmad-code-org/BMAD-METHOD",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "coding-agents",
+   "agent-frameworks"
+  ],
+  "note": "Agile development method run by a team of specialised AI agents",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "google-deepmind/alphageometry",
+  "domains": [
+   "graph-science-ml"
+  ],
+  "subcategories": [
+   "scientific-ml",
+   "ai-for-science-domains"
+  ],
+  "note": "Neuro-symbolic solver for olympiad geometry problems",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "microsoft/VibeVoice",
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "tts-voice-cloning"
+  ],
+  "note": "Long-form, multi-speaker conversational speech synthesis",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "microsoft/Olive",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "compilers-runtimes",
+   "quantization-compression"
+  ],
+  "note": "Model optimisation toolchain that targets ONNX Runtime",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "facebookresearch/xformers",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "gpu-kernels"
+  ],
+  "note": "Memory-efficient attention and other optimised Transformer building blocks",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "facebookresearch/esm",
+  "domains": [
+   "graph-science-ml"
+  ],
+  "subcategories": [
+   "biology-health-ml"
+  ],
+  "note": "Protein language models and ESMFold structure prediction",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "LLaVA-VL/LLaVA-NeXT",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "multimodal-vlms"
+  ],
+  "note": "LLaVA models for multi-image, video and interleaved inputs",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "ztxz16/fastllm",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "llm-serving-engines",
+   "local-llm-runtimes"
+  ],
+  "note": "C++ LLM inference library without PyTorch, with CPU and GPU hybrid MoE inference",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "microsoft/onnxruntime-genai",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "compilers-runtimes",
+   "edge-mobile-ai"
+  ],
+  "note": "Generative AI extensions for ONNX Runtime",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "supermemoryai/supermemory",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "agent-memory-context"
+  ],
+  "note": "Memory API and app for AI assistants",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "FoundationAgents/OpenManus",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "agent-frameworks"
+  ],
+  "note": "Open general-purpose agent inspired by Manus",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "yoheinakajima/babyagi",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "agent-frameworks"
+  ],
+  "note": "The original minimal task-driven autonomous agent",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "agentsmd/agents.md",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "agent-skills-plugins",
+   "coding-agents"
+  ],
+  "note": "Open format for giving coding agents project instructions",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "vercel-labs/skills",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "agent-skills-plugins"
+  ],
+  "note": "Command-line tool that installs agent skills across coding agents",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "Tongyi-MAI/Z-Image",
+  "domains": [
+   "generative-media"
+  ],
+  "subcategories": [
+   "image-diffusion-models"
+  ],
+  "note": "Efficient 6B text-to-image model with a few-step Turbo variant",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "PKU-YuanGroup/Open-Sora-Plan",
+  "domains": [
+   "generative-media"
+  ],
+  "subcategories": [
+   "video-generation"
+  ],
+  "note": "Open reproduction of Sora-style text-to-video generation",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "instantX-research/InstantID",
+  "domains": [
+   "generative-media"
+  ],
+  "subcategories": [
+   "image-editing-control"
+  ],
+  "note": "Identity-preserving portrait generation from one reference photo",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "danielgatis/rembg",
+  "domains": [
+   "generative-media"
+  ],
+  "subcategories": [
+   "image-editing-control"
+  ],
+  "note": "Tool and library that removes image backgrounds",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "naver/dust3r",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "3d-vision"
+  ],
+  "note": "Dense 3D reconstruction from uncalibrated image pairs",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "Rudrabha/Wav2Lip",
+  "domains": [
+   "generative-media"
+  ],
+  "subcategories": [
+   "video-generation",
+   "3d-avatar-generation"
+  ],
+  "note": "Lip-syncs a talking-face video to any speech track",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "TMElyralab/MuseTalk",
+  "domains": [
+   "generative-media"
+  ],
+  "subcategories": [
+   "video-generation",
+   "3d-avatar-generation"
+  ],
+  "note": "Real-time, high-quality lip synchronisation in latent space",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "facefusion/facefusion",
+  "domains": [
+   "generative-media"
+  ],
+  "subcategories": [
+   "image-editing-control"
+  ],
+  "note": "Face manipulation platform for images and video",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "WongKinYiu/yolov9",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "detection-segmentation"
+  ],
+  "note": "Official YOLOv9 real-time object detector",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "rerun-io/rerun",
+  "domains": [
+   "computer-vision"
+  ],
+  "subcategories": [
+   "cv-libraries",
+   "3d-vision"
+  ],
+  "note": "SDK and viewer for logging multimodal robotics and vision data",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "idiap/coqui-ai-TTS",
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "tts-voice-cloning"
+  ],
+  "note": "Maintained fork of the Coqui TTS toolkit",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "neonbjb/tortoise-tts",
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "tts-voice-cloning"
+  ],
+  "note": "Multi-voice text-to-speech focused on quality",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "SWivid/F5-TTS",
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "tts-voice-cloning"
+  ],
+  "note": "Zero-shot voice cloning with flow matching",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "SparkAudio/Spark-TTS",
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "tts-voice-cloning"
+  ],
+  "note": "LLM-based text-to-speech with zero-shot cloning in Chinese and English",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "SesameAILabs/csm",
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "tts-voice-cloning",
+   "voice-agents-realtime"
+  ],
+  "note": "Conversational speech generation model",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "kyutai-labs/pocket-tts",
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "tts-voice-cloning"
+  ],
+  "note": "Small text-to-speech model that runs on a CPU",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "KittenML/KittenTTS",
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "tts-voice-cloning"
+  ],
+  "note": "Tiny text-to-speech model for devices without a GPU",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "ace-step/ACE-Step-1.5",
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "music-audio-generation"
+  ],
+  "note": "Open music generation model that runs on consumer GPUs",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "k2-fsa/icefall",
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "speech-recognition"
+  ],
+  "note": "Speech recognition recipes built on k2 and Lhotse",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "argmaxinc/WhisperKit",
+  "domains": [
+   "speech-audio"
+  ],
+  "subcategories": [
+   "speech-recognition"
+  ],
+  "note": "On-device speech recognition for Apple platforms",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "fastino-ai/GLiNER2",
+  "domains": [
+   "nlp"
+  ],
+  "subcategories": [
+   "text-classification-ner",
+   "information-extraction-kg"
+  ],
+  "note": "Schema-based entity, class and structure extraction in one small model",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "stanford-futuredata/ColBERT",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "embeddings-rerankers"
+  ],
+  "note": "Late-interaction neural retrieval",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "ibm-granite/granite-tsfm",
+  "domains": [
+   "classical-ml"
+  ],
+  "subcategories": [
+   "time-series-forecasting"
+  ],
+  "note": "Tools and notebooks for Granite time-series foundation models",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "spotify/annoy",
+  "domains": [
+   "mlops-data"
+  ],
+  "subcategories": [
+   "vector-databases"
+  ],
+  "note": "Approximate nearest neighbours with memory-mapped indexes",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "nmslib/hnswlib",
+  "domains": [
+   "mlops-data"
+  ],
+  "subcategories": [
+   "vector-databases"
+  ],
+  "note": "Header-only C++ and Python library for HNSW search",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "sokrypton/ColabFold",
+  "domains": [
+   "graph-science-ml"
+  ],
+  "subcategories": [
+   "biology-health-ml"
+  ],
+  "note": "Fast protein folding with AlphaFold2 and MMseqs2 in notebooks",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "aqlaboratory/openfold-3",
+  "domains": [
+   "graph-science-ml"
+  ],
+  "subcategories": [
+   "biology-health-ml"
+  ],
+  "note": "Open, trainable reproduction of AlphaFold 3",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "chaidiscovery/chai-lab",
+  "domains": [
+   "graph-science-ml"
+  ],
+  "subcategories": [
+   "biology-health-ml"
+  ],
+  "note": "Chai-1 multimodal model for biomolecular structure prediction",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "RosettaCommons/RFdiffusion",
+  "domains": [
+   "graph-science-ml"
+  ],
+  "subcategories": [
+   "biology-health-ml"
+  ],
+  "note": "Diffusion model for protein backbone and binder design",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "dauparas/ProteinMPNN",
+  "domains": [
+   "graph-science-ml"
+  ],
+  "subcategories": [
+   "biology-health-ml",
+   "graph-neural-networks"
+  ],
+  "note": "Message-passing network that designs sequences for a protein backbone",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "evolutionaryscale/esm",
+  "domains": [
+   "graph-science-ml"
+  ],
+  "subcategories": [
+   "biology-health-ml"
+  ],
+  "note": "ESM3 and ESM C protein language models",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "ArcInstitute/evo2",
+  "domains": [
+   "graph-science-ml"
+  ],
+  "subcategories": [
+   "biology-health-ml"
+  ],
+  "note": "Genome language model for DNA modelling and design",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "isayevlab/aimnetcentral",
+  "domains": [
+   "graph-science-ml"
+  ],
+  "subcategories": [
+   "chemistry-materials-ml"
+  ],
+  "note": "AIMNet2 neural network potentials for molecules",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "MIC-DKFZ/nnUNet",
+  "domains": [
+   "computer-vision",
+   "graph-science-ml"
+  ],
+  "subcategories": [
+   "detection-segmentation",
+   "biology-health-ml"
+  ],
+  "note": "Self-configuring segmentation of biomedical images",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "MouseLand/cellpose",
+  "domains": [
+   "computer-vision",
+   "graph-science-ml"
+  ],
+  "subcategories": [
+   "detection-segmentation",
+   "biology-health-ml"
+  ],
+  "note": "Generalist model for cell and nucleus segmentation",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "PolymathicAI/the_well",
+  "domains": [
+   "datasets-data"
+  ],
+  "subcategories": [
+   "domain-datasets"
+  ],
+  "note": "15 TB collection of physics simulation data for machine learning",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "neuralgcm/neuralgcm",
+  "domains": [
+   "graph-science-ml"
+  ],
+  "subcategories": [
+   "weather-earth-ml",
+   "scientific-ml"
+  ],
+  "note": "Hybrid machine learning and physics atmospheric model",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "ecmwf/anemoi-core",
+  "domains": [
+   "graph-science-ml"
+  ],
+  "subcategories": [
+   "weather-earth-ml"
+  ],
+  "note": "Framework by ECMWF and partners for training weather models",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "leggedrobotics/rsl_rl",
+  "domains": [
+   "rl-robotics"
+  ],
+  "subcategories": [
+   "rl-algorithms"
+  ],
+  "note": "Fast GPU reinforcement learning algorithms for robotics",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "tonyzhaozh/act",
+  "domains": [
+   "rl-robotics"
+  ],
+  "subcategories": [
+   "robot-learning-vla"
+  ],
+  "note": "Action Chunking with Transformers for bimanual imitation learning",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "octo-models/octo",
+  "domains": [
+   "rl-robotics"
+  ],
+  "subcategories": [
+   "robot-learning-vla"
+  ],
+  "note": "Generalist robot policy trained on Open X-Embodiment",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "stepjam/RLBench",
+  "domains": [
+   "rl-robotics"
+  ],
+  "subcategories": [
+   "rl-environments-sims"
+  ],
+  "note": "Benchmark and learning environment with 100 robot tasks",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "moojink/openvla-oft",
+  "domains": [
+   "rl-robotics"
+  ],
+  "subcategories": [
+   "robot-learning-vla"
+  ],
+  "note": "Optimised fine-tuning recipe for OpenVLA",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "lightvector/KataGo",
+  "domains": [
+   "rl-robotics"
+  ],
+  "subcategories": [
+   "game-ai-multiagent"
+  ],
+  "note": "Strong open-source self-play Go engine",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "sierra-research/tau-bench",
+  "domains": [
+   "evaluation-safety"
+  ],
+  "subcategories": [
+   "benchmarks-evals"
+  ],
+  "note": "Benchmark for tool-using agents that talk to simulated users",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "decoderesearch/circuit-tracer",
+  "domains": [
+   "evaluation-safety"
+  ],
+  "subcategories": [
+   "interpretability-xai"
+  ],
+  "note": "Finds and visualises attribution graphs inside language models",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "bigcode-project/starcoder2",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "open-weight-llms",
+   "llm-finetuning-alignment"
+  ],
+  "note": "StarCoder2 family of code generation models",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "open-thoughts/open-thoughts",
+  "domains": [
+   "datasets-data"
+  ],
+  "subcategories": [
+   "instruction-preference-data",
+   "synthetic-data-generation"
+  ],
+  "note": "Open curation of reasoning datasets",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "simplescaling/s1",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "llm-finetuning-alignment"
+  ],
+  "note": "Simple test-time scaling from 1,000 reasoning examples",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "PrimeIntellect-ai/verifiers",
+  "domains": [
+   "rl-robotics"
+  ],
+  "subcategories": [
+   "rl-environments-sims"
+  ],
+  "note": "Library of modular environments for LLM reinforcement learning",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "NovaSky-AI/SkyThought",
+  "domains": [
+   "llm-foundation"
+  ],
+  "subcategories": [
+   "llm-finetuning-alignment"
+  ],
+  "note": "Recipes for training low-cost reasoning models",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "ageron/handson-ml3",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "courses-tutorials"
+  ],
+  "note": "Notebooks for the third edition of Hands-On Machine Learning",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "chiphuyen/aie-book",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "courses-tutorials"
+  ],
+  "note": "Resources for the book AI Engineering",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "harvardnlp/annotated-transformer",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "courses-tutorials"
+  ],
+  "note": "Line-by-line implementation of Attention Is All You Need",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "SakanaAI/AI-Scientist",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "agent-frameworks"
+  ],
+  "note": "Agent system that runs machine learning research end to end",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "SakanaAI/ShinkaEvolve",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "agent-frameworks"
+  ],
+  "note": "Sample-efficient program evolution with language models",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "virattt/ai-hedge-fund",
+  "domains": [
+   "agents-apps",
+   "classical-ml"
+  ],
+  "subcategories": [
+   "agent-frameworks",
+   "finance-quant"
+  ],
+  "note": "Educational multi-agent simulation of investment decisions",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "HKUDS/CLI-Anything",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "agent-skills-plugins",
+   "mcp-tool-use"
+  ],
+  "note": "Gives existing software a command-line interface agents can use",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "HKUDS/AI-Researcher",
+  "domains": [
+   "agents-apps"
+  ],
+  "subcategories": [
+   "agent-frameworks"
+  ],
+  "note": "Autonomous system from literature review to paper draft",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "meta-pytorch/OpenEnv",
+  "domains": [
+   "rl-robotics"
+  ],
+  "subcategories": [
+   "rl-environments-sims"
+  ],
+  "note": "Standard interface for isolated agentic RL environments",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "google-gemini/gemma-cookbook",
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "courses-tutorials"
+  ],
+  "note": "Guides and examples for the Gemma models",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "newton-physics/newton",
+  "domains": [
+   "rl-robotics"
+  ],
+  "subcategories": [
+   "rl-environments-sims"
+  ],
+  "note": "GPU-accelerated physics engine for robotics built on NVIDIA Warp",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "microsoft/foundry-local",
+  "domains": [
+   "inference-serving"
+  ],
+  "subcategories": [
+   "local-llm-runtimes",
+   "edge-mobile-ai"
+  ],
+  "note": "Runs models on your own device behind an OpenAI-compatible API",
+  "added": "2026-12-23"
+ },
+ {
+  "repo": "simonw/llm",
+  "domains": [
+   "llm-foundation",
+   "agents-apps"
+  ],
+  "subcategories": [
+   "llm-toolkits",
+   "prompting-structured-output"
+  ],
+  "note": "Command-line tool and Python library for working with many language models",
+  "added": "2026-12-23"
  }
 ]

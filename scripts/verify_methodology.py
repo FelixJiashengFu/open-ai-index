@@ -343,13 +343,16 @@ def main() -> int:
     )
 
     # 20. 100% seed recall & flagship benchmark verification
-    all_seed_hits = sum(1 for s in seeds if s["repo"].lower() in seen_names)
+    # A seed added after the last sync has not been crawled yet, so it cannot count as missing
+    synced_on = str(meta.get("generated_at") or "")[:10]
+    due_seeds = [s for s in seeds if not s.get("added") or str(s["added"]) <= synced_on]
+    all_seed_hits = sum(1 for s in due_seeds if s["repo"].lower() in seen_names)
     bench_missing = [b for b in BENCHMARK_TOOLS if b.lower() not in seen_names]
     check(
         20,
         f">=95% seed recall & {len(BENCHMARK_TOOLS)} flagship benchmarks",
-        all_seed_hits >= 0.95 * len(seeds) and len(bench_missing) == 0,
-        f"seeds={all_seed_hits}/{len(seeds)}, benchmarks={len(BENCHMARK_TOOLS)-len(bench_missing)}/{len(BENCHMARK_TOOLS)}, missing={bench_missing}",
+        all_seed_hits >= 0.95 * len(due_seeds) and len(bench_missing) == 0,
+        f"seeds={all_seed_hits}/{len(due_seeds)} (+{len(seeds) - len(due_seeds)} awaiting the next sync), benchmarks={len(BENCHMARK_TOOLS)-len(bench_missing)}/{len(BENCHMARK_TOOLS)}, missing={bench_missing}",
     )
 
     print(f"\nSUMMARY: {passed}/20 passed, {failed} failed.")

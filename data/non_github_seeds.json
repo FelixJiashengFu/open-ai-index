@@ -475,9 +475,11 @@
   "install_cmd": "hf download openai/gsm8k --repo-type dataset",
   "is_peer_reviewed": false,
   "domains": [
+   "datasets-data",
    "evaluation-safety"
   ],
   "subcategories": [
+   "benchmark-datasets",
    "benchmarks-evals"
   ]
  },
@@ -506,9 +508,11 @@
   "install_cmd": "hf download cais/mmlu --repo-type dataset",
   "is_peer_reviewed": false,
   "domains": [
+   "datasets-data",
    "evaluation-safety"
   ],
   "subcategories": [
+   "benchmark-datasets",
    "benchmarks-evals"
   ]
  },
@@ -909,6 +913,151 @@
   ],
   "subcategories": [
    "machine-translation"
+  ]
+ },
+ {
+  "id": "hf-datasets:nyu-mll/glue",
+  "full_name": "hf-datasets:nyu-mll/glue",
+  "platform": "hf-datasets",
+  "source": "hfdatasets",
+  "url": "https://huggingface.co/datasets/nyu-mll/glue",
+  "github_url": "",
+  "description": "GLUE collection of nine sentence understanding tasks",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "",
+  "license": "",
+  "topics": [
+   "dataset"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "hf download nyu-mll/glue --repo-type dataset",
+  "is_peer_reviewed": false,
+  "domains": [
+   "datasets-data"
+  ],
+  "subcategories": [
+   "nlp-task-datasets"
+  ]
+ },
+ {
+  "id": "hf-datasets:rajpurkar/squad",
+  "full_name": "hf-datasets:rajpurkar/squad",
+  "platform": "hf-datasets",
+  "source": "hfdatasets",
+  "url": "https://huggingface.co/datasets/rajpurkar/squad",
+  "github_url": "",
+  "description": "SQuAD reading comprehension questions on Wikipedia articles",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "",
+  "license": "",
+  "topics": [
+   "dataset"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "hf download rajpurkar/squad --repo-type dataset",
+  "is_peer_reviewed": false,
+  "domains": [
+   "datasets-data"
+  ],
+  "subcategories": [
+   "nlp-task-datasets"
+  ]
+ },
+ {
+  "id": "hf-datasets:salesforce/xlam-function-calling-60k",
+  "full_name": "hf-datasets:Salesforce/xlam-function-calling-60k",
+  "platform": "hf-datasets",
+  "source": "hfdatasets",
+  "url": "https://huggingface.co/datasets/Salesforce/xlam-function-calling-60k",
+  "github_url": "",
+  "description": "60,000 verified function-calling examples for training tool use",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "",
+  "license": "",
+  "topics": [
+   "dataset"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "hf download Salesforce/xlam-function-calling-60k --repo-type dataset",
+  "is_peer_reviewed": false,
+  "domains": [
+   "datasets-data"
+  ],
+  "subcategories": [
+   "robotics-agent-data"
+  ]
+ },
+ {
+  "id": "hf-datasets:agibot-world/agibotworld-alpha",
+  "full_name": "hf-datasets:agibot-world/AgiBotWorld-Alpha",
+  "platform": "hf-datasets",
+  "source": "hfdatasets",
+  "url": "https://huggingface.co/datasets/agibot-world/AgiBotWorld-Alpha",
+  "github_url": "",
+  "description": "Large real-robot manipulation dataset from AgiBot",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "",
+  "license": "",
+  "topics": [
+   "dataset"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "hf download agibot-world/AgiBotWorld-Alpha --repo-type dataset",
+  "is_peer_reviewed": false,
+  "domains": [
+   "datasets-data"
+  ],
+  "subcategories": [
+   "robotics-agent-data"
+  ]
+ },
+ {
+  "id": "hf-datasets:qiaojin/pubmedqa",
+  "full_name": "hf-datasets:qiaojin/PubMedQA",
+  "platform": "hf-datasets",
+  "source": "hfdatasets",
+  "url": "https://huggingface.co/datasets/qiaojin/PubMedQA",
+  "github_url": "",
+  "description": "Biomedical research question answering from PubMed abstracts",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "",
+  "license": "",
+  "topics": [
+   "dataset"
+  ],
+  "homepage": "",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "hf download qiaojin/PubMedQA --repo-type dataset",
+  "is_peer_reviewed": false,
+  "domains": [
+   "datasets-data"
+  ],
+  "subcategories": [
+   "domain-datasets"
   ]
  }
 ]

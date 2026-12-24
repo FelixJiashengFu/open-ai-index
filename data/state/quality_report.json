@@ -1,114 +1,172 @@
 {
-  "generated_at": "2026-12-21T13:10:53Z",
-  "mode": "weekly",
+  "generated_at": "2026-12-24T00:28:20Z",
+  "mode": "refresh",
   "reclassified": false,
-  "total_repos": 81036,
-  "github_count": 50401,
-  "non_github_count": 30635,
-  "github_before_reclassify": 64822,
+  "total_repos": 79202,
+  "github_count": 48653,
+  "non_github_count": 30549,
+  "github_before_reclassify": 50401,
   "github_purged_count": 0,
-  "carried_over_non_github": 18768,
+  "carried_over_non_github": 30635,
   "carried_over_purged": 0,
-  "filtered_out_count": 15188,
+  "filtered_out_count": 1815,
   "top_reject_reasons": {
-    "catalog_budget": 14421,
-    "insufficient_evidence": 548,
-    "non_github_no_ai_evidence": 198,
-    "empty_record": 4,
-    "spam:nsfw": 3,
-    "spam:jailbreak prompts": 2,
-    "spam:pump.fun": 2,
-    "trap:typescript transformer": 2,
-    "spam:account generator": 1,
-    "spam:ai humanizer": 1,
-    "spam:aimbot": 1,
-    "spam:jailbreak prompt": 1,
-    "spam:like bot": 1,
-    "spam:memecoin": 1,
-    "spam:reverse engineered api": 1,
-    "trap:vector drawing": 1
+    "star_farm": 1748,
+    "package_placeholders": 36,
+    "package_mirrors": 31
+  },
+  "star_farms": [
+    {
+      "marker": "ai-api-gateway",
+      "repos": 1183,
+      "owners": 776,
+      "stars_p25": 59.0,
+      "stars_p75": 75.0,
+      "samples": [
+        "a-kiecshv/gemini-nano-banana-2-1-api-id",
+        "a04qbov86mrd/wan-2-7-videoedit-api-ja",
+        "a04qbov86mrd/wan-2-7-videoedit-prompts-ja"
+      ]
+    },
+    {
+      "marker": "biometrics",
+      "repos": 344,
+      "owners": 244,
+      "stars_p25": 68.0,
+      "stars_p75": 69.0,
+      "samples": [
+        "03AlAmine/active-liveness-challenge-demo",
+        "03AlAmine/kyc-risk-scoring-rules-engine",
+        "03AlAmine/nextjs-library-guide"
+      ]
+    },
+    {
+      "marker": "gemeni",
+      "repos": 148,
+      "owners": 96,
+      "stars_p25": 125.0,
+      "stars_p75": 138.0,
+      "samples": [
+        "Abdoandqsnk/ai-manus",
+        "Abdul-Rehman7826/ai-manus",
+        "AcgBoss/ai--manus"
+      ]
+    },
+    {
+      "marker": "openai-compatible",
+      "repos": 37,
+      "owners": 28,
+      "stars_p25": 72.0,
+      "stars_p75": 91.0,
+      "samples": [
+        "apimart-22w/claude-opus-5-api",
+        "apimart-22w/gpt-5.5-api",
+        "bx0idu7sqebwpgu8/grokimagine2.0-grok-imagine-2.0-prompts"
+      ]
+    },
+    {
+      "marker": "apimart",
+      "repos": 36,
+      "owners": 4,
+      "stars_p25": 64.0,
+      "stars_p75": 108.5,
+      "samples": [
+        "apimart-API-Gateway/grok-imagine-api",
+        "apimart-awesome-ai-api-proxy/nano-banana-pro-prompts",
+        "apimartyrdf8/nano-banana-2.1-prompts"
+      ]
+    }
+  ],
+  "package_metrics": {
+    "kept": 1738,
+    "zeroed": 2216,
+    "folded": 19,
+    "placeholders": 36,
+    "mirrors": 31,
+    "foreign_installs": 461,
+    "official_installs": 182
   },
   "top_dropped_github_samples": [],
   "hygiene": {
-    "unspecified_license_count": 19922,
-    "unspecified_license_pct": 24.58,
-    "other_language_count": 12665,
-    "other_language_pct": 15.63,
+    "unspecified_license_count": 18662,
+    "unspecified_license_pct": 23.56,
+    "other_language_count": 12422,
+    "other_language_pct": 15.68,
     "malformed_homepage_count": 0,
     "case_duplicate_licenses": 0,
     "case_duplicate_languages": 0,
-    "unique_full_names": 81036
+    "unique_full_names": 79202
   },
   "platforms": {
-    "github": 50401,
+    "github": 48653,
     "huggingface": 14141,
     "hf-datasets": 5986,
     "hf-spaces": 2139,
     "model-hubs": 1096,
-    "pypi": 2593,
-    "packages": 2630,
+    "pypi": 2555,
+    "packages": 2582,
     "gitlab": 1256,
     "zenodo": 789,
     "academic-web": 5
   },
   "domains": {
-    "llm-foundation": 20714,
-    "inference-serving": 14277,
-    "agents-apps": 24187,
-    "dl-frameworks": 9465,
-    "classical-ml": 5016,
-    "computer-vision": 9363,
-    "generative-media": 8378,
-    "speech-audio": 4752,
-    "nlp": 5308,
-    "rl-robotics": 3459,
-    "mlops-data": 3133,
-    "evaluation-safety": 4127,
-    "datasets-data": 6922,
-    "graph-science-ml": 2858,
-    "general-education": 14710
+    "llm-foundation": 13726,
+    "inference-serving": 6996,
+    "agents-apps": 21618,
+    "dl-frameworks": 3244,
+    "classical-ml": 4665,
+    "computer-vision": 8364,
+    "generative-media": 7878,
+    "speech-audio": 4720,
+    "nlp": 5197,
+    "rl-robotics": 3491,
+    "mlops-data": 3029,
+    "evaluation-safety": 4395,
+    "datasets-data": 7074,
+    "graph-science-ml": 2846,
+    "general-education": 9136
   },
   "thinnest_subcategories": [
     {
       "id": "feature-stores-versioning",
-      "count": 130
-    },
-    {
-      "id": "scientific-ml",
-      "count": 249
-    },
-    {
-      "id": "distributed-training",
-      "count": 275
+      "count": 122
     },
     {
       "id": "data-collection-tools",
-      "count": 303
+      "count": 239
     },
     {
-      "id": "instruction-preference-data",
-      "count": 321
+      "id": "scientific-ml",
+      "count": 246
     },
     {
-      "id": "synthetic-data-generation",
-      "count": 321
-    },
-    {
-      "id": "data-labeling",
-      "count": 330
-    },
-    {
-      "id": "anomaly-detection",
-      "count": 352
+      "id": "distributed-training",
+      "count": 253
     },
     {
       "id": "experiment-tracking",
-      "count": 364
+      "count": 253
+    },
+    {
+      "id": "weather-earth-ml",
+      "count": 294
+    },
+    {
+      "id": "adversarial-robustness",
+      "count": 299
+    },
+    {
+      "id": "data-labeling",
+      "count": 321
+    },
+    {
+      "id": "anomaly-detection",
+      "count": 331
     },
     {
       "id": "game-ai-multiagent",
-      "count": 369
+      "count": 354
     }
   ],
-  "repos_json_bytes": 30405021
+  "repos_json_bytes": 29423138
 }

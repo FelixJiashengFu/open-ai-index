@@ -1,0 +1,690 @@
+{
+ "huggingface/transformers": {
+  "cmd": "pip install transformers"
+ },
+ "huggingface/diffusers": {
+  "cmd": "pip install diffusers"
+ },
+ "huggingface/peft": {
+  "cmd": "pip install peft"
+ },
+ "huggingface/trl": {
+  "cmd": "pip install trl"
+ },
+ "huggingface/accelerate": {
+  "cmd": "pip install accelerate"
+ },
+ "huggingface/datasets": {
+  "cmd": "pip install datasets"
+ },
+ "safetensors/safetensors": {
+  "cmd": "pip install safetensors",
+  "aliases": [
+   "huggingface/safetensors"
+  ]
+ },
+ "huggingface/lerobot": {
+  "cmd": "pip install lerobot"
+ },
+ "huggingface/evaluate": {
+  "cmd": "pip install evaluate"
+ },
+ "huggingface/lighteval": {
+  "cmd": "pip install lighteval"
+ },
+ "huggingface/optimum": {
+  "cmd": "pip install optimum"
+ },
+ "huggingface/huggingface_hub": {
+  "cmd": "pip install huggingface_hub"
+ },
+ "huggingface/sentence-transformers": {
+  "cmd": "pip install sentence-transformers",
+  "aliases": [
+   "UKPLab/sentence-transformers"
+  ]
+ },
+ "huggingface/pytorch-image-models": {
+  "cmd": "pip install timm"
+ },
+ "huggingface/datatrove": {
+  "cmd": "pip install datatrove"
+ },
+ "huggingface/transformers.js": {
+  "cmd": "npm install @huggingface/transformers"
+ },
+ "pytorch/pytorch": {
+  "cmd": "pip install torch"
+ },
+ "pytorch/vision": {
+  "cmd": "pip install torchvision"
+ },
+ "pytorch/audio": {
+  "cmd": "pip install torchaudio"
+ },
+ "pytorch/ao": {
+  "cmd": "pip install torchao"
+ },
+ "tensorflow/tensorflow": {
+  "cmd": "pip install tensorflow"
+ },
+ "keras-team/keras": {
+  "cmd": "pip install keras"
+ },
+ "jax-ml/jax": {
+  "cmd": "pip install jax",
+  "aliases": [
+   "google/jax"
+  ]
+ },
+ "google/flax": {
+  "cmd": "pip install flax"
+ },
+ "google-deepmind/optax": {
+  "cmd": "pip install optax",
+  "aliases": [
+   "deepmind/optax"
+  ]
+ },
+ "Lightning-AI/pytorch-lightning": {
+  "cmd": "pip install lightning"
+ },
+ "Lightning-AI/litgpt": {
+  "cmd": "pip install litgpt"
+ },
+ "vllm-project/vllm": {
+  "cmd": "pip install vllm"
+ },
+ "vllm-project/llm-compressor": {
+  "cmd": "pip install llmcompressor"
+ },
+ "sgl-project/sglang": {
+  "cmd": "pip install sglang"
+ },
+ "LMCache/LMCache": {
+  "cmd": "pip install lmcache"
+ },
+ "BerriAI/litellm": {
+  "cmd": "pip install litellm"
+ },
+ "ollama/ollama-python": {
+  "cmd": "pip install ollama"
+ },
+ "ml-explore/mlx": {
+  "cmd": "pip install mlx"
+ },
+ "ml-explore/mlx-lm": {
+  "cmd": "pip install mlx-lm",
+  "aliases": [
+   "ml-explore/mlx-examples"
+  ]
+ },
+ "Neywa-Labs/mlx-vlm": {
+  "cmd": "pip install mlx-vlm",
+  "aliases": [
+   "Blaizzy/mlx-vlm"
+  ]
+ },
+ "abetlen/llama-cpp-python": {
+  "cmd": "pip install llama-cpp-python"
+ },
+ "microsoft/onnxruntime": {
+  "cmd": "pip install onnxruntime"
+ },
+ "openvinotoolkit/openvino": {
+  "cmd": "pip install openvino"
+ },
+ "bitsandbytes-foundation/bitsandbytes": {
+  "cmd": "pip install bitsandbytes",
+  "aliases": [
+   "TimDettmers/bitsandbytes"
+  ]
+ },
+ "deepspeedai/DeepSpeed": {
+  "cmd": "pip install deepspeed",
+  "aliases": [
+   "microsoft/DeepSpeed"
+  ]
+ },
+ "unslothai/unsloth": {
+  "cmd": "pip install unsloth"
+ },
+ "axolotl-ai-cloud/axolotl": {
+  "cmd": "pip install axolotl"
+ },
+ "hiyouga/LlamaFactory": {
+  "cmd": "pip install llamafactory",
+  "aliases": [
+   "hiyouga/LLaMA-Factory"
+  ]
+ },
+ "verl-project/verl": {
+  "cmd": "pip install verl",
+  "aliases": [
+   "volcengine/verl"
+  ]
+ },
+ "modelscope/ms-swift": {
+  "cmd": "pip install ms-swift"
+ },
+ "arcee-ai/mergekit": {
+  "cmd": "pip install mergekit",
+  "aliases": [
+   "cg123/mergekit"
+  ]
+ },
+ "langchain-ai/langchain": {
+  "cmd": "pip install langchain"
+ },
+ "langchain-ai/langgraph": {
+  "cmd": "pip install langgraph"
+ },
+ "run-llama/llama_index": {
+  "cmd": "pip install llama-index"
+ },
+ "deepset-ai/haystack": {
+  "cmd": "pip install haystack-ai"
+ },
+ "stanfordnlp/dspy": {
+  "cmd": "pip install dspy"
+ },
+ "crewAIInc/crewAI": {
+  "cmd": "pip install crewai"
+ },
+ "pydantic/pydantic-ai": {
+  "cmd": "pip install pydantic-ai"
+ },
+ "openai/openai-agents-python": {
+  "cmd": "pip install openai-agents"
+ },
+ "openai/openai-python": {
+  "cmd": "pip install openai"
+ },
+ "openai/tiktoken": {
+  "cmd": "pip install tiktoken"
+ },
+ "openai/whisper": {
+  "cmd": "pip install openai-whisper"
+ },
+ "openai/codex": {
+  "cmd": "npm install @openai/codex"
+ },
+ "anthropics/claude-code": {
+  "cmd": "npm install @anthropic-ai/claude-code"
+ },
+ "anthropics/claude-agent-sdk-python": {
+  "cmd": "pip install claude-agent-sdk"
+ },
+ "google-gemini/gemini-cli": {
+  "cmd": "npm install @google/gemini-cli"
+ },
+ "google/adk-python": {
+  "cmd": "pip install google-adk"
+ },
+ "microsoft/semantic-kernel": {
+  "cmd": "pip install semantic-kernel"
+ },
+ "microsoft/markitdown": {
+  "cmd": "pip install markitdown"
+ },
+ "microsoft/graphrag": {
+  "cmd": "pip install graphrag"
+ },
+ "guidance-ai/guidance": {
+  "cmd": "pip install guidance",
+  "aliases": [
+   "microsoft/guidance"
+  ]
+ },
+ "dottxt-ai/outlines": {
+  "cmd": "pip install outlines"
+ },
+ "567-labs/instructor": {
+  "cmd": "pip install instructor",
+  "aliases": [
+   "instructor-ai/instructor",
+   "jxnl/instructor"
+  ]
+ },
+ "agno-agi/agno": {
+  "cmd": "pip install agno"
+ },
+ "browser-use/browser-use": {
+  "cmd": "pip install browser-use"
+ },
+ "PrefectHQ/fastmcp": {
+  "cmd": "pip install fastmcp",
+  "aliases": [
+   "jlowin/fastmcp"
+  ]
+ },
+ "modelcontextprotocol/python-sdk": {
+  "cmd": "pip install mcp"
+ },
+ "modelcontextprotocol/typescript-sdk": {
+  "cmd": "npm install @modelcontextprotocol/sdk"
+ },
+ "vercel/ai": {
+  "cmd": "npm install ai"
+ },
+ "mastra-ai/mastra": {
+  "cmd": "npm install @mastra/core"
+ },
+ "n8n-io/n8n": {
+  "cmd": "npm install n8n"
+ },
+ "langflow-ai/langflow": {
+  "cmd": "pip install langflow"
+ },
+ "OpenHands/OpenHands": {
+  "cmd": "pip install openhands-ai",
+  "aliases": [
+   "All-Hands-AI/OpenHands"
+  ]
+ },
+ "Aider-AI/aider": {
+  "cmd": "pip install aider-chat",
+  "aliases": [
+   "paul-gauthier/aider"
+  ]
+ },
+ "HKUDS/LightRAG": {
+  "cmd": "pip install lightrag-hku"
+ },
+ "docling-project/docling": {
+  "cmd": "pip install docling",
+  "aliases": [
+   "DS4SD/docling"
+  ]
+ },
+ "opendatalab/MinerU": {
+  "cmd": "pip install mineru"
+ },
+ "datalab-to/marker": {
+  "cmd": "pip install marker-pdf",
+  "aliases": [
+   "VikParuchuri/marker"
+  ]
+ },
+ "Unstructured-IO/unstructured": {
+  "cmd": "pip install unstructured"
+ },
+ "unclecode/crawl4ai": {
+  "cmd": "pip install crawl4ai"
+ },
+ "firecrawl/firecrawl": {
+  "cmd": "pip install firecrawl-py",
+  "aliases": [
+   "mendableai/firecrawl"
+  ]
+ },
+ "chroma-core/chroma": {
+  "cmd": "pip install chromadb"
+ },
+ "qdrant/qdrant-client": {
+  "cmd": "pip install qdrant-client"
+ },
+ "lancedb/lancedb": {
+  "cmd": "pip install lancedb"
+ },
+ "milvus-io/pymilvus": {
+  "cmd": "pip install pymilvus"
+ },
+ "spotify/annoy": {
+  "cmd": "pip install annoy"
+ },
+ "FlagOpen/FlagEmbedding": {
+  "cmd": "pip install FlagEmbedding"
+ },
+ "ultralytics/ultralytics": {
+  "cmd": "pip install ultralytics"
+ },
+ "roboflow/supervision": {
+  "cmd": "pip install supervision"
+ },
+ "roboflow/rf-detr": {
+  "cmd": "pip install rfdetr"
+ },
+ "open-mmlab/mmdetection": {
+  "cmd": "pip install mmdet"
+ },
+ "open-mmlab/mmcv": {
+  "cmd": "pip install mmcv"
+ },
+ "opencv/opencv": {
+  "cmd": "pip install opencv-python",
+  "aliases": [
+   "opencv/opencv-python"
+  ]
+ },
+ "voxel51/fiftyone": {
+  "cmd": "pip install fiftyone"
+ },
+ "kornia/kornia": {
+  "cmd": "pip install kornia",
+  "aliases": [
+   "kornia/kornia"
+  ]
+ },
+ "PaddlePaddle/PaddleOCR": {
+  "cmd": "pip install paddleocr"
+ },
+ "JaidedAI/EasyOCR": {
+  "cmd": "pip install easyocr"
+ },
+ "mindee/doctr": {
+  "cmd": "pip install python-doctr"
+ },
+ "mlfoundations/open_clip": {
+  "cmd": "pip install open_clip_torch"
+ },
+ "SYSTRAN/faster-whisper": {
+  "cmd": "pip install faster-whisper",
+  "aliases": [
+   "guillaumekln/faster-whisper"
+  ]
+ },
+ "m-bain/whisperX": {
+  "cmd": "pip install whisperx"
+ },
+ "hexgrad/kokoro": {
+  "cmd": "pip install kokoro"
+ },
+ "modelscope/FunASR": {
+  "cmd": "pip install funasr",
+  "aliases": [
+   "alibaba-damo-academy/FunASR"
+  ]
+ },
+ "coqui-ai/TTS": {
+  "cmd": "pip install TTS"
+ },
+ "pipecat-ai/pipecat": {
+  "cmd": "pip install pipecat-ai"
+ },
+ "livekit/agents": {
+  "cmd": "pip install livekit-agents"
+ },
+ "explosion/spaCy": {
+  "cmd": "pip install spacy"
+ },
+ "nltk/nltk": {
+  "cmd": "pip install nltk"
+ },
+ "flairNLP/flair": {
+  "cmd": "pip install flair"
+ },
+ "piskvorky/gensim": {
+  "cmd": "pip install gensim",
+  "aliases": [
+   "RaRe-Technologies/gensim"
+  ]
+ },
+ "MaartenGr/BERTopic": {
+  "cmd": "pip install bertopic"
+ },
+ "scikit-learn/scikit-learn": {
+  "cmd": "pip install scikit-learn"
+ },
+ "dmlc/xgboost": {
+  "cmd": "pip install xgboost"
+ },
+ "lightgbm-org/LightGBM": {
+  "cmd": "pip install lightgbm",
+  "aliases": [
+   "microsoft/LightGBM"
+  ]
+ },
+ "catboost/catboost": {
+  "cmd": "pip install catboost"
+ },
+ "autogluon/autogluon": {
+  "cmd": "pip install autogluon",
+  "aliases": [
+   "awslabs/autogluon"
+  ]
+ },
+ "PriorLabs/TabPFN": {
+  "cmd": "pip install tabpfn"
+ },
+ "optuna/optuna": {
+  "cmd": "pip install optuna"
+ },
+ "shap/shap": {
+  "cmd": "pip install shap",
+  "aliases": [
+   "slundberg/shap"
+  ]
+ },
+ "Nixtla/statsforecast": {
+  "cmd": "pip install statsforecast"
+ },
+ "Nixtla/neuralforecast": {
+  "cmd": "pip install neuralforecast"
+ },
+ "amazon-science/chronos-forecasting": {
+  "cmd": "pip install chronos-forecasting"
+ },
+ "meta/prophet": {
+  "cmd": "pip install prophet",
+  "aliases": [
+   "facebook/prophet"
+  ]
+ },
+ "unit8co/darts": {
+  "cmd": "pip install darts"
+ },
+ "pyg-team/pytorch_geometric": {
+  "cmd": "pip install torch_geometric"
+ },
+ "dmlc/dgl": {
+  "cmd": "pip install dgl"
+ },
+ "deepchem/deepchem": {
+  "cmd": "pip install deepchem"
+ },
+ "ACEsuit/mace": {
+  "cmd": "pip install mace-torch"
+ },
+ "facebookresearch/fairchem": {
+  "cmd": "pip install fairchem-core",
+  "aliases": [
+   "FAIR-Chem/fairchem"
+  ]
+ },
+ "CederGroupHub/chgnet": {
+  "cmd": "pip install chgnet"
+ },
+ "mir-group/nequip": {
+  "cmd": "pip install nequip"
+ },
+ "chemprop/chemprop": {
+  "cmd": "pip install chemprop"
+ },
+ "deepmodeling/deepmd-kit": {
+  "cmd": "pip install deepmd-kit"
+ },
+ "orbital-materials/orb-models": {
+  "cmd": "pip install orb-models"
+ },
+ "lululxvi/deepxde": {
+  "cmd": "pip install deepxde"
+ },
+ "Farama-Foundation/Gymnasium": {
+  "cmd": "pip install gymnasium"
+ },
+ "Farama-Foundation/PettingZoo": {
+  "cmd": "pip install pettingzoo"
+ },
+ "DLR-RM/stable-baselines3": {
+  "cmd": "pip install stable-baselines3"
+ },
+ "google-deepmind/mujoco": {
+  "cmd": "pip install mujoco",
+  "aliases": [
+   "deepmind/mujoco"
+  ]
+ },
+ "ray-project/ray": {
+  "cmd": "pip install ray"
+ },
+ "mlflow/mlflow": {
+  "cmd": "pip install mlflow"
+ },
+ "wandb/wandb": {
+  "cmd": "pip install wandb",
+  "aliases": [
+   "wandb/client"
+  ]
+ },
+ "bentoml/BentoML": {
+  "cmd": "pip install bentoml"
+ },
+ "gradio-app/gradio": {
+  "cmd": "pip install gradio"
+ },
+ "streamlit/streamlit": {
+  "cmd": "pip install streamlit"
+ },
+ "langfuse/langfuse": {
+  "cmd": "pip install langfuse",
+  "aliases": [
+   "langfuse/langfuse-python"
+  ]
+ },
+ "Arize-ai/phoenix": {
+  "cmd": "pip install arize-phoenix"
+ },
+ "comet-ml/opik": {
+  "cmd": "pip install opik"
+ },
+ "EleutherAI/lm-evaluation-harness": {
+  "cmd": "pip install lm-eval"
+ },
+ "open-compass/opencompass": {
+  "cmd": "pip install opencompass",
+  "aliases": [
+   "InternLM/opencompass"
+  ]
+ },
+ "promptfoo/promptfoo": {
+  "cmd": "npm install promptfoo"
+ },
+ "confident-ai/deepeval": {
+  "cmd": "pip install deepeval"
+ },
+ "vibrantlabsai/ragas": {
+  "cmd": "pip install ragas",
+  "aliases": [
+   "explodinggradients/ragas"
+  ]
+ },
+ "UKGovernmentBEIS/inspect_ai": {
+  "cmd": "pip install inspect-ai"
+ },
+ "NVIDIA/garak": {
+  "cmd": "pip install garak",
+  "aliases": [
+   "leondz/garak"
+  ]
+ },
+ "NVIDIA-NeMo/Guardrails": {
+  "cmd": "pip install nemoguardrails",
+  "aliases": [
+   "NVIDIA/NeMo-Guardrails"
+  ]
+ },
+ "decoderesearch/SAELens": {
+  "cmd": "pip install sae-lens",
+  "aliases": [
+   "jbloomAus/SAELens"
+  ]
+ },
+ "meta-pytorch/captum": {
+  "cmd": "pip install captum",
+  "aliases": [
+   "pytorch/captum"
+  ]
+ },
+ "apache/airflow": {
+  "cmd": "pip install apache-airflow"
+ },
+ "HumanSignal/label-studio": {
+  "cmd": "pip install label-studio",
+  "aliases": [
+   "heartexlabs/label-studio"
+  ]
+ },
+ "cleanlab/cleanlab": {
+  "cmd": "pip install cleanlab"
+ },
+ "yamadashy/repomix": {
+  "cmd": "npm install repomix"
+ },
+ "upstash/context7": {
+  "cmd": "npm install @upstash/context7-mcp"
+ },
+ "invoke-ai/InvokeAI": {
+  "cmd": "pip install invokeai"
+ },
+ "rerun-io/rerun": {
+  "cmd": "pip install rerun-sdk"
+ },
+ "danielgatis/rembg": {
+  "cmd": "pip install rembg"
+ },
+ "swivid/F5-TTS": {
+  "cmd": "pip install f5-tts"
+ },
+ "facebookresearch/audiocraft": {
+  "cmd": "pip install audiocraft"
+ },
+ "simonw/llm": {
+  "cmd": "pip install llm"
+ },
+ "stanford-oval/storm": {
+  "cmd": "pip install knowledge-storm"
+ },
+ "ComposioHQ/composio": {
+  "cmd": "pip install composio"
+ },
+ "Netflix/metaflow": {
+  "cmd": "pip install metaflow"
+ },
+ "treeverse/dvc": {
+  "cmd": "pip install dvc",
+  "aliases": [
+   "iterative/dvc"
+  ]
+ },
+ "zenml-io/zenml": {
+  "cmd": "pip install zenml"
+ },
+ "skypilot-org/skypilot": {
+  "cmd": "pip install skypilot"
+ },
+ "online-ml/river": {
+  "cmd": "pip install river"
+ },
+ "yzhao062/pyod": {
+  "cmd": "pip install pyod"
+ },
+ "pymc-devs/pymc": {
+  "cmd": "pip install pymc"
+ },
+ "py-why/dowhy": {
+  "cmd": "pip install dowhy",
+  "aliases": [
+   "microsoft/dowhy"
+  ]
+ },
+ "interpretml/interpret": {
+  "cmd": "pip install interpret",
+  "aliases": [
+   "microsoft/interpret"
+  ]
+ },
+ "Project-MONAI/MONAI": {
+  "cmd": "pip install monai"
+ }
+}

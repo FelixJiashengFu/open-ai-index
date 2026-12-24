@@ -68,6 +68,10 @@ def key_id(raw: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", raw.lower()).strip("_")
 
 
+def _load_json(path: Path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def compute_doc_stats() -> dict[str, str]:
     """Return every placeholder value as a ready-to-print string."""
     meta = json.loads((PUBLIC_DATA / "meta.json").read_text(encoding="utf-8"))
@@ -111,6 +115,10 @@ def compute_doc_stats() -> dict[str, str]:
         "orgs_n": str(len(sources_cfg.get("ai_orgs", []))),
         "awesome_n": str(len(sources_cfg.get("awesome_lists", []))),
         "readme_n": str(len(sources_cfg.get("readme_queries", []))),
+        "guides_n": str(len(_load_json(ROOT / "src" / "data" / "guides.json")["guides"])),
+        "mcp_tools_n": str(len(re.findall(r"^    name: '", (ROOT / "mcp" / "tools.mjs").read_text(encoding="utf-8"), re.M))),
+        "installs_n": str(len(_load_json(ROOT / "data" / "official_installs.json"))),
+        "farm_repos_n": fmt_int(len(_load_json(ROOT / "data" / "state" / "star_farms.json")["repos"])),
         "weekly_new": fmt_int(int(meta.get("weekly_new_count", 0))),
         "weekly_rising": fmt_int(int(meta.get("weekly_rising_count", 0))),
     }

@@ -9,4 +9,6 @@ Describe the catalog entries, crawler improvements, UI enhancements, or document
 - [ ] `python3 scripts/verify_methodology.py` passes
 - [ ] `python3 scripts/gen_visuals.py` produces deterministic valid SVGs
 - [ ] `node scripts/check_math.mjs README.md README.zh-CN.md docs/METHODOLOGY_AND_ARCHITECTURE.md docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md` passes
+- [ ] `python3 scripts/render_docs.py --check` passes
 - [ ] `npm run build` and `node scripts/verify_frontend.mjs` pass
+- [ ] `node scripts/verify_mcp.mjs` passes

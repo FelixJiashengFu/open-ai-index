@@ -84,6 +84,22 @@ S_{\mathrm{rel}}(r) ={}& 35\,\mathbf{1}_{\mathrm{AI\ org}} + 15\,\mathbf{1}_{\ma
 
 `FORBIDDEN_TRAPS` 中的每个仓库都必须不在目录中，包括 `torvalds/linux`、`facebook/react`、`microsoft/vscode`、`electron/electron`、`sindresorhus/awesome`、`home-assistant/core`、`spf13/cobra` 与 `kubernetes/kubernetes`。单元测试（[`test_taxonomy.py`](../scripts/tests/test_taxonomy.py)）与目录门禁（[`verify_catalog.py`](../scripts/verify_catalog.py)，以及 [`verify_methodology.py`](../scripts/verify_methodology.py) 第 14 项）共同保证这一点。
 
+### 2.1 刷星农场（[`star_farms.py`](../scripts/star_farms.py)）
+
+星标门槛挡得住空仓库，却挡不住这种做法：同一份产品页面上传到几百个账号，每一份的星数都几乎相同。关键词名单只能防住上一次活动，因此检测器寻找这类活动必然留下的形状：
+
+1. 共享同一描述模板（忽略数字与价格后的前 48 个字母），或共享至少六个常见话题且话题集合完全相同的仓库，归为一簇 $`C`$。
+2. 一个簇若规模大、账号分散，星数又整齐得不合常理，就判为农场：
+
+```math
+\lvert C \rvert \ge 12, \qquad \lvert \mathrm{owners}(C) \rvert \ge 8, \qquad \frac{q_{0.75}(s_C)}{\max\bigl(1,\, q_{0.25}(s_C)\bigr)} \le 1.6 .
+```
+
+3. 某个话题若有至少 75% 的使用来自农场仓库，就成为该活动的标记。同一时期带有两个标记的仓库并入该农场，拥有十个以上带标记仓库的账号也一并并入，反复执行直到不再增加。
+
+自然形成的相似仓库不会误伤：同一宿主应用的插件也共享话题、集中出现，但星数跨越几个数量级。人工种子、可信 AI 组织，以及比活动早 60 天以上创建的仓库都豁免，所以厂商早年的正牌 SDK 不会被自家营销拖下水。被移除的仓库名保存在 [`star_farms.json`](../data/state/star_farms.json)（目前 {{farm_repos_n}} 个）。这一判断针对的是整个群组，不能证明任何单个账号有问题；把仓库名加入同一文件的 `allow` 即可永久放行。
+
+
 ---
 
 ## 3. 多标签位掩码分类、香农熵与领域交叉（`classify_repo`）
@@ -105,6 +121,17 @@ H(D) = -\sum_{d} p_d \log_2 p_d = {{entropy}}\text{ bits}
 ```
 
 归一化熵达到 $`{{entropy_pct}}\%`$，说明覆盖在各领域间是均衡的：从大模型、推理与智能体，到深度学习框架、经典机器学习、视觉、生成式媒体、语音、自然语言处理、强化学习与机器人、MLOps、评测与安全、数据集、图学习与科学智能，再到学习资源与论文代码。
+
+### 3.1 证据、提及与文件格式
+
+[`classify_repo`](../scripts/taxonomy.py) 按子方向累加分数：关键词恰为话题得 `5` 分，出现在名称中得 `4` 分，出现在描述中得 `3` 分。三条规则避免把顺带一提变成标签：
+
+- **用了它，不等于是它。** 框架、模型家族与厂商（`pytorch`、`llama`、`openai` 等）只有出现在名称中才得满分。作为话题或出现在描述里合计最多 `1.9` 分，低于标签所需的 `2.0` 分。
+- **标签要站得住。** 子方向须达到 `2.0` 分，且不低于最高子方向的 30%。只有找不到更具体的归属时才使用“通用 AI 工具”。
+- **文件格式不是任务。** Hugging Face 模型以 pipeline 标签为准，忽略 `safetensors`、`transformers`、`text-generation-inference` 等标签；只有模型名自己写明时才计入量化或 ONNX。数据集按任务标签与内容词分为语料、指令数据、多模态数据、评测基准、NLP 任务、机器人与智能体轨迹和领域数据。
+
+`python3 scripts/merge_all_platforms.py --mode refresh` 可在不联网的情况下把新规则应用到现有目录。数据行保存的是子方向位置，加载时按 ID 重新映射，因此新增子方向不会让已有标签错位。
+
 
 ---
 
@@ -198,6 +225,14 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = {{gi
 - **模型库上限。** Hugging Face 爬虫按 $`2\log_{10}(\ell+1) + \log_{10}(d+1)`$（点赞 $`\ell`$、下载量 $`d`$）给候选排序，最多保留 `14,000` 个模型、`5,000` 个数据集与 `2,000` 个 Spaces。点赞不足 `10` 且下载量不足 `5,000` 的模型、点赞不足 `5` 且下载量不足 `2,000` 的数据集、点赞不足 `30` 的 Spaces，以及重复量化镜像、测试夹具和 NSFW 标签，会先被剔除。
 - **目录体积预算。** 浏览器一次请求下载整个 `repos.json`，所以合并后的目录保持在约 `29 MB`（硬性校验在原始大小超过 `32 MB` 或 gzip 后超过 `12 MB` 时失败）。当全部行的估计大小 $`\sum_j b_j`$ 超出预算时，按质量分 $`Q`$ 从低到高（同分时星标少的先去）依次去掉 GitHub 仓库，直到符合预算。非 GitHub 记录已按平台设了上限，精选仓库（种子列表或 JOSS）和星标不少于 `1,000` 的仓库也从不被去掉；星标保护是为了留住 `openai/gpt-2` 这类时效分已经衰减的里程碑项目。在 2026-12-18 的完整抓取中，这一步把质量分最低的 GitHub 长尾去掉后，目录从 112,736 条降到 81,878 条。被去掉的仓库仍保留在星标历史里，所以之后重新越过门槛时不会被标成新发现。
 
+**这些数字是谁的？** 软件包索引会把包所链接仓库的星数当作包的星数，而任何人都可以链接到 `huggingface/transformers`。[`package_metrics.py`](../scripts/package_metrics.py) 因此执行四条规则：
+
+- 只有包名与仓库名对应时，包才保留仓库星数；否则星数记 `0`，影响力由下载量决定。
+- 若包与某个 GitHub 条目同名且星数相差不超过 20%，说明它就是改名后的同一项目，并入该条目。
+- 只有当包按名称、npm scope 或少量已知例外确属该仓库时，GitHub 条目才显示安装命令。{{installs_n}} 条旗舰命令来自 [`official_installs.json`](../data/official_installs.json)，[`verify_installs.py`](../scripts/verify_installs.py) 已核对包自身的 PyPI 或 npm 页面确实指回该仓库。
+- 占名空包、已退役的包，以及批量转传他人 MCP 服务器的包不予收录。
+
+
 ---
 
 ## 7. 列式位掩码编码与前端检索（`loadCatalog.ts`、`searchEngine.ts`）
@@ -211,7 +246,22 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = {{gi
   - 清洗 URL（`safeHttpUrl`）
   - 缓存掩码展开结果
   - 合并 `public/data/desc_zh.json`（`{{desc_zh_n}}` 条精选中文）
-- 查询执行（[`filterAndSortRepos`](../src/data/searchEngine.ts)）解析结构化运算符 `lang:`、`license:`、`platform:`、`domain:`、`stars:>`、`-否定` 与 `"精确短语"`，展开中英人工智能同义词组（大模型 ↔ LLM、智能体 ↔ agent、微调 ↔ fine-tuning、检索增强 ↔ RAG……），并做按位 `AND` 判断（`domMask & domBit`、`srcMask & srcBit`）。每个词在一次查询中只编译一次：它与领域、子方向、平台、注册表和语言标签的匹配结果变成位掩码，与记录文本的匹配来自 [`searchIndex.ts`](../src/data/searchIndex.ts) 在加载时一次建好的词索引：变体先按其最稀有的字符二元组在去重词表中找到所含的词，再由这些词的倒排表得到记录；短语先取含其最长单词的记录为候选，再在文本中确认整句。结果与全文子串扫描完全一致，但不必对每条记录调用 `includes`。包含更短变体的变体会被跳过，因为它的命中是子集。[`verify_frontend.mjs`](../scripts/verify_frontend.mjs) 为每个基准查询与领域筛选计时，任一查询达到 60 ms 即构建失败。
+- 查询执行（[`filterAndSortRepos`](../src/data/searchEngine.ts)）解析结构化运算符 `lang:`、`license:`、`platform:`、`domain:`、`stars:>`、`params:`、`mem:`、`-否定` 与 `"精确短语"`，展开中英人工智能同义词组（大模型 ↔ LLM、智能体 ↔ agent、微调 ↔ fine-tuning、检索增强 ↔ RAG……），并做按位 `AND` 判断（`domMask & domBit`、`srcMask & srcBit`）。每个词在一次查询中只编译一次：它与领域、子方向、平台、注册表和语言标签的匹配结果变成位掩码，与记录文本的匹配来自 [`searchIndex.ts`](../src/data/searchIndex.ts) 在加载时一次建好的词索引：变体先按其最稀有的字符二元组在去重词表中找到所含的词，再由这些词的倒排表得到记录；短语先取含其最长单词的记录为候选，再在文本中确认整句。结果与全文子串扫描完全一致，但不必对每条记录调用 `includes`。包含更短变体的变体会被跳过，因为它的命中是子集。[`verify_frontend.mjs`](../scripts/verify_frontend.mjs) 为每个基准查询与领域筛选计时，任一查询达到 60 ms 即构建失败。
+
+### 7.1 渐进加载
+
+每次构建后，[`build_static.mjs`](../scripts/build_static.mjs) 按目录顺序把数据切成分片：先是排名最高的 4,000 条，之后每个文件 10,000 条。第一片到达即可使用。其余分片每次并行下载两个，记录与词索引以约 14 毫秒为一段分批构建，滚动和输入始终流畅。记录编号就是同一顺序中的位置，完整目录替换第一片时编号不变。若清单与 `meta.json` 不一致，页面改为一次加载 `repos.json`。
+
+### 7.2 模型规模与内存
+
+[`modelSize.ts`](../src/data/modelSize.ts) 从模型名（如 `Qwen3-30B-A3B`、`Mixtral-8x7B`）或 Ollama 条目的规格列表读取参数量 $`P`$（单位：十亿）。`mem:<=16gb` 背后的内存估算为
+
+```math
+M_{\mathrm{Q4}} = 0.61 \times 1.15 \times P \;\text{GB},
+```
+
+其中每十亿参数 $`0.61`$ GB 是 Q4_K_M 文件的典型值，$`1.15`$ 为中等长度的上下文留出余量。这是根据名称作出的估算，不是实测，网站上也如此注明。名称中没有规模的模型不参与规模筛选。
+
 
 ---
 
@@ -235,6 +285,8 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = {{gi
 |---|---|---|---|
 | 来源位掩码 | $`\sigma_i = \sum_{k} \mathbf{1}_k 2^k`$，$`\operatorname{popcount}(\sigma_i)\ge 1`$ | [`taxonomy.py`](../scripts/taxonomy.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) 第 10、18 项 |
 | 垃圾信息与同名词守卫 | 硬屏蔽 + 垃圾信息陷阱 + 同名词守卫 + 星标门槛 + 弱证据门槛 | [`taxonomy.py`](../scripts/taxonomy.py) | [`test_taxonomy.py`](../scripts/tests/test_taxonomy.py)、第 14 项 |
+| 刷星农场 | $`\lvert C\rvert\ge 12`$、账号数 $`\ge 8`$、$`q_{0.75}/q_{0.25}\le 1.6`$ | [`star_farms.py`](../scripts/star_farms.py) | [`test_star_farms.py`](../scripts/tests/test_star_farms.py) |
+| 星数与安装命令的归属 | 包名与仓库名对应 | [`package_metrics.py`](../scripts/package_metrics.py) | [`test_package_metrics.py`](../scripts/tests/test_package_metrics.py) |
 | 多标签位掩码 | $`m_i^{\mathrm{dom}} \neq 0`$，$`(m_i^{\mathrm{dom}} \mathbin{\&} 2^{d_i^\star}) \neq 0`$ | [`taxonomy.py`](../scripts/taxonomy.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) 第 9、17 项 |
 | 影响力饱和 | $`I_{\mathrm{GH}} = \min(45, 11.5\log_{10}(s+1))`$（$`s^\star = 8{,}184`$） | [`taxonomy.py`](../scripts/taxonomy.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) 第 1、3 项 |
 | 时效半衰期 | $`R(\Delta t) = 22 e^{-\Delta t/270}`$（$`t_{1/2} = 187\text{ d}`$） | [`taxonomy.py`](../scripts/taxonomy.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) 第 2、4 项 |

@@ -1,0 +1,20 @@
+{
+  "name": "open-ai-index-mcp",
+  "version": "1.1.0",
+  "description": "MCP server and command line for OpenAIIndex, a weekly atlas of open-source AI projects, models and datasets",
+  "type": "module",
+  "bin": {
+    "open-ai-index-mcp": "server.mjs",
+    "oai-index": "cli.mjs"
+  },
+  "files": ["server.mjs", "cli.mjs", "engine.mjs", "tools.mjs", "synonyms.json", "README.md"],
+  "scripts": {
+    "prepack": "node -e \"require('fs').copyFileSync('../src/data/synonyms.json','synonyms.json')\"",
+    "postpack": "node -e \"require('fs').rmSync('synonyms.json',{force:true})\""
+  },
+  "engines": { "node": ">=18" },
+  "keywords": ["mcp", "model-context-protocol", "ai", "llm", "open-source", "search"],
+  "repository": { "type": "git", "url": "git+https://github.com/FelixJiashengFu/open-ai-index.git", "directory": "mcp" },
+  "homepage": "https://felixjiashengfu.github.io/open-ai-index/",
+  "license": "MIT"
+}

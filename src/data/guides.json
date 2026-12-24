@@ -1,0 +1,1006 @@
+{
+ "v": 1,
+ "guides": [
+  {
+   "id": "local-llm",
+   "icon": "Laptop",
+   "title": {
+    "zh": "在自己电脑或手机上跑大模型",
+    "en": "Run an LLM on your own device"
+   },
+   "summary": {
+    "zh": "数据不出门、断网也能用。先看内存，再看模型。",
+    "en": "Your data stays home and it works offline. Check memory first, then pick a model."
+   },
+   "subs": [
+    "local-llm-runtimes",
+    "edge-mobile-ai"
+   ],
+   "picks": [
+    {
+     "name": "ollama/ollama",
+     "when": {
+      "zh": "想用一条命令跑起来，并给别的软件提供接口",
+      "en": "One command to run a model and expose an API to other apps"
+     }
+    },
+    {
+     "name": "ggml-org/llama.cpp",
+     "when": {
+      "zh": "要在 CPU、旧显卡或嵌入式设备上榨干性能",
+      "en": "You want the most speed from a CPU, an old GPU or an embedded board"
+     }
+    },
+    {
+     "name": "janhq/jan",
+     "when": {
+      "zh": "只想要一个像 ChatGPT 的离线桌面应用",
+      "en": "You just want an offline desktop app that feels like ChatGPT"
+     }
+    },
+    {
+     "name": "open-webui/open-webui",
+     "when": {
+      "zh": "已有 Ollama 或兼容接口，要给全家或团队配网页界面",
+      "en": "You already have Ollama or a compatible API and need a web UI for several people"
+     }
+    },
+    {
+     "name": "ml-explore/mlx-lm",
+     "when": {
+      "zh": "Mac 用户，想推理和微调都用苹果芯片原生框架",
+      "en": "You are on a Mac and want native inference and fine-tuning"
+     }
+    },
+    {
+     "name": "LostRuins/koboldcpp",
+     "when": {
+      "zh": "单文件免安装，偏写作与角色扮演",
+      "en": "A single file, no install, tuned for writing and role play"
+     }
+    },
+    {
+     "name": "AlexsJones/llmfit",
+     "when": {
+      "zh": "还没下载模型，想先知道硬件带得动哪些",
+      "en": "You have not downloaded anything yet and want to know what fits"
+     }
+    }
+   ],
+   "caveat": {
+    "zh": "经验值：Q4 量化权重约占 0.6 GB / 10 亿参数，另为上下文留 10–20% 余量。",
+    "en": "Rule of thumb: Q4 weights take about 0.6 GB per billion parameters, plus 10-20% for context."
+   }
+  },
+  {
+   "id": "serve-llm",
+   "icon": "Server",
+   "title": {
+    "zh": "把大模型部署成服务",
+    "en": "Serve an LLM to many users"
+   },
+   "summary": {
+    "zh": "并发一上来，瓶颈就从“能不能跑”变成 KV 缓存和批处理。",
+    "en": "Under load the bottleneck moves from \"does it run\" to KV cache and batching."
+   },
+   "subs": [
+    "llm-serving-engines",
+    "llm-gateways"
+   ],
+   "picks": [
+    {
+     "name": "vllm-project/vllm",
+     "when": {
+      "zh": "默认起点：模型支持最全，生态最大",
+      "en": "The default start: widest model support and ecosystem"
+     }
+    },
+    {
+     "name": "sgl-project/sglang",
+     "when": {
+      "zh": "多轮、智能体或结构化输出多，前缀复用收益大",
+      "en": "Many multi-turn, agent or structured-output calls that share prefixes"
+     }
+    },
+    {
+     "name": "NVIDIA/TensorRT-LLM",
+     "when": {
+      "zh": "只用英伟达卡，愿意用编译换极限性能",
+      "en": "NVIDIA only, and you will trade setup effort for peak speed"
+     }
+    },
+    {
+     "name": "LMCache/LMCache",
+     "when": {
+      "zh": "长上下文重复多，想把 KV 缓存挪到内存或磁盘",
+      "en": "Long, repeated contexts: move KV cache to CPU memory or disk"
+     }
+    },
+    {
+     "name": "vllm-project/llm-compressor",
+     "when": {
+      "zh": "上线前要先量化模型",
+      "en": "You need to quantize the model before deployment"
+     }
+    },
+    {
+     "name": "ai-dynamo/dynamo",
+     "when": {
+      "zh": "多机集群，要把预填充与解码分离",
+      "en": "Multi-node clusters with disaggregated prefill and decode"
+     }
+    },
+    {
+     "name": "BerriAI/litellm",
+     "when": {
+      "zh": "同时用多家模型，需要统一接口、限额和计费",
+      "en": "Several providers behind one API, with budgets and routing"
+     }
+    }
+   ],
+   "caveat": {
+    "zh": "基准数字强烈依赖模型、批大小和提示长度，请用自己的流量回放测试。",
+    "en": "Benchmarks depend on model, batch size and prompt length. Replay your own traffic before deciding."
+   }
+  },
+  {
+   "id": "finetune",
+   "icon": "SlidersHorizontal",
+   "title": {
+    "zh": "微调与后训练",
+    "en": "Fine-tune or post-train a model"
+   },
+   "summary": {
+    "zh": "先问一句：改提示词或加检索够不够？不够再动权重。",
+    "en": "First ask whether a better prompt or retrieval is enough. If not, change the weights."
+   },
+   "subs": [
+    "llm-finetuning-alignment"
+   ],
+   "picks": [
+    {
+     "name": "unslothai/unsloth",
+     "when": {
+      "zh": "只有一张消费级显卡，或用 Colab",
+      "en": "You have one consumer GPU, or Colab"
+     }
+    },
+    {
+     "name": "hiyouga/LlamaFactory",
+     "when": {
+      "zh": "想用网页界面点着调，模型种类多",
+      "en": "You prefer a web UI and want many supported models"
+     }
+    },
+    {
+     "name": "huggingface/trl",
+     "when": {
+      "zh": "想写自己的 SFT、DPO 或 GRPO 训练脚本",
+      "en": "You write your own SFT, DPO or GRPO scripts"
+     }
+    },
+    {
+     "name": "huggingface/peft",
+     "when": {
+      "zh": "只需要 LoRA 等参数高效方法，嵌进已有代码",
+      "en": "You only need LoRA-style adapters inside existing code"
+     }
+    },
+    {
+     "name": "axolotl-ai-cloud/axolotl",
+     "when": {
+      "zh": "想用一份 YAML 管理可复现的多卡训练",
+      "en": "One YAML file for reproducible multi-GPU runs"
+     }
+    },
+    {
+     "name": "modelscope/ms-swift",
+     "when": {
+      "zh": "要训练国产或多模态模型，覆盖面最广",
+      "en": "You train Chinese or multimodal models and need broad coverage"
+     }
+    },
+    {
+     "name": "verl-project/verl",
+     "when": {
+      "zh": "大规模强化学习后训练",
+      "en": "Large-scale RL post-training"
+     }
+    }
+   ],
+   "caveat": {
+    "zh": "先留出一份模型没见过的评测集，否则你只是在测量它的记忆力。",
+    "en": "Hold out an evaluation set first, or you will only be measuring memorisation."
+   }
+  },
+  {
+   "id": "rag",
+   "icon": "Library",
+   "title": {
+    "zh": "让模型读懂你的文档（RAG）",
+    "en": "Let a model answer from your documents (RAG)"
+   },
+   "summary": {
+    "zh": "多数 RAG 的问题出在解析和检索，不在大模型。",
+    "en": "Most RAG failures come from parsing and retrieval, not from the LLM."
+   },
+   "subs": [
+    "rag-knowledge",
+    "vector-databases",
+    "ocr-document-ai"
+   ],
+   "picks": [
+    {
+     "name": "docling-project/docling",
+     "when": {
+      "zh": "第一步：把 PDF、Office 转成干净的结构化文本",
+      "en": "Step one: turn PDF and Office files into clean structured text"
+     }
+    },
+    {
+     "name": "opendatalab/MinerU",
+     "when": {
+      "zh": "论文、公式、中文扫描件多",
+      "en": "Papers, formulas and scanned Chinese documents"
+     }
+    },
+    {
+     "name": "infiniflow/ragflow",
+     "when": {
+      "zh": "想要带界面的整套系统，直接部署",
+      "en": "You want a complete system with a UI"
+     }
+    },
+    {
+     "name": "run-llama/llama_index",
+     "when": {
+      "zh": "写代码自己组装管线",
+      "en": "You assemble the pipeline in code"
+     }
+    },
+    {
+     "name": "HKUDS/LightRAG",
+     "when": {
+      "zh": "问题需要跨文档关联，想要轻量图检索",
+      "en": "Questions that connect facts across documents, with a light graph index"
+     }
+    },
+    {
+     "name": "qdrant/qdrant",
+     "when": {
+      "zh": "需要独立、可过滤、可扩展的向量库",
+      "en": "A standalone vector database with filtering and scaling"
+     }
+    },
+    {
+     "name": "FlagOpen/FlagEmbedding",
+     "when": {
+      "zh": "要中英文嵌入和重排序模型",
+      "en": "Embedding and reranking models for Chinese and English"
+     }
+    }
+   ],
+   "caveat": {
+    "zh": "上线前用 20–50 个真实问题测召回率，比换更大的模型划算。",
+    "en": "Measure recall on 20-50 real questions before launch. It pays off more than a bigger model."
+   }
+  },
+  {
+   "id": "build-agents",
+   "icon": "Bot",
+   "title": {
+    "zh": "搭建智能体",
+    "en": "Build an agent"
+   },
+   "summary": {
+    "zh": "智能体 = 模型 + 工具 + 循环。框架只负责让循环别失控。",
+    "en": "An agent is a model, tools and a loop. A framework keeps the loop under control."
+   },
+   "subs": [
+    "agent-frameworks",
+    "mcp-tool-use",
+    "agent-memory-context"
+   ],
+   "picks": [
+    {
+     "name": "langchain-ai/langgraph",
+     "when": {
+      "zh": "流程要可恢复、可审批、可持久化",
+      "en": "Workflows that must pause, resume and wait for approval"
+     }
+    },
+    {
+     "name": "pydantic/pydantic-ai",
+     "when": {
+      "zh": "写 Python，看重类型检查和结构化输出",
+      "en": "Python with strict types and structured output"
+     }
+    },
+    {
+     "name": "openai/openai-agents-python",
+     "when": {
+      "zh": "想要最少概念的多智能体与移交",
+      "en": "The fewest concepts for multi-agent handoffs"
+     }
+    },
+    {
+     "name": "huggingface/smolagents",
+     "when": {
+      "zh": "想读懂全部源码，或让智能体写代码执行",
+      "en": "You want readable source, or agents that act by writing code"
+     }
+    },
+    {
+     "name": "PrefectHQ/fastmcp",
+     "when": {
+      "zh": "给智能体写工具：几行代码做一个 MCP 服务器",
+      "en": "Write tools for agents: an MCP server in a few lines"
+     }
+    },
+    {
+     "name": "mem0ai/mem0",
+     "when": {
+      "zh": "需要跨会话记住用户",
+      "en": "Remember users across sessions"
+     }
+    },
+    {
+     "name": "browser-use/browser-use",
+     "when": {
+      "zh": "任务在网页上，没有接口可用",
+      "en": "The task lives on a website without an API"
+     }
+    }
+   ],
+   "caveat": {
+    "zh": "给每个工具设权限和步数上限。最贵的 bug 是一个很努力的死循环。",
+    "en": "Give every tool permissions and a step limit. The most expensive bug is a hard-working infinite loop."
+   }
+  },
+  {
+   "id": "coding-agents",
+   "icon": "Terminal",
+   "title": {
+    "zh": "选一个编程智能体",
+    "en": "Choose a coding agent"
+   },
+   "summary": {
+    "zh": "差别主要在运行位置、模型自由度和权限控制。",
+    "en": "They differ mostly in where they run, which models they accept and how they handle permissions."
+   },
+   "subs": [
+    "coding-agents",
+    "agent-skills-plugins"
+   ],
+   "picks": [
+    {
+     "name": "anthropics/claude-code",
+     "when": {
+      "zh": "终端工作流，看重长任务和技能插件生态",
+      "en": "Terminal work, long tasks and a skills ecosystem"
+     }
+    },
+    {
+     "name": "openai/codex",
+     "when": {
+      "zh": "已在用 OpenAI 账户，要本地沙箱执行",
+      "en": "You use an OpenAI account and want sandboxed local runs"
+     }
+    },
+    {
+     "name": "google-gemini/gemini-cli",
+     "when": {
+      "zh": "想用 Gemini 模型和超长上下文",
+      "en": "You want Gemini models and very long context"
+     }
+    },
+    {
+     "name": "cline/cline",
+     "when": {
+      "zh": "在编辑器里工作，每一步都要自己点确认",
+      "en": "You work in an editor and approve each step"
+     }
+    },
+    {
+     "name": "OpenHands/OpenHands",
+     "when": {
+      "zh": "要在容器或服务器上自主跑任务",
+      "en": "Autonomous tasks in containers or on a server"
+     }
+    },
+    {
+     "name": "Aider-AI/aider",
+     "when": {
+      "zh": "喜欢小步提交、与 git 深度结合",
+      "en": "Small commits with deep git integration"
+     }
+    },
+    {
+     "name": "SWE-agent/mini-swe-agent",
+     "when": {
+      "zh": "做研究或教学，要最小可读的基线",
+      "en": "Research or teaching: a minimal, readable baseline"
+     }
+    }
+   ],
+   "caveat": {
+    "zh": "先在分支上用，再看 diff。它写得快，所以错也错得快。",
+    "en": "Work on a branch and read the diff. It writes fast, so it is also wrong fast."
+   }
+  },
+  {
+   "id": "image-video",
+   "icon": "Image",
+   "title": {
+    "zh": "生成图像与视频",
+    "en": "Generate images and video"
+   },
+   "summary": {
+    "zh": "界面选 ComfyUI，代码选 Diffusers，其余取决于显存。",
+    "en": "ComfyUI for an interface, Diffusers for code. The rest depends on VRAM."
+   },
+   "subs": [
+    "image-gen-uis-workflows",
+    "image-diffusion-models",
+    "video-generation"
+   ],
+   "picks": [
+    {
+     "name": "Comfy-Org/ComfyUI",
+     "when": {
+      "zh": "要用节点搭可复用的复杂流程",
+      "en": "Reusable node-based workflows"
+     }
+    },
+    {
+     "name": "huggingface/diffusers",
+     "when": {
+      "zh": "用 Python 调模型或做研究",
+      "en": "Python access to models, or research"
+     }
+    },
+    {
+     "name": "invoke-ai/InvokeAI",
+     "when": {
+      "zh": "偏绘画创作，要画布和图层",
+      "en": "Creative work with a canvas and layers"
+     }
+    },
+    {
+     "name": "ostris/ai-toolkit",
+     "when": {
+      "zh": "想训练自己的 LoRA",
+      "en": "You want to train your own LoRA"
+     }
+    },
+    {
+     "name": "QwenLM/Qwen-Image",
+     "when": {
+      "zh": "图里要有准确的中英文文字",
+      "en": "Images with accurate Chinese or English text"
+     }
+    },
+    {
+     "name": "Wan-Video/Wan2.2",
+     "when": {
+      "zh": "文生视频或图生视频",
+      "en": "Text-to-video or image-to-video"
+     }
+    },
+    {
+     "name": "lllyasviel/ControlNet",
+     "when": {
+      "zh": "要精确控制姿势、边缘或深度",
+      "en": "Exact control over pose, edges or depth"
+     }
+    }
+   ],
+   "caveat": {
+    "zh": "商用前核对模型许可证：代码开源不等于权重可商用。",
+    "en": "Check the model license before commercial use. Open code does not mean open weights for business."
+   }
+  },
+  {
+   "id": "voice",
+   "icon": "Mic",
+   "title": {
+    "zh": "语音识别、合成与实时对话",
+    "en": "Speech: recognise, synthesise, converse"
+   },
+   "summary": {
+    "zh": "三件事三套工具，别指望一个模型全包。",
+    "en": "Three jobs, three toolsets. Do not expect one model to do them all."
+   },
+   "subs": [
+    "speech-recognition",
+    "tts-voice-cloning",
+    "voice-agents-realtime"
+   ],
+   "picks": [
+    {
+     "name": "openai/whisper",
+     "when": {
+      "zh": "多语种转写的参考基线",
+      "en": "The reference baseline for multilingual transcription"
+     }
+    },
+    {
+     "name": "SYSTRAN/faster-whisper",
+     "when": {
+      "zh": "同样的模型，要更快、更省显存",
+      "en": "The same models, faster and lighter"
+     }
+    },
+    {
+     "name": "m-bain/whisperX",
+     "when": {
+      "zh": "要逐词时间戳和说话人区分",
+      "en": "Word-level timestamps and speaker labels"
+     }
+    },
+    {
+     "name": "modelscope/FunASR",
+     "when": {
+      "zh": "以中文为主，或需要流式识别",
+      "en": "Mostly Chinese, or streaming recognition"
+     }
+    },
+    {
+     "name": "hexgrad/kokoro",
+     "when": {
+      "zh": "要小巧、快速的语音合成",
+      "en": "Small and fast speech synthesis"
+     }
+    },
+    {
+     "name": "QwenAudio/CosyVoice",
+     "when": {
+      "zh": "多语种声音克隆",
+      "en": "Multilingual voice cloning"
+     }
+    },
+    {
+     "name": "pipecat-ai/pipecat",
+     "when": {
+      "zh": "做能打断、低延迟的语音助手",
+      "en": "A low-latency voice assistant that can be interrupted"
+     }
+    }
+   ],
+   "caveat": {
+    "zh": "克隆声音前先取得本人同意。这是法律问题，也是礼貌问题。",
+    "en": "Get consent before cloning a voice. It is a legal matter, and good manners."
+   }
+  },
+  {
+   "id": "vision",
+   "icon": "Eye",
+   "title": {
+    "zh": "检测、分割与识别图像",
+    "en": "Detect, segment and read images"
+   },
+   "summary": {
+    "zh": "先看任务类型，再看许可证，最后看排行榜。",
+    "en": "Look at the task, then the license, then the leaderboard."
+   },
+   "subs": [
+    "detection-segmentation",
+    "ocr-document-ai",
+    "cv-libraries"
+   ],
+   "picks": [
+    {
+     "name": "ultralytics/ultralytics",
+     "when": {
+      "zh": "最快上手训练自己的检测器（注意 AGPL 许可证）",
+      "en": "The quickest way to train a detector (mind the AGPL license)"
+     }
+    },
+    {
+     "name": "roboflow/rf-detr",
+     "when": {
+      "zh": "实时检测，想要更宽松的许可证",
+      "en": "Real-time detection under a more permissive license"
+     }
+    },
+    {
+     "name": "facebookresearch/sam3",
+     "when": {
+      "zh": "用文字或示例提示分割物体",
+      "en": "Segment objects from a text or example prompt"
+     }
+    },
+    {
+     "name": "huggingface/pytorch-image-models",
+     "when": {
+      "zh": "要分类骨干网络和预训练权重",
+      "en": "Classification backbones with pretrained weights"
+     }
+    },
+    {
+     "name": "PaddlePaddle/PaddleOCR",
+     "when": {
+      "zh": "中文与多语种 OCR、版面解析",
+      "en": "Chinese and multilingual OCR and layout parsing"
+     }
+    },
+    {
+     "name": "roboflow/supervision",
+     "when": {
+      "zh": "处理检测结果：画框、计数、跟踪",
+      "en": "Post-process detections: draw, count and track"
+     }
+    },
+    {
+     "name": "voxel51/fiftyone",
+     "when": {
+      "zh": "检查数据集里的错标和漏标",
+      "en": "Find wrong and missing labels in a dataset"
+     }
+    }
+   ],
+   "caveat": {
+    "zh": "精度上不去时，先看 100 张错例，再考虑换模型。",
+    "en": "When accuracy stalls, look at 100 mistakes before you change the model."
+   }
+  },
+  {
+   "id": "tabular",
+   "icon": "Table",
+   "title": {
+    "zh": "表格数据与时间序列",
+    "en": "Tabular data and forecasting"
+   },
+   "summary": {
+    "zh": "在表格上，梯度提升仍常与深度学习打平甚至胜出。",
+    "en": "On tables, gradient boosting still often ties or beats deep learning."
+   },
+   "subs": [
+    "gradient-boosting-tabular",
+    "time-series-forecasting",
+    "ml-libraries"
+   ],
+   "picks": [
+    {
+     "name": "scikit-learn/scikit-learn",
+     "when": {
+      "zh": "一切的起点：预处理、基线与交叉验证",
+      "en": "Where everything starts: preprocessing, baselines, cross-validation"
+     }
+    },
+    {
+     "name": "dmlc/xgboost",
+     "when": {
+      "zh": "中大型表格的可靠选择",
+      "en": "A dependable choice for medium and large tables"
+     }
+    },
+    {
+     "name": "autogluon/autogluon",
+     "when": {
+      "zh": "想三行代码得到强基线",
+      "en": "A strong baseline in three lines"
+     }
+    },
+    {
+     "name": "PriorLabs/TabPFN",
+     "when": {
+      "zh": "数据只有几千行",
+      "en": "You only have a few thousand rows"
+     }
+    },
+    {
+     "name": "Nixtla/statsforecast",
+     "when": {
+      "zh": "大量短序列，要快速的统计方法",
+      "en": "Many short series and fast statistical methods"
+     }
+    },
+    {
+     "name": "google-research/timesfm",
+     "when": {
+      "zh": "想零样本预测，不为每条序列训练",
+      "en": "Zero-shot forecasts without training per series"
+     }
+    },
+    {
+     "name": "shap/shap",
+     "when": {
+      "zh": "要解释模型为什么这样预测",
+      "en": "You must explain a prediction"
+     }
+    }
+   ],
+   "caveat": {
+    "zh": "时间序列不能随机切分训练集和测试集，未来会泄漏给过去。",
+    "en": "Never split a time series at random: the future leaks into the past."
+   }
+  },
+  {
+   "id": "chem-bio-materials",
+   "icon": "Atom",
+   "title": {
+    "zh": "化学、生物与材料中的 AI",
+    "en": "AI for chemistry, biology and materials"
+   },
+   "summary": {
+    "zh": "先确认训练数据覆盖你的体系，再相信漂亮的误差。",
+    "en": "Check that the training data covers your system before you trust a pretty error bar."
+   },
+   "subs": [
+    "chemistry-materials-ml",
+    "biology-health-ml",
+    "weather-earth-ml"
+   ],
+   "picks": [
+    {
+     "name": "ACEsuit/mace",
+     "when": {
+      "zh": "想要通用或自训练的等变原子间势",
+      "en": "Equivariant interatomic potentials, general or trained on your data"
+     }
+    },
+    {
+     "name": "facebookresearch/fairchem",
+     "when": {
+      "zh": "催化与材料，用 UMA 等大规模预训练势",
+      "en": "Catalysis and materials with large pretrained potentials such as UMA"
+     }
+    },
+    {
+     "name": "deepmodeling/deepmd-kit",
+     "when": {
+      "zh": "大体系长时间分子动力学",
+      "en": "Long molecular dynamics of large systems"
+     }
+    },
+    {
+     "name": "chemprop/chemprop",
+     "when": {
+      "zh": "由分子结构预测性质",
+      "en": "Predict molecular properties from structure"
+     }
+    },
+    {
+     "name": "google-deepmind/alphafold3",
+     "when": {
+      "zh": "蛋白、核酸与配体复合物结构（权重需申请，限非商用）",
+      "en": "Protein, nucleic acid and ligand complexes (weights on request, non-commercial)"
+     }
+    },
+    {
+     "name": "microsoft/mattergen",
+     "when": {
+      "zh": "生成新的无机晶体结构",
+      "en": "Generate new inorganic crystal structures"
+     }
+    },
+    {
+     "name": "deepchem/deepchem",
+     "when": {
+      "zh": "教学与药物发现的通用工具箱",
+      "en": "A general toolbox for teaching and drug discovery"
+     }
+    }
+   ],
+   "caveat": {
+    "zh": "能量误差小不代表动力学稳定。先跑一段短 MD，看结构会不会散架。",
+    "en": "A small energy error does not guarantee stable dynamics. Run a short MD first and see if it falls apart."
+   }
+  },
+  {
+   "id": "robotics",
+   "icon": "Joystick",
+   "title": {
+    "zh": "强化学习与机器人",
+    "en": "Reinforcement learning and robotics"
+   },
+   "summary": {
+    "zh": "先在仿真里摔跤，比在实验室里便宜。",
+    "en": "Falling over in simulation is cheaper than in the lab."
+   },
+   "subs": [
+    "rl-algorithms",
+    "rl-environments-sims",
+    "robot-learning-vla"
+   ],
+   "picks": [
+    {
+     "name": "Farama-Foundation/Gymnasium",
+     "when": {
+      "zh": "环境接口标准，几乎所有库都支持",
+      "en": "The environment API nearly every library supports"
+     }
+    },
+    {
+     "name": "DLR-RM/stable-baselines3",
+     "when": {
+      "zh": "要可靠的现成算法",
+      "en": "Reliable ready-made algorithms"
+     }
+    },
+    {
+     "name": "vwxyzjn/cleanrl",
+     "when": {
+      "zh": "想在一个文件里读懂 PPO",
+      "en": "Understand PPO in a single file"
+     }
+    },
+    {
+     "name": "google-deepmind/mujoco",
+     "when": {
+      "zh": "接触动力学精确的物理仿真",
+      "en": "Physics simulation with accurate contacts"
+     }
+    },
+    {
+     "name": "isaac-sim/IsaacLab",
+     "when": {
+      "zh": "GPU 上并行数千个机器人",
+      "en": "Thousands of robots in parallel on a GPU"
+     }
+    },
+    {
+     "name": "huggingface/lerobot",
+     "when": {
+      "zh": "低成本真机与模仿学习",
+      "en": "Low-cost real robots and imitation learning"
+     }
+    },
+    {
+     "name": "Physical-Intelligence/openpi",
+     "when": {
+      "zh": "微调视觉-语言-动作模型",
+      "en": "Fine-tune vision-language-action models"
+     }
+    }
+   ],
+   "caveat": {
+    "zh": "换随机种子重跑至少 5 次，再宣布你的改进有效。",
+    "en": "Rerun with at least five random seeds before you claim an improvement."
+   }
+  },
+  {
+   "id": "evaluate",
+   "icon": "Gauge",
+   "title": {
+    "zh": "评测、监控与安全",
+    "en": "Evaluate, monitor and secure"
+   },
+   "summary": {
+    "zh": "没有评测的提示词工程，叫玄学。",
+    "en": "Prompt engineering without evaluation is called astrology."
+   },
+   "subs": [
+    "benchmarks-evals",
+    "llm-observability",
+    "llm-security-redteam"
+   ],
+   "picks": [
+    {
+     "name": "EleutherAI/lm-evaluation-harness",
+     "when": {
+      "zh": "跑学术基准，结果要可比",
+      "en": "Academic benchmarks with comparable results"
+     }
+    },
+    {
+     "name": "promptfoo/promptfoo",
+     "when": {
+      "zh": "在 CI 里比较提示词和模型",
+      "en": "Compare prompts and models in CI"
+     }
+    },
+    {
+     "name": "confident-ai/deepeval",
+     "when": {
+      "zh": "像写单元测试一样测大模型",
+      "en": "Unit-test style checks for LLM output"
+     }
+    },
+    {
+     "name": "UKGovernmentBEIS/inspect_ai",
+     "when": {
+      "zh": "评测智能体和危险能力，需要沙箱",
+      "en": "Sandboxed evaluation of agents and risky capabilities"
+     }
+    },
+    {
+     "name": "langfuse/langfuse",
+     "when": {
+      "zh": "线上追踪、成本与用户反馈",
+      "en": "Production traces, cost and user feedback"
+     }
+    },
+    {
+     "name": "NVIDIA/garak",
+     "when": {
+      "zh": "扫描越狱、注入和泄漏漏洞",
+      "en": "Scan for jailbreaks, injection and leaks"
+     }
+    },
+    {
+     "name": "TransformerLensOrg/TransformerLens",
+     "when": {
+      "zh": "想看模型内部在算什么",
+      "en": "Look inside a model to see what it computes"
+     }
+    }
+   ],
+   "caveat": {
+    "zh": "用模型给模型打分时，先抽查它与人类判断是否一致。",
+    "en": "When a model grades a model, spot-check that it agrees with people."
+   }
+  },
+  {
+   "id": "learn",
+   "icon": "GraduationCap",
+   "title": {
+    "zh": "从零学会大模型",
+    "en": "Learn LLMs from scratch"
+   },
+   "summary": {
+    "zh": "读十篇综述，不如亲手训出一个会胡说八道的小模型。",
+    "en": "Training one small model that talks nonsense beats reading ten surveys."
+   },
+   "subs": [
+    "courses-tutorials"
+   ],
+   "picks": [
+    {
+     "name": "karpathy/micrograd",
+     "when": {
+      "zh": "第一步：约 100 行理解反向传播",
+      "en": "Step one: backpropagation in about 100 lines"
+     }
+    },
+    {
+     "name": "d2l-ai/d2l-zh",
+     "when": {
+      "zh": "系统补深度学习基础（中文）",
+      "en": "A systematic deep learning foundation, in Chinese"
+     }
+    },
+    {
+     "name": "rasbt/LLMs-from-scratch",
+     "when": {
+      "zh": "跟着书一步步写出 GPT",
+      "en": "Write a GPT step by step with the book"
+     }
+    },
+    {
+     "name": "karpathy/nanochat",
+     "when": {
+      "zh": "看清训练到对话的完整流程",
+      "en": "See the full path from training to chat"
+     }
+    },
+    {
+     "name": "jingyaogong/minimind",
+     "when": {
+      "zh": "单卡两小时训一个小模型（中文）",
+      "en": "Train a small model in two hours on one GPU, in Chinese"
+     }
+    },
+    {
+     "name": "huggingface/agents-course",
+     "when": {
+      "zh": "接着学智能体",
+      "en": "Continue with agents"
+     }
+    },
+    {
+     "name": "labmlai/annotated_deep_learning_paper_implementations",
+     "when": {
+      "zh": "边读论文边看注释代码",
+      "en": "Read papers next to annotated code"
+     }
+    }
+   ],
+   "caveat": {
+    "zh": "按顺序来。跳过 micrograd 直接上多机训练，相当于没学走路先报名马拉松。",
+    "en": "Go in order. Skipping micrograd for multi-node training is signing up for a marathon before learning to walk."
+   }
+  }
+ ]
+}

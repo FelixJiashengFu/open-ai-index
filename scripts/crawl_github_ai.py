@@ -986,6 +986,18 @@ def apply_arxiv_hints(state: CrawlerState) -> None:
         repo["topics"] = hints + topics
 
 
+def seeds_under_current_names(
+    seeds_map: dict[str, dict[str, Any]], aliases: dict[str, str]
+) -> dict[str, dict[str, Any]]:
+    """Seed entries keyed by today's repo names too. GitHub answers for a renamed seed under its new name,
+    and without its entry the repo would be judged like a stranger and often dropped."""
+    out = dict(seeds_map)
+    for old, new in aliases.items():
+        if old in seeds_map:
+            out.setdefault(new, seeds_map[old])
+    return out
+
+
 def build_outputs(
     state: CrawlerState,
     seeds_map: dict[str, dict[str, Any]],
@@ -1007,6 +1019,7 @@ def build_outputs(
 
     is_bootstrap = len(history) == 0
     apply_arxiv_hints(state)
+    seeds_map = seeds_under_current_names(seeds_map, state.aliases)
 
     verified_records: list[dict[str, Any]] = []
     filtered_out = 0

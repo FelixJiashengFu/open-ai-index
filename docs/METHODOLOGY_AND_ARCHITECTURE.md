@@ -247,7 +247,7 @@ The browser filters all 82,212 entries instantly with no backend server. `public
   - packs each record's own text (name, description, topics, curated Chinese) into ~1,024-record chunks. Records with CJK or other wide characters get chunks of their own, so the rest stays one-byte in V8
   - sanitizes URLs (`safeHttpUrl`)
   - caches mask expansions
-  - merges `public/data/desc_zh.json` (`778` curated entries)
+  - merges `public/data/desc_zh.json` (`777` curated entries)
 - Query execution ([`filterAndSortRepos`](../src/data/searchEngine.ts)) parses the structured operators `lang:`, `license:`, `platform:`, `domain:`, `stars:>`, `params:`, `mem:`, `-negation` and `"exact"`. It expands ZH↔EN AI synonym groups (大模型 ↔ LLM, 智能体 ↔ agent, 微调 ↔ fine-tuning, 检索增强 ↔ RAG, …) and applies bitwise `AND` predicates (`domMask & domBit`, `srcMask & srcBit`). Each term is compiled once per query. Its matches against domain, subfield, platform, registry and language labels become bitmasks. Its matches in record text come from a word index that [`searchIndex.ts`](../src/data/searchIndex.ts) builds once at load. A variant is found in the vocabulary of distinct tokens through its rarest character bigram, and those tokens' posting lists give the records. A phrase takes the records holding its longest word as candidates and confirms the exact phrase in their text. The results equal a full substring scan, without one `includes` call per record. A variant that contains a shorter variant is skipped, because its hits are a subset. [`verify_frontend.mjs`](../scripts/verify_frontend.mjs) times every benchmark query and domain filter. It fails the build if any single query takes 60 ms or more.
 
 ### 7.1 Progressive loading

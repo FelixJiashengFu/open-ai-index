@@ -87,6 +87,18 @@ class GitHubCrawlerHardeningTests(unittest.TestCase):
         self.assertEqual(cgp.parse_arxiv_feed(""), (0, []))
         self.assertEqual(cgp.parse_arxiv_feed("<not xml"), (0, []))
 
+    def test_a_renamed_seed_keeps_its_entry(self):
+        entry = {"repo": "old-lab/tool", "domains": ["speech-audio"]}
+        seeds = cgp.seeds_under_current_names(
+            {"old-lab/tool": entry}, {"old-lab/tool": "new-lab/tool-2", "someone/else": "someone/other"}
+        )
+        self.assertIs(seeds["new-lab/tool-2"], entry)
+        self.assertNotIn("someone/other", seeds)
+        # GitHub answers with the new name; the description alone would not prove that this is AI software
+        repo = {"full_name": "new-lab/tool-2", "description": "A small tool", "stars": 900, "topics": []}
+        self.assertFalse(cgp.score_ai_relevance(repo, {"seed"}, seed_entry=None)[0])
+        self.assertTrue(cgp.score_ai_relevance(repo, {"seed"}, seed_entry=seeds["new-lab/tool-2"])[0])
+
     def test_exhaustive_search_shards_by_creation_date(self):
         """A query over the 1,000 cap is split into date windows until each window fits."""
         calls: list[str] = []

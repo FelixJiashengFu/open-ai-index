@@ -69,7 +69,7 @@ AI is also the noisiest field on GitHub: tutorials, homework, thin API wrappers,
 | **Read the math & architecture notes** | [`docs/METHODOLOGY_AND_ARCHITECTURE.md`](docs/METHODOLOGY_AND_ARCHITECTURE.md) | Derivations from the 25-bit provenance mask and Gini $`G=0.8369`$ to $`s^\star=8{,}184\star`$ saturation, with 20 checks |
 | **Ask from an AI agent or a terminal** | [**MCP server and CLI**](mcp/README.md) (`mcp/`) | 8 read-only tools for Claude Code, Codex and other MCP clients: search, compare, alternatives, models that fit your memory; no dependencies |
 | **Fetch small JSON files** | [Static JSON API](https://felixjiashengfu.github.io/open-ai-index/api/v1/index.json) · [Atom feed](https://felixjiashengfu.github.io/open-ai-index/feed.xml) · [llms.txt](https://felixjiashengfu.github.io/open-ai-index/llms.txt) | One file per domain and subfield, the guides and the weekly digest, rebuilt on every sync |
-| **Query the compact index from code** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | 21-column dictionary/bitmask schema (`1.61×` smaller than keyed JSON) plus 778 curated [`desc_zh.json`](public/data/desc_zh.json) summaries |
+| **Query the compact index from code** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | 21-column dictionary/bitmask schema (`1.61×` smaller than keyed JSON) plus 777 curated [`desc_zh.json`](public/data/desc_zh.json) summaries |
 | **Suggest a missing project or run a local sync** | [Submit issue](https://github.com/FelixJiashengFu/open-ai-index/issues/new?template=submit-repo.yml) · [`scripts/sync_refresh.py`](scripts/sync_refresh.py) | Submissions from any of the 10 platforms, plus a batched refresh |
 
 Four engineering guarantees:
@@ -91,7 +91,7 @@ Four engineering guarantees:
 
 | # | Platform ID | Integrated sources & coverage | Entries | Share |
 |---:|---|---|---:|---:|
-| 0 | `github` | 603 AI topics with star floors, 90 README queries, 203 AI orgs and labs, 22 awesome lists, JOSS, arXiv and Hugging Face Papers code links, crates.io, npm, 504 curated seeds | **50,854** | 61.9% |
+| 0 | `github` | 603 AI topics with star floors, 90 README queries, 203 AI orgs and labs, 22 awesome lists, JOSS, arXiv and Hugging Face Papers code links, crates.io, npm, 503 curated seeds | **50,854** | 61.9% |
 | 1 | `huggingface` | Hugging Face models above a likes and downloads floor, capped per author, without quantized re-uploads and merge spam (`Llama 3.1`, `Qwen`, `Whisper`) | **14,229** | 17.3% |
 | 2 | `hf-datasets` | Hugging Face datasets above a likes floor (`FineWeb`, `The Stack`, `OpenAssistant`) | **6,197** | 7.5% |
 | 3 | `packages` | npm, crates.io, CRAN, Julia and other registries via the ecosyste.ms keyword index | **2,844** | 3.5% |
@@ -197,7 +197,7 @@ Every record packs a 25-bit source mask $`\sigma_i`$:
 | [`mcp/`](mcp/) · [`scripts/build_static.mjs`](scripts/build_static.mjs) | MCP server and command line; catalog shards, JSON API, Atom feed and `llms.txt` written into `dist/` after each build |
 | [`scripts/verify_catalog.py`](scripts/verify_catalog.py) · [`verify_methodology.py`](scripts/verify_methodology.py) | Schema, hygiene and benchmark gate, plus 20 mathematical, conservation and empirical checks |
 | [`scripts/gen_visuals.py`](scripts/gen_visuals.py) · [`render_docs.py`](scripts/render_docs.py) · [`check_math.mjs`](scripts/check_math.mjs) | Deterministic EN/ZH SVG figures (`docs/assets/`), README rendering from templates, MathJax and link linter |
-| [`data/`](data/) · [`public/data/`](public/data/) | 504 GitHub seeds, 35 non-GitHub seeds, 603 AI topics, `repos.json` (`28.99 MB`), `meta.json`, `desc_zh.json` (`778` curated ZH) |
+| [`data/`](data/) · [`public/data/`](public/data/) | 503 GitHub seeds, 35 non-GitHub seeds, 603 AI topics, `repos.json` (`28.99 MB`), `meta.json`, `desc_zh.json` (`777` curated ZH) |
 | [`src/`](src/) | React 19 + TypeScript + Tailwind v4 web atlas (insights view, Lorenz and license analytics, structured and ZH↔EN synonym search); WebGL2 glass controls from [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass) (MIT, see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)) |
 | [`.github/workflows/`](.github/workflows/) | [`ci.yml`](.github/workflows/ci.yml) (Python, MathJax, SVG and Vite checks) and [`weekly-sync.yml`](.github/workflows/weekly-sync.yml) (Monday `03:00 UTC` sync and Pages deploy, each crawler under a time budget) |
 

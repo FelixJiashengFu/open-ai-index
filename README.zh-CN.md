@@ -69,7 +69,7 @@
 | **阅读 8 章数理与架构说明** | [`docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md`](docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md) | 从 25 位来源掩码、基尼系数 $`G=0.8369`$ 到 $`s^\star=8{,}184\star`$ 饱和点的推导，附 20 项核验 |
 | **在 AI 智能体或终端里提问** | [**MCP 服务器与命令行**](mcp/README.md)（`mcp/`） | 面向 Claude Code、Codex 等 MCP 客户端的 8 个只读工具：搜索、对比、找替代品、按内存选模型；无依赖 |
 | **获取小体积 JSON** | [静态 JSON API](https://felixjiashengfu.github.io/open-ai-index/api/v1/index.json) · [Atom 订阅](https://felixjiashengfu.github.io/open-ai-index/feed.xml) · [llms.txt](https://felixjiashengfu.github.io/open-ai-index/llms.txt) | 每个领域与子方向一个文件，另有指南与每周摘要，随同步重建 |
-| **在代码中查询紧凑索引** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | 21 列字典/位掩码结构（比键值 JSON 小 `1.61×`），外加 778 条 [`desc_zh.json`](public/data/desc_zh.json) 中文简介 |
+| **在代码中查询紧凑索引** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | 21 列字典/位掩码结构（比键值 JSON 小 `1.61×`），外加 777 条 [`desc_zh.json`](public/data/desc_zh.json) 中文简介 |
 | **推荐遗漏的项目或本地同步** | [提交 Issue](https://github.com/FelixJiashengFu/open-ai-index/issues/new?template=submit-repo.yml) · [`scripts/sync_refresh.py`](scripts/sync_refresh.py) | 接受来自 10 个平台的推荐，并支持批量刷新 |
 
 四项工程保证：
@@ -91,7 +91,7 @@
 
 | # | 平台 ID | 集成来源与覆盖范围 | 条目数 | 占比 |
 |---:|---|---|---:|---:|
-| 0 | `github` | 603 个带星标门槛的 AI 话题、90 条 README 查询、203 个 AI 组织与实验室、22 个 awesome 清单、JOSS、arXiv 与 Hugging Face Papers 代码链接、crates.io、npm、504 个人工种子 | **50,854** | 61.9% |
+| 0 | `github` | 603 个带星标门槛的 AI 话题、90 条 README 查询、203 个 AI 组织与实验室、22 个 awesome 清单、JOSS、arXiv 与 Hugging Face Papers 代码链接、crates.io、npm、503 个人工种子 | **50,854** | 61.9% |
 | 1 | `huggingface` | 点赞与下载量过线的 Hugging Face 模型，按作者设上限，去掉量化转存与合并刷量（`Llama 3.1`、`Qwen`、`Whisper`） | **14,229** | 17.3% |
 | 2 | `hf-datasets` | 点赞过线的 Hugging Face 数据集（`FineWeb`、`The Stack`、`OpenAssistant`） | **6,197** | 7.5% |
 | 3 | `packages` | 经 ecosyste.ms 关键词索引汇总的 npm、crates.io、CRAN、Julia 等注册表 | **2,844** | 3.5% |
@@ -197,7 +197,7 @@ G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = 0.8369
 | [`mcp/`](mcp/) · [`scripts/build_static.mjs`](scripts/build_static.mjs) | MCP 服务器与命令行；每次构建后向 `dist/` 写入目录分片、JSON API、Atom 订阅与 `llms.txt` |
 | [`scripts/verify_catalog.py`](scripts/verify_catalog.py) · [`verify_methodology.py`](scripts/verify_methodology.py) | 结构、规范度与基准门禁，以及 20 项数学、守恒与实证核验 |
 | [`scripts/gen_visuals.py`](scripts/gen_visuals.py) · [`render_docs.py`](scripts/render_docs.py) · [`check_math.mjs`](scripts/check_math.mjs) | 确定性中英文 SVG 图（`docs/assets/`）、从模板渲染 README、MathJax 与链接检查 |
-| [`data/`](data/) · [`public/data/`](public/data/) | 504 个 GitHub 种子、35 个非 GitHub 种子、603 个 AI 话题、`repos.json`（`28.99 MB`）、`meta.json`、`desc_zh.json`（`778` 条人工中文简介） |
+| [`data/`](data/) · [`public/data/`](public/data/) | 503 个 GitHub 种子、35 个非 GitHub 种子、603 个 AI 话题、`repos.json`（`28.99 MB`）、`meta.json`、`desc_zh.json`（`777` 条人工中文简介） |
 | [`src/`](src/) | React 19 + TypeScript + Tailwind v4 网页图谱（洞察视图、洛伦兹曲线与许可证分析、结构化与中英同义词检索）；WebGL2 玻璃控件来自 [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass)（MIT，见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)） |
 | [`.github/workflows/`](.github/workflows/) | [`ci.yml`](.github/workflows/ci.yml)（Python、MathJax、SVG 与 Vite 校验）和 [`weekly-sync.yml`](.github/workflows/weekly-sync.yml)（每周一 `03:00 UTC` 同步并部署 Pages，每个爬虫有时间上限） |
 

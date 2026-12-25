@@ -247,7 +247,7 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.83
   - 把每条记录自身的文本（名称、描述、话题、精选中文）打包成约 1,024 条一块；含中日韩或其他宽字符的记录单独成块，其余块在 V8 中保持单字节
   - 清洗 URL（`safeHttpUrl`）
   - 缓存掩码展开结果
-  - 合并 `public/data/desc_zh.json`（`778` 条精选中文）
+  - 合并 `public/data/desc_zh.json`（`777` 条精选中文）
 - 查询执行（[`filterAndSortRepos`](../src/data/searchEngine.ts)）解析结构化运算符 `lang:`、`license:`、`platform:`、`domain:`、`stars:>`、`params:`、`mem:`、`-否定` 与 `"精确短语"`，展开中英人工智能同义词组（大模型 ↔ LLM、智能体 ↔ agent、微调 ↔ fine-tuning、检索增强 ↔ RAG……），并做按位 `AND` 判断（`domMask & domBit`、`srcMask & srcBit`）。每个词在一次查询中只编译一次：它与领域、子方向、平台、注册表和语言标签的匹配结果变成位掩码，与记录文本的匹配来自 [`searchIndex.ts`](../src/data/searchIndex.ts) 在加载时一次建好的词索引：变体先按其最稀有的字符二元组在去重词表中找到所含的词，再由这些词的倒排表得到记录；短语先取含其最长单词的记录为候选，再在文本中确认整句。结果与全文子串扫描完全一致，但不必对每条记录调用 `includes`。包含更短变体的变体会被跳过，因为它的命中是子集。[`verify_frontend.mjs`](../scripts/verify_frontend.mjs) 为每个基准查询与领域筛选计时，任一查询达到 60 ms 即构建失败。
 
 ### 7.1 渐进加载

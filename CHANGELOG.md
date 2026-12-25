@@ -2,6 +2,12 @@
 
 All notable releases and catalog milestones of **OpenAIIndex** are documented here.
 
+## [Unreleased]
+
+### Fixed
+- A curated seed whose repository was renamed on GitHub lost its seed status and could be dropped as "no AI evidence". The first sync after v1.1.0 missed four projects this way: Petri, ACE-Step 1.5, ESM and OpenEnv. Seeds now keep their status across renames, and the sync log lists them so the names can be updated.
+- Seven of the seeds added in v1.1.0 use the current repository names. GraphCast is part of `google-deepmind/weathernext`, which was already a seed.
+
 ## [v1.1.0] — 2026-12-23
 
 A cleaner catalog, a site that opens in seconds on a phone, and access for AI agents.

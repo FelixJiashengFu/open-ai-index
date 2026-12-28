@@ -1,39 +1,39 @@
 {
-  "generated_at": "2026-12-24T04:01:51Z",
+  "generated_at": "2026-12-28T13:48:50Z",
   "mode": "weekly",
   "reclassified": false,
-  "total_repos": 82212,
-  "github_count": 50854,
-  "non_github_count": 31358,
-  "github_before_reclassify": 61055,
+  "total_repos": 81502,
+  "github_count": 49555,
+  "non_github_count": 31947,
+  "github_before_reclassify": 61499,
   "github_purged_count": 0,
-  "carried_over_non_github": 19608,
+  "carried_over_non_github": 20275,
   "carried_over_purged": 0,
-  "filtered_out_count": 10964,
+  "filtered_out_count": 12713,
   "top_reject_reasons": {
-    "catalog_budget": 10101,
-    "insufficient_evidence": 547,
-    "non_github_no_ai_evidence": 190,
-    "star_farm": 100,
+    "catalog_budget": 11843,
+    "insufficient_evidence": 544,
+    "non_github_no_ai_evidence": 199,
+    "star_farm": 101,
     "empty_record": 8,
-    "spam:ai humanizer": 3,
-    "spam:nsfw": 3,
+    "spam:nsfw": 4,
     "trap:type inference": 3,
+    "spam:ai humanizer": 2,
     "spam:jailbreak prompts": 2,
     "spam:pump.fun": 2,
     "spam:aimbot": 1,
-    "spam:jailbreak prompt": 1,
     "spam:like bot": 1,
     "spam:memecoin": 1,
-    "spam:reverse engineered api": 1
+    "spam:reverse engineered api": 1,
+    "spam:rug pull": 1
   },
   "star_farms": [
     {
       "marker": "ai-api-gateway",
-      "repos": 79,
+      "repos": 80,
       "owners": 66,
-      "stars_p25": 72.5,
-      "stars_p75": 82.5,
+      "stars_p25": 72.8,
+      "stars_p75": 82.2,
       "samples": [
         "apimart-API-Gateway/grok-image-api",
         "apimart-awesome-ai-api-proxy/nano-banana-pro-api",
@@ -42,95 +42,95 @@
     }
   ],
   "package_metrics": {
-    "kept": 1882,
-    "zeroed": 156,
+    "kept": 1931,
+    "zeroed": 160,
     "folded": 6,
     "placeholders": 0,
     "mirrors": 0,
-    "foreign_installs": 392,
+    "foreign_installs": 385,
     "official_installs": 187
   },
   "top_dropped_github_samples": [],
   "hygiene": {
-    "unspecified_license_count": 19543,
-    "unspecified_license_pct": 23.77,
-    "other_language_count": 12789,
-    "other_language_pct": 15.56,
+    "unspecified_license_count": 19343,
+    "unspecified_license_pct": 23.73,
+    "other_language_count": 12974,
+    "other_language_pct": 15.92,
     "malformed_homepage_count": 0,
     "case_duplicate_licenses": 0,
     "case_duplicate_languages": 0,
-    "unique_full_names": 82212
+    "unique_full_names": 81502
   },
   "platforms": {
-    "github": 50854,
-    "huggingface": 14229,
-    "hf-datasets": 6197,
-    "hf-spaces": 2186,
-    "model-hubs": 1097,
-    "pypi": 2749,
-    "packages": 2844,
-    "gitlab": 1261,
+    "github": 49555,
+    "huggingface": 14347,
+    "hf-datasets": 6454,
+    "hf-spaces": 2246,
+    "model-hubs": 1101,
+    "pypi": 2801,
+    "packages": 2938,
+    "gitlab": 1265,
     "zenodo": 790,
     "academic-web": 5
   },
   "domains": {
-    "llm-foundation": 14259,
-    "inference-serving": 7314,
-    "agents-apps": 22756,
-    "dl-frameworks": 3422,
-    "classical-ml": 4828,
-    "computer-vision": 8685,
-    "generative-media": 8330,
-    "speech-audio": 4988,
-    "nlp": 5444,
-    "rl-robotics": 3690,
-    "mlops-data": 3261,
-    "evaluation-safety": 4645,
-    "datasets-data": 7364,
-    "graph-science-ml": 3024,
-    "general-education": 9319
+    "llm-foundation": 14108,
+    "inference-serving": 7313,
+    "agents-apps": 22741,
+    "dl-frameworks": 3322,
+    "classical-ml": 4765,
+    "computer-vision": 8542,
+    "generative-media": 8091,
+    "speech-audio": 5006,
+    "nlp": 5348,
+    "rl-robotics": 3610,
+    "mlops-data": 3225,
+    "evaluation-safety": 4634,
+    "datasets-data": 7588,
+    "graph-science-ml": 2957,
+    "general-education": 9046
   },
   "thinnest_subcategories": [
     {
       "id": "feature-stores-versioning",
-      "count": 132
+      "count": 134
     },
     {
       "id": "scientific-ml",
-      "count": 256
+      "count": 252
     },
     {
       "id": "distributed-training",
-      "count": 262
+      "count": 260
+    },
+    {
+      "id": "experiment-tracking",
+      "count": 273
     },
     {
       "id": "data-collection-tools",
       "count": 277
     },
     {
-      "id": "experiment-tracking",
-      "count": 286
+      "id": "adversarial-robustness",
+      "count": 302
     },
     {
       "id": "weather-earth-ml",
-      "count": 313
-    },
-    {
-      "id": "adversarial-robustness",
-      "count": 316
+      "count": 310
     },
     {
       "id": "data-labeling",
-      "count": 340
+      "count": 335
     },
     {
       "id": "anomaly-detection",
-      "count": 344
+      "count": 339
     },
     {
       "id": "game-ai-multiagent",
-      "count": 368
+      "count": 367
     }
   ],
-  "repos_json_bytes": 30396781
+  "repos_json_bytes": 30401927
 }

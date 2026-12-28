@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 724" role="img" lang="zh" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" fill="currentColor">
 <title id="title">人工智能开源项目的领域分布与交集</title>
-<desc id="desc">共收录 82,212 条记录，涵盖 15 个领域。其中 24,286 条（29.5%）涉及多个领域。</desc>
+<desc id="desc">共收录 81,502 条记录，涵盖 15 个领域。其中 24,027 条（29.5%）涉及多个领域。</desc>
 <style>.paper{color:#fcfcfa}.ink{color:#182731}.muted{color:#536472}.axis{color:#70818c}.rule{color:#bcc7cb}.grid{color:#dee4e5}.bar{color:#405f73}.accent{color:#006d6b}.heat1{color:#e1edeb}.heat2{color:#bad9d4}.heat3{color:#80b9b1}.heat4{color:#3d9188}.heat5{color:#005c5b}@media (prefers-color-scheme:dark){.paper{color:#10151b}.ink{color:#eef2f4}.muted{color:#a7b5c1}.axis{color:#8899a8}.rule{color:#394651}.grid{color:#28333e}.bar{color:#91afc3}.accent{color:#6ed2bf}.heat1{color:#20333c}.heat2{color:#2c5057}.heat3{color:#3b797a}.heat4{color:#57a69d}.heat5{color:#90e1cd}}text{font-variant-numeric:tabular-nums}</style>
 <rect class="paper" x="0" y="0" width="1100.00" height="724"></rect>
 <text class="accent" x="32" y="53" font-size="24" text-anchor="start" font-family="Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', SimSun, serif" font-weight="600">图 1</text>
 <path class="rule" d="M116 28L116 57" fill="none" stroke="currentColor" stroke-width="1.4"/>
 <text class="ink" x="139" y="55" font-size="34" text-anchor="start" font-family="Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', SimSun, serif" font-weight="600">人工智能开源项目的领域分布与交集</text>
-<text class="muted" x="1068" y="51" font-size="16" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">2026-12-24</text>
-<text class="muted" x="32" y="94" font-size="18" text-anchor="start">共收录 82,212 条记录，涵盖 15 个领域。其中 24,286 条（29.5%）涉及多个领域。</text>
+<text class="muted" x="1068" y="51" font-size="16" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">2026-12-28</text>
+<text class="muted" x="32" y="94" font-size="18" text-anchor="start">共收录 81,502 条记录，涵盖 15 个领域。其中 24,027 条（29.5%）涉及多个领域。</text>
 <path class="axis" d="M32 119L1068 119" fill="none" stroke="currentColor" stroke-width="1.3"/>
 <text class="accent" x="32" y="157" font-size="18" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-weight="600">A</text>
 <text class="ink" x="61" y="157" font-size="20" text-anchor="start" font-weight="600">各领域收录量</text>
@@ -24,318 +24,318 @@
 <text class="muted" x="481" y="191" font-size="14" text-anchor="middle">30,000</text>
 <text class="muted" x="32" y="228" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">01</text>
 <text class="ink" x="66" y="229" font-size="16.5" text-anchor="start">智能体与大模型应用</text>
-<rect class="bar" x="299" y="217" width="138.05" height="12"><title>智能体与大模型应用</title></rect>
-<text class="ink" x="555" y="229" font-size="17" text-anchor="end" font-weight="600">22,756</text>
-<text class="muted" x="644" y="229" font-size="16" text-anchor="end">27.7%</text>
+<rect class="bar" x="299" y="217" width="137.96" height="12"><title>智能体与大模型应用</title></rect>
+<text class="ink" x="555" y="229" font-size="17" text-anchor="end" font-weight="600">22,741</text>
+<text class="muted" x="644" y="229" font-size="16" text-anchor="end">27.9%</text>
 <text class="muted" x="689" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">01</text>
 <path class="axis" d="M681 215L697 231" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat5" x="703" y="210" width="24.00" height="26"><title>智能体与大模型应用 × 大语言模型与基础模型 · 1,778</title></rect>
-<rect class="heat5" x="729" y="210" width="24.00" height="26"><title>智能体与大模型应用 × 综合、学习资源与论文复现 · 1,010</title></rect>
-<rect class="heat4" x="755" y="210" width="24.00" height="26"><title>智能体与大模型应用 × 计算机视觉 · 380</title></rect>
-<rect class="heat5" x="781" y="210" width="24.00" height="26"><title>智能体与大模型应用 × 生成式图像与视频 · 618</title></rect>
+<rect class="heat5" x="703" y="210" width="24.00" height="26"><title>智能体与大模型应用 × 大语言模型与基础模型 · 1,757</title></rect>
+<rect class="heat5" x="729" y="210" width="24.00" height="26"><title>智能体与大模型应用 × 综合、学习资源与论文复现 · 999</title></rect>
+<rect class="heat4" x="755" y="210" width="24.00" height="26"><title>智能体与大模型应用 × 计算机视觉 · 382</title></rect>
+<rect class="heat5" x="781" y="210" width="24.00" height="26"><title>智能体与大模型应用 × 生成式图像与视频 · 621</title></rect>
 <rect class="heat3" x="807" y="210" width="24.00" height="26"><title>智能体与大模型应用 × 数据集与数据工程 · 248</title></rect>
-<rect class="heat5" x="833" y="210" width="24.00" height="26"><title>智能体与大模型应用 × 推理、部署与加速 · 1,420</title></rect>
-<rect class="heat5" x="859" y="210" width="24.00" height="26"><title>智能体与大模型应用 × 自然语言处理 · 598</title></rect>
-<rect class="heat4" x="885" y="210" width="24.00" height="26"><title>智能体与大模型应用 × 语音与音频 · 439</title></rect>
-<rect class="heat4" x="911" y="210" width="24.00" height="26"><title>智能体与大模型应用 × 经典机器学习与数据科学 · 380</title></rect>
-<rect class="heat5" x="937" y="210" width="24.00" height="26"><title>智能体与大模型应用 × 评测、可解释与安全 · 1,013</title></rect>
-<rect class="heat4" x="963" y="210" width="24.00" height="26"><title>智能体与大模型应用 × 强化学习与机器人 · 364</title></rect>
-<rect class="heat3" x="989" y="210" width="24.00" height="26"><title>智能体与大模型应用 × 深度学习框架与训练 · 128</title></rect>
-<rect class="heat5" x="1015" y="210" width="24.00" height="26"><title>智能体与大模型应用 × MLOps 与 AI 基础设施 · 1,174</title></rect>
-<rect class="heat3" x="1041" y="210" width="24.00" height="26"><title>智能体与大模型应用 × 图学习与科学智能 · 225</title></rect>
+<rect class="heat5" x="833" y="210" width="24.00" height="26"><title>智能体与大模型应用 × 推理、部署与加速 · 1,430</title></rect>
+<rect class="heat5" x="859" y="210" width="24.00" height="26"><title>智能体与大模型应用 × 自然语言处理 · 592</title></rect>
+<rect class="heat4" x="885" y="210" width="24.00" height="26"><title>智能体与大模型应用 × 语音与音频 · 444</title></rect>
+<rect class="heat4" x="911" y="210" width="24.00" height="26"><title>智能体与大模型应用 × 经典机器学习与数据科学 · 381</title></rect>
+<rect class="heat5" x="937" y="210" width="24.00" height="26"><title>智能体与大模型应用 × 评测、可解释与安全 · 1,028</title></rect>
+<rect class="heat4" x="963" y="210" width="24.00" height="26"><title>智能体与大模型应用 × 强化学习与机器人 · 360</title></rect>
+<rect class="heat3" x="989" y="210" width="24.00" height="26"><title>智能体与大模型应用 × 深度学习框架与训练 · 124</title></rect>
+<rect class="heat5" x="1015" y="210" width="24.00" height="26"><title>智能体与大模型应用 × MLOps 与 AI 基础设施 · 1,171</title></rect>
+<rect class="heat3" x="1041" y="210" width="24.00" height="26"><title>智能体与大模型应用 × 图学习与科学智能 · 229</title></rect>
 <text class="muted" x="32" y="256" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">02</text>
 <text class="ink" x="66" y="257" font-size="16.5" text-anchor="start">大语言模型与基础模型</text>
-<rect class="bar" x="299" y="245" width="86.50" height="12"><title>大语言模型与基础模型</title></rect>
-<text class="ink" x="555" y="257" font-size="17" text-anchor="end" font-weight="600">14,259</text>
+<rect class="bar" x="299" y="245" width="85.59" height="12"><title>大语言模型与基础模型</title></rect>
+<text class="ink" x="555" y="257" font-size="17" text-anchor="end" font-weight="600">14,108</text>
 <text class="muted" x="644" y="257" font-size="16" text-anchor="end">17.3%</text>
 <text class="muted" x="715" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">02</text>
-<rect class="heat5" x="677" y="238" width="24.00" height="26"><title>大语言模型与基础模型 × 智能体与大模型应用 · 1,778</title></rect>
+<rect class="heat5" x="677" y="238" width="24.00" height="26"><title>大语言模型与基础模型 × 智能体与大模型应用 · 1,757</title></rect>
 <path class="axis" d="M707 243L723 259" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat5" x="729" y="238" width="24.00" height="26"><title>大语言模型与基础模型 × 综合、学习资源与论文复现 · 795</title></rect>
-<rect class="heat5" x="755" y="238" width="24.00" height="26"><title>大语言模型与基础模型 × 计算机视觉 · 610</title></rect>
-<rect class="heat4" x="781" y="238" width="24.00" height="26"><title>大语言模型与基础模型 × 生成式图像与视频 · 469</title></rect>
-<rect class="heat3" x="807" y="238" width="24.00" height="26"><title>大语言模型与基础模型 × 数据集与数据工程 · 173</title></rect>
-<rect class="heat5" x="833" y="238" width="24.00" height="26"><title>大语言模型与基础模型 × 推理、部署与加速 · 1,698</title></rect>
-<rect class="heat5" x="859" y="238" width="24.00" height="26"><title>大语言模型与基础模型 × 自然语言处理 · 566</title></rect>
-<rect class="heat3" x="885" y="238" width="24.00" height="26"><title>大语言模型与基础模型 × 语音与音频 · 224</title></rect>
-<rect class="heat4" x="911" y="238" width="24.00" height="26"><title>大语言模型与基础模型 × 经典机器学习与数据科学 · 317</title></rect>
-<rect class="heat4" x="937" y="238" width="24.00" height="26"><title>大语言模型与基础模型 × 评测、可解释与安全 · 389</title></rect>
-<rect class="heat4" x="963" y="238" width="24.00" height="26"><title>大语言模型与基础模型 × 强化学习与机器人 · 313</title></rect>
-<rect class="heat3" x="989" y="238" width="24.00" height="26"><title>大语言模型与基础模型 × 深度学习框架与训练 · 220</title></rect>
-<rect class="heat4" x="1015" y="238" width="24.00" height="26"><title>大语言模型与基础模型 × MLOps 与 AI 基础设施 · 325</title></rect>
-<rect class="heat3" x="1041" y="238" width="24.00" height="26"><title>大语言模型与基础模型 × 图学习与科学智能 · 219</title></rect>
+<rect class="heat5" x="729" y="238" width="24.00" height="26"><title>大语言模型与基础模型 × 综合、学习资源与论文复现 · 773</title></rect>
+<rect class="heat5" x="755" y="238" width="24.00" height="26"><title>大语言模型与基础模型 × 计算机视觉 · 593</title></rect>
+<rect class="heat4" x="781" y="238" width="24.00" height="26"><title>大语言模型与基础模型 × 生成式图像与视频 · 455</title></rect>
+<rect class="heat3" x="807" y="238" width="24.00" height="26"><title>大语言模型与基础模型 × 数据集与数据工程 · 168</title></rect>
+<rect class="heat5" x="833" y="238" width="24.00" height="26"><title>大语言模型与基础模型 × 推理、部署与加速 · 1,715</title></rect>
+<rect class="heat5" x="859" y="238" width="24.00" height="26"><title>大语言模型与基础模型 × 自然语言处理 · 550</title></rect>
+<rect class="heat3" x="885" y="238" width="24.00" height="26"><title>大语言模型与基础模型 × 语音与音频 · 219</title></rect>
+<rect class="heat4" x="911" y="238" width="24.00" height="26"><title>大语言模型与基础模型 × 经典机器学习与数据科学 · 313</title></rect>
+<rect class="heat4" x="937" y="238" width="24.00" height="26"><title>大语言模型与基础模型 × 评测、可解释与安全 · 376</title></rect>
+<rect class="heat4" x="963" y="238" width="24.00" height="26"><title>大语言模型与基础模型 × 强化学习与机器人 · 292</title></rect>
+<rect class="heat3" x="989" y="238" width="24.00" height="26"><title>大语言模型与基础模型 × 深度学习框架与训练 · 213</title></rect>
+<rect class="heat4" x="1015" y="238" width="24.00" height="26"><title>大语言模型与基础模型 × MLOps 与 AI 基础设施 · 318</title></rect>
+<rect class="heat3" x="1041" y="238" width="24.00" height="26"><title>大语言模型与基础模型 × 图学习与科学智能 · 208</title></rect>
 <text class="muted" x="32" y="284" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">03</text>
 <text class="ink" x="66" y="285" font-size="16.5" text-anchor="start">综合、学习资源与论文复现</text>
-<rect class="bar" x="299" y="273" width="56.54" height="12"><title>综合、学习资源与论文复现</title></rect>
-<text class="ink" x="555" y="285" font-size="17" text-anchor="end" font-weight="600">9,319</text>
-<text class="muted" x="644" y="285" font-size="16" text-anchor="end">11.3%</text>
+<rect class="bar" x="299" y="273" width="54.88" height="12"><title>综合、学习资源与论文复现</title></rect>
+<text class="ink" x="555" y="285" font-size="17" text-anchor="end" font-weight="600">9,046</text>
+<text class="muted" x="644" y="285" font-size="16" text-anchor="end">11.1%</text>
 <text class="muted" x="741" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">03</text>
-<rect class="heat5" x="677" y="266" width="24.00" height="26"><title>综合、学习资源与论文复现 × 智能体与大模型应用 · 1,010</title></rect>
-<rect class="heat5" x="703" y="266" width="24.00" height="26"><title>综合、学习资源与论文复现 × 大语言模型与基础模型 · 795</title></rect>
+<rect class="heat5" x="677" y="266" width="24.00" height="26"><title>综合、学习资源与论文复现 × 智能体与大模型应用 · 999</title></rect>
+<rect class="heat5" x="703" y="266" width="24.00" height="26"><title>综合、学习资源与论文复现 × 大语言模型与基础模型 · 773</title></rect>
 <path class="axis" d="M733 271L749 287" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat5" x="755" y="266" width="24.00" height="26"><title>综合、学习资源与论文复现 × 计算机视觉 · 759</title></rect>
-<rect class="heat5" x="781" y="266" width="24.00" height="26"><title>综合、学习资源与论文复现 × 生成式图像与视频 · 523</title></rect>
-<rect class="heat3" x="807" y="266" width="24.00" height="26"><title>综合、学习资源与论文复现 × 数据集与数据工程 · 100</title></rect>
-<rect class="heat4" x="833" y="266" width="24.00" height="26"><title>综合、学习资源与论文复现 × 推理、部署与加速 · 309</title></rect>
-<rect class="heat4" x="859" y="266" width="24.00" height="26"><title>综合、学习资源与论文复现 × 自然语言处理 · 394</title></rect>
-<rect class="heat3" x="885" y="266" width="24.00" height="26"><title>综合、学习资源与论文复现 × 语音与音频 · 125</title></rect>
-<rect class="heat4" x="911" y="266" width="24.00" height="26"><title>综合、学习资源与论文复现 × 经典机器学习与数据科学 · 433</title></rect>
-<rect class="heat4" x="937" y="266" width="24.00" height="26"><title>综合、学习资源与论文复现 × 评测、可解释与安全 · 262</title></rect>
-<rect class="heat4" x="963" y="266" width="24.00" height="26"><title>综合、学习资源与论文复现 × 强化学习与机器人 · 366</title></rect>
-<rect class="heat4" x="989" y="266" width="24.00" height="26"><title>综合、学习资源与论文复现 × 深度学习框架与训练 · 393</title></rect>
-<rect class="heat3" x="1015" y="266" width="24.00" height="26"><title>综合、学习资源与论文复现 × MLOps 与 AI 基础设施 · 142</title></rect>
-<rect class="heat4" x="1041" y="266" width="24.00" height="26"><title>综合、学习资源与论文复现 × 图学习与科学智能 · 279</title></rect>
+<rect class="heat5" x="755" y="266" width="24.00" height="26"><title>综合、学习资源与论文复现 × 计算机视觉 · 734</title></rect>
+<rect class="heat4" x="781" y="266" width="24.00" height="26"><title>综合、学习资源与论文复现 × 生成式图像与视频 · 492</title></rect>
+<rect class="heat2" x="807" y="266" width="24.00" height="26"><title>综合、学习资源与论文复现 × 数据集与数据工程 · 94</title></rect>
+<rect class="heat4" x="833" y="266" width="24.00" height="26"><title>综合、学习资源与论文复现 × 推理、部署与加速 · 298</title></rect>
+<rect class="heat4" x="859" y="266" width="24.00" height="26"><title>综合、学习资源与论文复现 × 自然语言处理 · 375</title></rect>
+<rect class="heat3" x="885" y="266" width="24.00" height="26"><title>综合、学习资源与论文复现 × 语音与音频 · 126</title></rect>
+<rect class="heat4" x="911" y="266" width="24.00" height="26"><title>综合、学习资源与论文复现 × 经典机器学习与数据科学 · 420</title></rect>
+<rect class="heat4" x="937" y="266" width="24.00" height="26"><title>综合、学习资源与论文复现 × 评测、可解释与安全 · 256</title></rect>
+<rect class="heat4" x="963" y="266" width="24.00" height="26"><title>综合、学习资源与论文复现 × 强化学习与机器人 · 352</title></rect>
+<rect class="heat4" x="989" y="266" width="24.00" height="26"><title>综合、学习资源与论文复现 × 深度学习框架与训练 · 384</title></rect>
+<rect class="heat3" x="1015" y="266" width="24.00" height="26"><title>综合、学习资源与论文复现 × MLOps 与 AI 基础设施 · 138</title></rect>
+<rect class="heat4" x="1041" y="266" width="24.00" height="26"><title>综合、学习资源与论文复现 × 图学习与科学智能 · 268</title></rect>
 <text class="muted" x="32" y="312" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">04</text>
 <text class="ink" x="66" y="313" font-size="16.5" text-anchor="start">计算机视觉</text>
-<rect class="bar" x="299" y="301" width="52.69" height="12"><title>计算机视觉</title></rect>
-<text class="ink" x="555" y="313" font-size="17" text-anchor="end" font-weight="600">8,685</text>
-<text class="muted" x="644" y="313" font-size="16" text-anchor="end">10.6%</text>
+<rect class="bar" x="299" y="301" width="51.82" height="12"><title>计算机视觉</title></rect>
+<text class="ink" x="555" y="313" font-size="17" text-anchor="end" font-weight="600">8,542</text>
+<text class="muted" x="644" y="313" font-size="16" text-anchor="end">10.5%</text>
 <text class="muted" x="767" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">04</text>
-<rect class="heat4" x="677" y="294" width="24.00" height="26"><title>计算机视觉 × 智能体与大模型应用 · 380</title></rect>
-<rect class="heat5" x="703" y="294" width="24.00" height="26"><title>计算机视觉 × 大语言模型与基础模型 · 610</title></rect>
-<rect class="heat5" x="729" y="294" width="24.00" height="26"><title>计算机视觉 × 综合、学习资源与论文复现 · 759</title></rect>
+<rect class="heat4" x="677" y="294" width="24.00" height="26"><title>计算机视觉 × 智能体与大模型应用 · 382</title></rect>
+<rect class="heat5" x="703" y="294" width="24.00" height="26"><title>计算机视觉 × 大语言模型与基础模型 · 593</title></rect>
+<rect class="heat5" x="729" y="294" width="24.00" height="26"><title>计算机视觉 × 综合、学习资源与论文复现 · 734</title></rect>
 <path class="axis" d="M759 299L775 315" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat5" x="781" y="294" width="24.00" height="26"><title>计算机视觉 × 生成式图像与视频 · 695</title></rect>
-<rect class="heat3" x="807" y="294" width="24.00" height="26"><title>计算机视觉 × 数据集与数据工程 · 200</title></rect>
-<rect class="heat5" x="833" y="294" width="24.00" height="26"><title>计算机视觉 × 推理、部署与加速 · 728</title></rect>
+<rect class="heat5" x="781" y="294" width="24.00" height="26"><title>计算机视觉 × 生成式图像与视频 · 667</title></rect>
+<rect class="heat3" x="807" y="294" width="24.00" height="26"><title>计算机视觉 × 数据集与数据工程 · 195</title></rect>
+<rect class="heat5" x="833" y="294" width="24.00" height="26"><title>计算机视觉 × 推理、部署与加速 · 727</title></rect>
 <rect class="heat4" x="859" y="294" width="24.00" height="26"><title>计算机视觉 × 自然语言处理 · 297</title></rect>
-<rect class="heat3" x="885" y="294" width="24.00" height="26"><title>计算机视觉 × 语音与音频 · 158</title></rect>
-<rect class="heat4" x="911" y="294" width="24.00" height="26"><title>计算机视觉 × 经典机器学习与数据科学 · 330</title></rect>
-<rect class="heat3" x="937" y="294" width="24.00" height="26"><title>计算机视觉 × 评测、可解释与安全 · 243</title></rect>
-<rect class="heat4" x="963" y="294" width="24.00" height="26"><title>计算机视觉 × 强化学习与机器人 · 427</title></rect>
-<rect class="heat4" x="989" y="294" width="24.00" height="26"><title>计算机视觉 × 深度学习框架与训练 · 427</title></rect>
-<rect class="heat3" x="1015" y="294" width="24.00" height="26"><title>计算机视觉 × MLOps 与 AI 基础设施 · 177</title></rect>
-<rect class="heat4" x="1041" y="294" width="24.00" height="26"><title>计算机视觉 × 图学习与科学智能 · 384</title></rect>
+<rect class="heat3" x="885" y="294" width="24.00" height="26"><title>计算机视觉 × 语音与音频 · 157</title></rect>
+<rect class="heat4" x="911" y="294" width="24.00" height="26"><title>计算机视觉 × 经典机器学习与数据科学 · 327</title></rect>
+<rect class="heat3" x="937" y="294" width="24.00" height="26"><title>计算机视觉 × 评测、可解释与安全 · 241</title></rect>
+<rect class="heat4" x="963" y="294" width="24.00" height="26"><title>计算机视觉 × 强化学习与机器人 · 422</title></rect>
+<rect class="heat4" x="989" y="294" width="24.00" height="26"><title>计算机视觉 × 深度学习框架与训练 · 416</title></rect>
+<rect class="heat3" x="1015" y="294" width="24.00" height="26"><title>计算机视觉 × MLOps 与 AI 基础设施 · 175</title></rect>
+<rect class="heat4" x="1041" y="294" width="24.00" height="26"><title>计算机视觉 × 图学习与科学智能 · 372</title></rect>
 <text class="muted" x="32" y="340" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">05</text>
 <text class="ink" x="66" y="341" font-size="16.5" text-anchor="start">生成式图像与视频</text>
-<rect class="bar" x="299" y="329" width="50.54" height="12"><title>生成式图像与视频</title></rect>
-<text class="ink" x="555" y="341" font-size="17" text-anchor="end" font-weight="600">8,330</text>
-<text class="muted" x="644" y="341" font-size="16" text-anchor="end">10.1%</text>
+<rect class="bar" x="299" y="329" width="49.09" height="12"><title>生成式图像与视频</title></rect>
+<text class="ink" x="555" y="341" font-size="17" text-anchor="end" font-weight="600">8,091</text>
+<text class="muted" x="644" y="341" font-size="16" text-anchor="end">9.9%</text>
 <text class="muted" x="793" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">05</text>
-<rect class="heat5" x="677" y="322" width="24.00" height="26"><title>生成式图像与视频 × 智能体与大模型应用 · 618</title></rect>
-<rect class="heat4" x="703" y="322" width="24.00" height="26"><title>生成式图像与视频 × 大语言模型与基础模型 · 469</title></rect>
-<rect class="heat5" x="729" y="322" width="24.00" height="26"><title>生成式图像与视频 × 综合、学习资源与论文复现 · 523</title></rect>
-<rect class="heat5" x="755" y="322" width="24.00" height="26"><title>生成式图像与视频 × 计算机视觉 · 695</title></rect>
+<rect class="heat5" x="677" y="322" width="24.00" height="26"><title>生成式图像与视频 × 智能体与大模型应用 · 621</title></rect>
+<rect class="heat4" x="703" y="322" width="24.00" height="26"><title>生成式图像与视频 × 大语言模型与基础模型 · 455</title></rect>
+<rect class="heat4" x="729" y="322" width="24.00" height="26"><title>生成式图像与视频 × 综合、学习资源与论文复现 · 492</title></rect>
+<rect class="heat5" x="755" y="322" width="24.00" height="26"><title>生成式图像与视频 × 计算机视觉 · 667</title></rect>
 <path class="axis" d="M785 327L801 343" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat2" x="807" y="322" width="24.00" height="26"><title>生成式图像与视频 × 数据集与数据工程 · 62</title></rect>
-<rect class="heat4" x="833" y="322" width="24.00" height="26"><title>生成式图像与视频 × 推理、部署与加速 · 438</title></rect>
-<rect class="heat2" x="859" y="322" width="24.00" height="26"><title>生成式图像与视频 × 自然语言处理 · 54</title></rect>
-<rect class="heat4" x="885" y="322" width="24.00" height="26"><title>生成式图像与视频 × 语音与音频 · 292</title></rect>
-<rect class="heat3" x="911" y="322" width="24.00" height="26"><title>生成式图像与视频 × 经典机器学习与数据科学 · 106</title></rect>
-<rect class="heat3" x="937" y="322" width="24.00" height="26"><title>生成式图像与视频 × 评测、可解释与安全 · 182</title></rect>
-<rect class="heat3" x="963" y="322" width="24.00" height="26"><title>生成式图像与视频 × 强化学习与机器人 · 168</title></rect>
-<rect class="heat3" x="989" y="322" width="24.00" height="26"><title>生成式图像与视频 × 深度学习框架与训练 · 162</title></rect>
+<rect class="heat2" x="807" y="322" width="24.00" height="26"><title>生成式图像与视频 × 数据集与数据工程 · 60</title></rect>
+<rect class="heat4" x="833" y="322" width="24.00" height="26"><title>生成式图像与视频 × 推理、部署与加速 · 435</title></rect>
+<rect class="heat2" x="859" y="322" width="24.00" height="26"><title>生成式图像与视频 × 自然语言处理 · 51</title></rect>
+<rect class="heat4" x="885" y="322" width="24.00" height="26"><title>生成式图像与视频 × 语音与音频 · 284</title></rect>
+<rect class="heat3" x="911" y="322" width="24.00" height="26"><title>生成式图像与视频 × 经典机器学习与数据科学 · 101</title></rect>
+<rect class="heat3" x="937" y="322" width="24.00" height="26"><title>生成式图像与视频 × 评测、可解释与安全 · 175</title></rect>
+<rect class="heat3" x="963" y="322" width="24.00" height="26"><title>生成式图像与视频 × 强化学习与机器人 · 163</title></rect>
+<rect class="heat3" x="989" y="322" width="24.00" height="26"><title>生成式图像与视频 × 深度学习框架与训练 · 157</title></rect>
 <rect class="heat2" x="1015" y="322" width="24.00" height="26"><title>生成式图像与视频 × MLOps 与 AI 基础设施 · 56</title></rect>
-<rect class="heat3" x="1041" y="322" width="24.00" height="26"><title>生成式图像与视频 × 图学习与科学智能 · 116</title></rect>
+<rect class="heat3" x="1041" y="322" width="24.00" height="26"><title>生成式图像与视频 × 图学习与科学智能 · 106</title></rect>
 <text class="muted" x="32" y="368" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">06</text>
 <text class="ink" x="66" y="369" font-size="16.5" text-anchor="start">数据集与数据工程</text>
-<rect class="bar" x="299" y="357" width="44.67" height="12"><title>数据集与数据工程</title></rect>
-<text class="ink" x="555" y="369" font-size="17" text-anchor="end" font-weight="600">7,364</text>
-<text class="muted" x="644" y="369" font-size="16" text-anchor="end">9.0%</text>
+<rect class="bar" x="299" y="357" width="46.03" height="12"><title>数据集与数据工程</title></rect>
+<text class="ink" x="555" y="369" font-size="17" text-anchor="end" font-weight="600">7,588</text>
+<text class="muted" x="644" y="369" font-size="16" text-anchor="end">9.3%</text>
 <text class="muted" x="819" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">06</text>
 <rect class="heat3" x="677" y="350" width="24.00" height="26"><title>数据集与数据工程 × 智能体与大模型应用 · 248</title></rect>
-<rect class="heat3" x="703" y="350" width="24.00" height="26"><title>数据集与数据工程 × 大语言模型与基础模型 · 173</title></rect>
-<rect class="heat3" x="729" y="350" width="24.00" height="26"><title>数据集与数据工程 × 综合、学习资源与论文复现 · 100</title></rect>
-<rect class="heat3" x="755" y="350" width="24.00" height="26"><title>数据集与数据工程 × 计算机视觉 · 200</title></rect>
-<rect class="heat2" x="781" y="350" width="24.00" height="26"><title>数据集与数据工程 × 生成式图像与视频 · 62</title></rect>
+<rect class="heat3" x="703" y="350" width="24.00" height="26"><title>数据集与数据工程 × 大语言模型与基础模型 · 168</title></rect>
+<rect class="heat2" x="729" y="350" width="24.00" height="26"><title>数据集与数据工程 × 综合、学习资源与论文复现 · 94</title></rect>
+<rect class="heat3" x="755" y="350" width="24.00" height="26"><title>数据集与数据工程 × 计算机视觉 · 195</title></rect>
+<rect class="heat2" x="781" y="350" width="24.00" height="26"><title>数据集与数据工程 × 生成式图像与视频 · 60</title></rect>
 <path class="axis" d="M811 355L827 371" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat2" x="833" y="350" width="24.00" height="26"><title>数据集与数据工程 × 推理、部署与加速 · 49</title></rect>
-<rect class="heat3" x="859" y="350" width="24.00" height="26"><title>数据集与数据工程 × 自然语言处理 · 150</title></rect>
-<rect class="heat4" x="885" y="350" width="24.00" height="26"><title>数据集与数据工程 × 语音与音频 · 318</title></rect>
+<rect class="heat2" x="833" y="350" width="24.00" height="26"><title>数据集与数据工程 × 推理、部署与加速 · 50</title></rect>
+<rect class="heat3" x="859" y="350" width="24.00" height="26"><title>数据集与数据工程 × 自然语言处理 · 145</title></rect>
+<rect class="heat4" x="885" y="350" width="24.00" height="26"><title>数据集与数据工程 × 语音与音频 · 333</title></rect>
 <rect class="heat3" x="911" y="350" width="24.00" height="26"><title>数据集与数据工程 × 经典机器学习与数据科学 · 102</title></rect>
-<rect class="heat5" x="937" y="350" width="24.00" height="26"><title>数据集与数据工程 × 评测、可解释与安全 · 879</title></rect>
-<rect class="heat4" x="963" y="350" width="24.00" height="26"><title>数据集与数据工程 × 强化学习与机器人 · 422</title></rect>
+<rect class="heat5" x="937" y="350" width="24.00" height="26"><title>数据集与数据工程 × 评测、可解释与安全 · 904</title></rect>
+<rect class="heat4" x="963" y="350" width="24.00" height="26"><title>数据集与数据工程 × 强化学习与机器人 · 432</title></rect>
 <rect class="heat2" x="989" y="350" width="24.00" height="26"><title>数据集与数据工程 × 深度学习框架与训练 · 52</title></rect>
-<rect class="heat2" x="1015" y="350" width="24.00" height="26"><title>数据集与数据工程 × MLOps 与 AI 基础设施 · 53</title></rect>
-<rect class="heat4" x="1041" y="350" width="24.00" height="26"><title>数据集与数据工程 × 图学习与科学智能 · 330</title></rect>
+<rect class="heat2" x="1015" y="350" width="24.00" height="26"><title>数据集与数据工程 × MLOps 与 AI 基础设施 · 55</title></rect>
+<rect class="heat4" x="1041" y="350" width="24.00" height="26"><title>数据集与数据工程 × 图学习与科学智能 · 335</title></rect>
 <text class="muted" x="32" y="396" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">07</text>
 <text class="ink" x="66" y="397" font-size="16.5" text-anchor="start">推理、部署与加速</text>
 <rect class="bar" x="299" y="385" width="44.37" height="12"><title>推理、部署与加速</title></rect>
-<text class="ink" x="555" y="397" font-size="17" text-anchor="end" font-weight="600">7,314</text>
-<text class="muted" x="644" y="397" font-size="16" text-anchor="end">8.9%</text>
+<text class="ink" x="555" y="397" font-size="17" text-anchor="end" font-weight="600">7,313</text>
+<text class="muted" x="644" y="397" font-size="16" text-anchor="end">9.0%</text>
 <text class="muted" x="845" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">07</text>
-<rect class="heat5" x="677" y="378" width="24.00" height="26"><title>推理、部署与加速 × 智能体与大模型应用 · 1,420</title></rect>
-<rect class="heat5" x="703" y="378" width="24.00" height="26"><title>推理、部署与加速 × 大语言模型与基础模型 · 1,698</title></rect>
-<rect class="heat4" x="729" y="378" width="24.00" height="26"><title>推理、部署与加速 × 综合、学习资源与论文复现 · 309</title></rect>
-<rect class="heat5" x="755" y="378" width="24.00" height="26"><title>推理、部署与加速 × 计算机视觉 · 728</title></rect>
-<rect class="heat4" x="781" y="378" width="24.00" height="26"><title>推理、部署与加速 × 生成式图像与视频 · 438</title></rect>
-<rect class="heat2" x="807" y="378" width="24.00" height="26"><title>推理、部署与加速 × 数据集与数据工程 · 49</title></rect>
+<rect class="heat5" x="677" y="378" width="24.00" height="26"><title>推理、部署与加速 × 智能体与大模型应用 · 1,430</title></rect>
+<rect class="heat5" x="703" y="378" width="24.00" height="26"><title>推理、部署与加速 × 大语言模型与基础模型 · 1,715</title></rect>
+<rect class="heat4" x="729" y="378" width="24.00" height="26"><title>推理、部署与加速 × 综合、学习资源与论文复现 · 298</title></rect>
+<rect class="heat5" x="755" y="378" width="24.00" height="26"><title>推理、部署与加速 × 计算机视觉 · 727</title></rect>
+<rect class="heat4" x="781" y="378" width="24.00" height="26"><title>推理、部署与加速 × 生成式图像与视频 · 435</title></rect>
+<rect class="heat2" x="807" y="378" width="24.00" height="26"><title>推理、部署与加速 × 数据集与数据工程 · 50</title></rect>
 <path class="axis" d="M837 383L853 399" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat3" x="859" y="378" width="24.00" height="26"><title>推理、部署与加速 × 自然语言处理 · 222</title></rect>
-<rect class="heat4" x="885" y="378" width="24.00" height="26"><title>推理、部署与加速 × 语音与音频 · 492</title></rect>
+<rect class="heat3" x="859" y="378" width="24.00" height="26"><title>推理、部署与加速 × 自然语言处理 · 216</title></rect>
+<rect class="heat4" x="885" y="378" width="24.00" height="26"><title>推理、部署与加速 × 语音与音频 · 495</title></rect>
 <rect class="heat3" x="911" y="378" width="24.00" height="26"><title>推理、部署与加速 × 经典机器学习与数据科学 · 184</title></rect>
 <rect class="heat4" x="937" y="378" width="24.00" height="26"><title>推理、部署与加速 × 评测、可解释与安全 · 282</title></rect>
-<rect class="heat3" x="963" y="378" width="24.00" height="26"><title>推理、部署与加速 × 强化学习与机器人 · 130</title></rect>
-<rect class="heat4" x="989" y="378" width="24.00" height="26"><title>推理、部署与加速 × 深度学习框架与训练 · 258</title></rect>
-<rect class="heat4" x="1015" y="378" width="24.00" height="26"><title>推理、部署与加速 × MLOps 与 AI 基础设施 · 284</title></rect>
+<rect class="heat3" x="963" y="378" width="24.00" height="26"><title>推理、部署与加速 × 强化学习与机器人 · 133</title></rect>
+<rect class="heat4" x="989" y="378" width="24.00" height="26"><title>推理、部署与加速 × 深度学习框架与训练 · 252</title></rect>
+<rect class="heat4" x="1015" y="378" width="24.00" height="26"><title>推理、部署与加速 × MLOps 与 AI 基础设施 · 286</title></rect>
 <rect class="heat2" x="1041" y="378" width="24.00" height="26"><title>推理、部署与加速 × 图学习与科学智能 · 59</title></rect>
 <text class="muted" x="32" y="424" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">08</text>
 <text class="ink" x="66" y="425" font-size="16.5" text-anchor="start">自然语言处理</text>
-<rect class="bar" x="299" y="413" width="33.03" height="12"><title>自然语言处理</title></rect>
-<text class="ink" x="555" y="425" font-size="17" text-anchor="end" font-weight="600">5,444</text>
+<rect class="bar" x="299" y="413" width="32.44" height="12"><title>自然语言处理</title></rect>
+<text class="ink" x="555" y="425" font-size="17" text-anchor="end" font-weight="600">5,348</text>
 <text class="muted" x="644" y="425" font-size="16" text-anchor="end">6.6%</text>
 <text class="muted" x="871" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">08</text>
-<rect class="heat5" x="677" y="406" width="24.00" height="26"><title>自然语言处理 × 智能体与大模型应用 · 598</title></rect>
-<rect class="heat5" x="703" y="406" width="24.00" height="26"><title>自然语言处理 × 大语言模型与基础模型 · 566</title></rect>
-<rect class="heat4" x="729" y="406" width="24.00" height="26"><title>自然语言处理 × 综合、学习资源与论文复现 · 394</title></rect>
+<rect class="heat5" x="677" y="406" width="24.00" height="26"><title>自然语言处理 × 智能体与大模型应用 · 592</title></rect>
+<rect class="heat5" x="703" y="406" width="24.00" height="26"><title>自然语言处理 × 大语言模型与基础模型 · 550</title></rect>
+<rect class="heat4" x="729" y="406" width="24.00" height="26"><title>自然语言处理 × 综合、学习资源与论文复现 · 375</title></rect>
 <rect class="heat4" x="755" y="406" width="24.00" height="26"><title>自然语言处理 × 计算机视觉 · 297</title></rect>
-<rect class="heat2" x="781" y="406" width="24.00" height="26"><title>自然语言处理 × 生成式图像与视频 · 54</title></rect>
-<rect class="heat3" x="807" y="406" width="24.00" height="26"><title>自然语言处理 × 数据集与数据工程 · 150</title></rect>
-<rect class="heat3" x="833" y="406" width="24.00" height="26"><title>自然语言处理 × 推理、部署与加速 · 222</title></rect>
+<rect class="heat2" x="781" y="406" width="24.00" height="26"><title>自然语言处理 × 生成式图像与视频 · 51</title></rect>
+<rect class="heat3" x="807" y="406" width="24.00" height="26"><title>自然语言处理 × 数据集与数据工程 · 145</title></rect>
+<rect class="heat3" x="833" y="406" width="24.00" height="26"><title>自然语言处理 × 推理、部署与加速 · 216</title></rect>
 <path class="axis" d="M863 411L879 427" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat3" x="885" y="406" width="24.00" height="26"><title>自然语言处理 × 语音与音频 · 121</title></rect>
-<rect class="heat3" x="911" y="406" width="24.00" height="26"><title>自然语言处理 × 经典机器学习与数据科学 · 228</title></rect>
-<rect class="heat4" x="937" y="406" width="24.00" height="26"><title>自然语言处理 × 评测、可解释与安全 · 280</title></rect>
-<rect class="heat2" x="963" y="406" width="24.00" height="26"><title>自然语言处理 × 强化学习与机器人 · 66</title></rect>
-<rect class="heat3" x="989" y="406" width="24.00" height="26"><title>自然语言处理 × 深度学习框架与训练 · 158</title></rect>
-<rect class="heat3" x="1015" y="406" width="24.00" height="26"><title>自然语言处理 × MLOps 与 AI 基础设施 · 159</title></rect>
-<rect class="heat3" x="1041" y="406" width="24.00" height="26"><title>自然语言处理 × 图学习与科学智能 · 131</title></rect>
+<rect class="heat3" x="885" y="406" width="24.00" height="26"><title>自然语言处理 × 语音与音频 · 122</title></rect>
+<rect class="heat3" x="911" y="406" width="24.00" height="26"><title>自然语言处理 × 经典机器学习与数据科学 · 220</title></rect>
+<rect class="heat4" x="937" y="406" width="24.00" height="26"><title>自然语言处理 × 评测、可解释与安全 · 274</title></rect>
+<rect class="heat2" x="963" y="406" width="24.00" height="26"><title>自然语言处理 × 强化学习与机器人 · 64</title></rect>
+<rect class="heat3" x="989" y="406" width="24.00" height="26"><title>自然语言处理 × 深度学习框架与训练 · 156</title></rect>
+<rect class="heat3" x="1015" y="406" width="24.00" height="26"><title>自然语言处理 × MLOps 与 AI 基础设施 · 158</title></rect>
+<rect class="heat3" x="1041" y="406" width="24.00" height="26"><title>自然语言处理 × 图学习与科学智能 · 129</title></rect>
 <text class="muted" x="32" y="452" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">09</text>
 <text class="ink" x="66" y="453" font-size="16.5" text-anchor="start">语音与音频</text>
-<rect class="bar" x="299" y="441" width="30.26" height="12"><title>语音与音频</title></rect>
-<text class="ink" x="555" y="453" font-size="17" text-anchor="end" font-weight="600">4,988</text>
+<rect class="bar" x="299" y="441" width="30.37" height="12"><title>语音与音频</title></rect>
+<text class="ink" x="555" y="453" font-size="17" text-anchor="end" font-weight="600">5,006</text>
 <text class="muted" x="644" y="453" font-size="16" text-anchor="end">6.1%</text>
 <text class="muted" x="897" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">09</text>
-<rect class="heat4" x="677" y="434" width="24.00" height="26"><title>语音与音频 × 智能体与大模型应用 · 439</title></rect>
-<rect class="heat3" x="703" y="434" width="24.00" height="26"><title>语音与音频 × 大语言模型与基础模型 · 224</title></rect>
-<rect class="heat3" x="729" y="434" width="24.00" height="26"><title>语音与音频 × 综合、学习资源与论文复现 · 125</title></rect>
-<rect class="heat3" x="755" y="434" width="24.00" height="26"><title>语音与音频 × 计算机视觉 · 158</title></rect>
-<rect class="heat4" x="781" y="434" width="24.00" height="26"><title>语音与音频 × 生成式图像与视频 · 292</title></rect>
-<rect class="heat4" x="807" y="434" width="24.00" height="26"><title>语音与音频 × 数据集与数据工程 · 318</title></rect>
-<rect class="heat4" x="833" y="434" width="24.00" height="26"><title>语音与音频 × 推理、部署与加速 · 492</title></rect>
-<rect class="heat3" x="859" y="434" width="24.00" height="26"><title>语音与音频 × 自然语言处理 · 121</title></rect>
+<rect class="heat4" x="677" y="434" width="24.00" height="26"><title>语音与音频 × 智能体与大模型应用 · 444</title></rect>
+<rect class="heat3" x="703" y="434" width="24.00" height="26"><title>语音与音频 × 大语言模型与基础模型 · 219</title></rect>
+<rect class="heat3" x="729" y="434" width="24.00" height="26"><title>语音与音频 × 综合、学习资源与论文复现 · 126</title></rect>
+<rect class="heat3" x="755" y="434" width="24.00" height="26"><title>语音与音频 × 计算机视觉 · 157</title></rect>
+<rect class="heat4" x="781" y="434" width="24.00" height="26"><title>语音与音频 × 生成式图像与视频 · 284</title></rect>
+<rect class="heat4" x="807" y="434" width="24.00" height="26"><title>语音与音频 × 数据集与数据工程 · 333</title></rect>
+<rect class="heat4" x="833" y="434" width="24.00" height="26"><title>语音与音频 × 推理、部署与加速 · 495</title></rect>
+<rect class="heat3" x="859" y="434" width="24.00" height="26"><title>语音与音频 × 自然语言处理 · 122</title></rect>
 <path class="axis" d="M889 439L905 455" fill="none" stroke="currentColor" stroke-width="1.4"/>
 <rect class="heat2" x="911" y="434" width="24.00" height="26"><title>语音与音频 × 经典机器学习与数据科学 · 47</title></rect>
-<rect class="heat2" x="937" y="434" width="24.00" height="26"><title>语音与音频 × 评测、可解释与安全 · 73</title></rect>
+<rect class="heat2" x="937" y="434" width="24.00" height="26"><title>语音与音频 × 评测、可解释与安全 · 72</title></rect>
 <rect class="heat1" x="963" y="434" width="24.00" height="26"><title>语音与音频 × 强化学习与机器人 · 13</title></rect>
-<rect class="heat2" x="989" y="434" width="24.00" height="26"><title>语音与音频 × 深度学习框架与训练 · 62</title></rect>
-<rect class="heat2" x="1015" y="434" width="24.00" height="26"><title>语音与音频 × MLOps 与 AI 基础设施 · 38</title></rect>
+<rect class="heat2" x="989" y="434" width="24.00" height="26"><title>语音与音频 × 深度学习框架与训练 · 59</title></rect>
+<rect class="heat2" x="1015" y="434" width="24.00" height="26"><title>语音与音频 × MLOps 与 AI 基础设施 · 39</title></rect>
 <rect class="heat1" x="1041" y="434" width="24.00" height="26"><title>语音与音频 × 图学习与科学智能 · 16</title></rect>
 <text class="muted" x="32" y="480" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">10</text>
 <text class="ink" x="66" y="481" font-size="16.5" text-anchor="start">经典机器学习与数据科学</text>
-<rect class="bar" x="299" y="469" width="29.29" height="12"><title>经典机器学习与数据科学</title></rect>
-<text class="ink" x="555" y="481" font-size="17" text-anchor="end" font-weight="600">4,828</text>
-<text class="muted" x="644" y="481" font-size="16" text-anchor="end">5.9%</text>
+<rect class="bar" x="299" y="469" width="28.91" height="12"><title>经典机器学习与数据科学</title></rect>
+<text class="ink" x="555" y="481" font-size="17" text-anchor="end" font-weight="600">4,765</text>
+<text class="muted" x="644" y="481" font-size="16" text-anchor="end">5.8%</text>
 <text class="muted" x="923" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">10</text>
-<rect class="heat4" x="677" y="462" width="24.00" height="26"><title>经典机器学习与数据科学 × 智能体与大模型应用 · 380</title></rect>
-<rect class="heat4" x="703" y="462" width="24.00" height="26"><title>经典机器学习与数据科学 × 大语言模型与基础模型 · 317</title></rect>
-<rect class="heat4" x="729" y="462" width="24.00" height="26"><title>经典机器学习与数据科学 × 综合、学习资源与论文复现 · 433</title></rect>
-<rect class="heat4" x="755" y="462" width="24.00" height="26"><title>经典机器学习与数据科学 × 计算机视觉 · 330</title></rect>
-<rect class="heat3" x="781" y="462" width="24.00" height="26"><title>经典机器学习与数据科学 × 生成式图像与视频 · 106</title></rect>
+<rect class="heat4" x="677" y="462" width="24.00" height="26"><title>经典机器学习与数据科学 × 智能体与大模型应用 · 381</title></rect>
+<rect class="heat4" x="703" y="462" width="24.00" height="26"><title>经典机器学习与数据科学 × 大语言模型与基础模型 · 313</title></rect>
+<rect class="heat4" x="729" y="462" width="24.00" height="26"><title>经典机器学习与数据科学 × 综合、学习资源与论文复现 · 420</title></rect>
+<rect class="heat4" x="755" y="462" width="24.00" height="26"><title>经典机器学习与数据科学 × 计算机视觉 · 327</title></rect>
+<rect class="heat3" x="781" y="462" width="24.00" height="26"><title>经典机器学习与数据科学 × 生成式图像与视频 · 101</title></rect>
 <rect class="heat3" x="807" y="462" width="24.00" height="26"><title>经典机器学习与数据科学 × 数据集与数据工程 · 102</title></rect>
 <rect class="heat3" x="833" y="462" width="24.00" height="26"><title>经典机器学习与数据科学 × 推理、部署与加速 · 184</title></rect>
-<rect class="heat3" x="859" y="462" width="24.00" height="26"><title>经典机器学习与数据科学 × 自然语言处理 · 228</title></rect>
+<rect class="heat3" x="859" y="462" width="24.00" height="26"><title>经典机器学习与数据科学 × 自然语言处理 · 220</title></rect>
 <rect class="heat2" x="885" y="462" width="24.00" height="26"><title>经典机器学习与数据科学 × 语音与音频 · 47</title></rect>
 <path class="axis" d="M915 467L931 483" fill="none" stroke="currentColor" stroke-width="1.4"/>
 <rect class="heat4" x="937" y="462" width="24.00" height="26"><title>经典机器学习与数据科学 × 评测、可解释与安全 · 252</title></rect>
-<rect class="heat3" x="963" y="462" width="24.00" height="26"><title>经典机器学习与数据科学 × 强化学习与机器人 · 130</title></rect>
+<rect class="heat3" x="963" y="462" width="24.00" height="26"><title>经典机器学习与数据科学 × 强化学习与机器人 · 126</title></rect>
 <rect class="heat4" x="989" y="462" width="24.00" height="26"><title>经典机器学习与数据科学 × 深度学习框架与训练 · 329</title></rect>
-<rect class="heat3" x="1015" y="462" width="24.00" height="26"><title>经典机器学习与数据科学 × MLOps 与 AI 基础设施 · 199</title></rect>
-<rect class="heat3" x="1041" y="462" width="24.00" height="26"><title>经典机器学习与数据科学 × 图学习与科学智能 · 249</title></rect>
+<rect class="heat3" x="1015" y="462" width="24.00" height="26"><title>经典机器学习与数据科学 × MLOps 与 AI 基础设施 · 197</title></rect>
+<rect class="heat3" x="1041" y="462" width="24.00" height="26"><title>经典机器学习与数据科学 × 图学习与科学智能 · 246</title></rect>
 <text class="muted" x="32" y="508" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">11</text>
 <text class="ink" x="66" y="509" font-size="16.5" text-anchor="start">评测、可解释与安全</text>
-<rect class="bar" x="299" y="497" width="28.18" height="12"><title>评测、可解释与安全</title></rect>
-<text class="ink" x="555" y="509" font-size="17" text-anchor="end" font-weight="600">4,645</text>
+<rect class="bar" x="299" y="497" width="28.11" height="12"><title>评测、可解释与安全</title></rect>
+<text class="ink" x="555" y="509" font-size="17" text-anchor="end" font-weight="600">4,634</text>
 <text class="muted" x="644" y="509" font-size="16" text-anchor="end">5.7%</text>
 <text class="muted" x="949" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">11</text>
-<rect class="heat5" x="677" y="490" width="24.00" height="26"><title>评测、可解释与安全 × 智能体与大模型应用 · 1,013</title></rect>
-<rect class="heat4" x="703" y="490" width="24.00" height="26"><title>评测、可解释与安全 × 大语言模型与基础模型 · 389</title></rect>
-<rect class="heat4" x="729" y="490" width="24.00" height="26"><title>评测、可解释与安全 × 综合、学习资源与论文复现 · 262</title></rect>
-<rect class="heat3" x="755" y="490" width="24.00" height="26"><title>评测、可解释与安全 × 计算机视觉 · 243</title></rect>
-<rect class="heat3" x="781" y="490" width="24.00" height="26"><title>评测、可解释与安全 × 生成式图像与视频 · 182</title></rect>
-<rect class="heat5" x="807" y="490" width="24.00" height="26"><title>评测、可解释与安全 × 数据集与数据工程 · 879</title></rect>
+<rect class="heat5" x="677" y="490" width="24.00" height="26"><title>评测、可解释与安全 × 智能体与大模型应用 · 1,028</title></rect>
+<rect class="heat4" x="703" y="490" width="24.00" height="26"><title>评测、可解释与安全 × 大语言模型与基础模型 · 376</title></rect>
+<rect class="heat4" x="729" y="490" width="24.00" height="26"><title>评测、可解释与安全 × 综合、学习资源与论文复现 · 256</title></rect>
+<rect class="heat3" x="755" y="490" width="24.00" height="26"><title>评测、可解释与安全 × 计算机视觉 · 241</title></rect>
+<rect class="heat3" x="781" y="490" width="24.00" height="26"><title>评测、可解释与安全 × 生成式图像与视频 · 175</title></rect>
+<rect class="heat5" x="807" y="490" width="24.00" height="26"><title>评测、可解释与安全 × 数据集与数据工程 · 904</title></rect>
 <rect class="heat4" x="833" y="490" width="24.00" height="26"><title>评测、可解释与安全 × 推理、部署与加速 · 282</title></rect>
-<rect class="heat4" x="859" y="490" width="24.00" height="26"><title>评测、可解释与安全 × 自然语言处理 · 280</title></rect>
-<rect class="heat2" x="885" y="490" width="24.00" height="26"><title>评测、可解释与安全 × 语音与音频 · 73</title></rect>
+<rect class="heat4" x="859" y="490" width="24.00" height="26"><title>评测、可解释与安全 × 自然语言处理 · 274</title></rect>
+<rect class="heat2" x="885" y="490" width="24.00" height="26"><title>评测、可解释与安全 × 语音与音频 · 72</title></rect>
 <rect class="heat4" x="911" y="490" width="24.00" height="26"><title>评测、可解释与安全 × 经典机器学习与数据科学 · 252</title></rect>
 <path class="axis" d="M941 495L957 511" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat3" x="963" y="490" width="24.00" height="26"><title>评测、可解释与安全 × 强化学习与机器人 · 144</title></rect>
-<rect class="heat3" x="989" y="490" width="24.00" height="26"><title>评测、可解释与安全 × 深度学习框架与训练 · 133</title></rect>
+<rect class="heat3" x="963" y="490" width="24.00" height="26"><title>评测、可解释与安全 × 强化学习与机器人 · 143</title></rect>
+<rect class="heat3" x="989" y="490" width="24.00" height="26"><title>评测、可解释与安全 × 深度学习框架与训练 · 132</title></rect>
 <rect class="heat3" x="1015" y="490" width="24.00" height="26"><title>评测、可解释与安全 × MLOps 与 AI 基础设施 · 221</title></rect>
-<rect class="heat3" x="1041" y="490" width="24.00" height="26"><title>评测、可解释与安全 × 图学习与科学智能 · 157</title></rect>
+<rect class="heat3" x="1041" y="490" width="24.00" height="26"><title>评测、可解释与安全 × 图学习与科学智能 · 160</title></rect>
 <text class="muted" x="32" y="536" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">12</text>
 <text class="ink" x="66" y="537" font-size="16.5" text-anchor="start">强化学习与机器人</text>
-<rect class="bar" x="299" y="525" width="22.39" height="12"><title>强化学习与机器人</title></rect>
-<text class="ink" x="555" y="537" font-size="17" text-anchor="end" font-weight="600">3,690</text>
-<text class="muted" x="644" y="537" font-size="16" text-anchor="end">4.5%</text>
+<rect class="bar" x="299" y="525" width="21.90" height="12"><title>强化学习与机器人</title></rect>
+<text class="ink" x="555" y="537" font-size="17" text-anchor="end" font-weight="600">3,610</text>
+<text class="muted" x="644" y="537" font-size="16" text-anchor="end">4.4%</text>
 <text class="muted" x="975" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">12</text>
-<rect class="heat4" x="677" y="518" width="24.00" height="26"><title>强化学习与机器人 × 智能体与大模型应用 · 364</title></rect>
-<rect class="heat4" x="703" y="518" width="24.00" height="26"><title>强化学习与机器人 × 大语言模型与基础模型 · 313</title></rect>
-<rect class="heat4" x="729" y="518" width="24.00" height="26"><title>强化学习与机器人 × 综合、学习资源与论文复现 · 366</title></rect>
-<rect class="heat4" x="755" y="518" width="24.00" height="26"><title>强化学习与机器人 × 计算机视觉 · 427</title></rect>
-<rect class="heat3" x="781" y="518" width="24.00" height="26"><title>强化学习与机器人 × 生成式图像与视频 · 168</title></rect>
-<rect class="heat4" x="807" y="518" width="24.00" height="26"><title>强化学习与机器人 × 数据集与数据工程 · 422</title></rect>
-<rect class="heat3" x="833" y="518" width="24.00" height="26"><title>强化学习与机器人 × 推理、部署与加速 · 130</title></rect>
-<rect class="heat2" x="859" y="518" width="24.00" height="26"><title>强化学习与机器人 × 自然语言处理 · 66</title></rect>
+<rect class="heat4" x="677" y="518" width="24.00" height="26"><title>强化学习与机器人 × 智能体与大模型应用 · 360</title></rect>
+<rect class="heat4" x="703" y="518" width="24.00" height="26"><title>强化学习与机器人 × 大语言模型与基础模型 · 292</title></rect>
+<rect class="heat4" x="729" y="518" width="24.00" height="26"><title>强化学习与机器人 × 综合、学习资源与论文复现 · 352</title></rect>
+<rect class="heat4" x="755" y="518" width="24.00" height="26"><title>强化学习与机器人 × 计算机视觉 · 422</title></rect>
+<rect class="heat3" x="781" y="518" width="24.00" height="26"><title>强化学习与机器人 × 生成式图像与视频 · 163</title></rect>
+<rect class="heat4" x="807" y="518" width="24.00" height="26"><title>强化学习与机器人 × 数据集与数据工程 · 432</title></rect>
+<rect class="heat3" x="833" y="518" width="24.00" height="26"><title>强化学习与机器人 × 推理、部署与加速 · 133</title></rect>
+<rect class="heat2" x="859" y="518" width="24.00" height="26"><title>强化学习与机器人 × 自然语言处理 · 64</title></rect>
 <rect class="heat1" x="885" y="518" width="24.00" height="26"><title>强化学习与机器人 × 语音与音频 · 13</title></rect>
-<rect class="heat3" x="911" y="518" width="24.00" height="26"><title>强化学习与机器人 × 经典机器学习与数据科学 · 130</title></rect>
-<rect class="heat3" x="937" y="518" width="24.00" height="26"><title>强化学习与机器人 × 评测、可解释与安全 · 144</title></rect>
+<rect class="heat3" x="911" y="518" width="24.00" height="26"><title>强化学习与机器人 × 经典机器学习与数据科学 · 126</title></rect>
+<rect class="heat3" x="937" y="518" width="24.00" height="26"><title>强化学习与机器人 × 评测、可解释与安全 · 143</title></rect>
 <path class="axis" d="M967 523L983 539" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat3" x="989" y="518" width="24.00" height="26"><title>强化学习与机器人 × 深度学习框架与训练 · 100</title></rect>
-<rect class="heat2" x="1015" y="518" width="24.00" height="26"><title>强化学习与机器人 × MLOps 与 AI 基础设施 · 46</title></rect>
-<rect class="heat2" x="1041" y="518" width="24.00" height="26"><title>强化学习与机器人 × 图学习与科学智能 · 93</title></rect>
+<rect class="heat2" x="989" y="518" width="24.00" height="26"><title>强化学习与机器人 × 深度学习框架与训练 · 97</title></rect>
+<rect class="heat2" x="1015" y="518" width="24.00" height="26"><title>强化学习与机器人 × MLOps 与 AI 基础设施 · 45</title></rect>
+<rect class="heat2" x="1041" y="518" width="24.00" height="26"><title>强化学习与机器人 × 图学习与科学智能 · 90</title></rect>
 <text class="muted" x="32" y="564" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">13</text>
 <text class="ink" x="66" y="565" font-size="16.5" text-anchor="start">深度学习框架与训练</text>
-<rect class="bar" x="299" y="553" width="20.76" height="12"><title>深度学习框架与训练</title></rect>
-<text class="ink" x="555" y="565" font-size="17" text-anchor="end" font-weight="600">3,422</text>
-<text class="muted" x="644" y="565" font-size="16" text-anchor="end">4.2%</text>
+<rect class="bar" x="299" y="553" width="20.15" height="12"><title>深度学习框架与训练</title></rect>
+<text class="ink" x="555" y="565" font-size="17" text-anchor="end" font-weight="600">3,322</text>
+<text class="muted" x="644" y="565" font-size="16" text-anchor="end">4.1%</text>
 <text class="muted" x="1001" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">13</text>
-<rect class="heat3" x="677" y="546" width="24.00" height="26"><title>深度学习框架与训练 × 智能体与大模型应用 · 128</title></rect>
-<rect class="heat3" x="703" y="546" width="24.00" height="26"><title>深度学习框架与训练 × 大语言模型与基础模型 · 220</title></rect>
-<rect class="heat4" x="729" y="546" width="24.00" height="26"><title>深度学习框架与训练 × 综合、学习资源与论文复现 · 393</title></rect>
-<rect class="heat4" x="755" y="546" width="24.00" height="26"><title>深度学习框架与训练 × 计算机视觉 · 427</title></rect>
-<rect class="heat3" x="781" y="546" width="24.00" height="26"><title>深度学习框架与训练 × 生成式图像与视频 · 162</title></rect>
+<rect class="heat3" x="677" y="546" width="24.00" height="26"><title>深度学习框架与训练 × 智能体与大模型应用 · 124</title></rect>
+<rect class="heat3" x="703" y="546" width="24.00" height="26"><title>深度学习框架与训练 × 大语言模型与基础模型 · 213</title></rect>
+<rect class="heat4" x="729" y="546" width="24.00" height="26"><title>深度学习框架与训练 × 综合、学习资源与论文复现 · 384</title></rect>
+<rect class="heat4" x="755" y="546" width="24.00" height="26"><title>深度学习框架与训练 × 计算机视觉 · 416</title></rect>
+<rect class="heat3" x="781" y="546" width="24.00" height="26"><title>深度学习框架与训练 × 生成式图像与视频 · 157</title></rect>
 <rect class="heat2" x="807" y="546" width="24.00" height="26"><title>深度学习框架与训练 × 数据集与数据工程 · 52</title></rect>
-<rect class="heat4" x="833" y="546" width="24.00" height="26"><title>深度学习框架与训练 × 推理、部署与加速 · 258</title></rect>
-<rect class="heat3" x="859" y="546" width="24.00" height="26"><title>深度学习框架与训练 × 自然语言处理 · 158</title></rect>
-<rect class="heat2" x="885" y="546" width="24.00" height="26"><title>深度学习框架与训练 × 语音与音频 · 62</title></rect>
+<rect class="heat4" x="833" y="546" width="24.00" height="26"><title>深度学习框架与训练 × 推理、部署与加速 · 252</title></rect>
+<rect class="heat3" x="859" y="546" width="24.00" height="26"><title>深度学习框架与训练 × 自然语言处理 · 156</title></rect>
+<rect class="heat2" x="885" y="546" width="24.00" height="26"><title>深度学习框架与训练 × 语音与音频 · 59</title></rect>
 <rect class="heat4" x="911" y="546" width="24.00" height="26"><title>深度学习框架与训练 × 经典机器学习与数据科学 · 329</title></rect>
-<rect class="heat3" x="937" y="546" width="24.00" height="26"><title>深度学习框架与训练 × 评测、可解释与安全 · 133</title></rect>
-<rect class="heat3" x="963" y="546" width="24.00" height="26"><title>深度学习框架与训练 × 强化学习与机器人 · 100</title></rect>
+<rect class="heat3" x="937" y="546" width="24.00" height="26"><title>深度学习框架与训练 × 评测、可解释与安全 · 132</title></rect>
+<rect class="heat2" x="963" y="546" width="24.00" height="26"><title>深度学习框架与训练 × 强化学习与机器人 · 97</title></rect>
 <path class="axis" d="M993 551L1009 567" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat3" x="1015" y="546" width="24.00" height="26"><title>深度学习框架与训练 × MLOps 与 AI 基础设施 · 141</title></rect>
-<rect class="heat3" x="1041" y="546" width="24.00" height="26"><title>深度学习框架与训练 × 图学习与科学智能 · 176</title></rect>
+<rect class="heat3" x="1015" y="546" width="24.00" height="26"><title>深度学习框架与训练 × MLOps 与 AI 基础设施 · 143</title></rect>
+<rect class="heat3" x="1041" y="546" width="24.00" height="26"><title>深度学习框架与训练 × 图学习与科学智能 · 175</title></rect>
 <text class="muted" x="32" y="592" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">14</text>
 <text class="ink" x="66" y="593" font-size="16.5" text-anchor="start">MLOps 与 AI 基础设施</text>
-<rect class="bar" x="299" y="581" width="19.78" height="12"><title>MLOps 与 AI 基础设施</title></rect>
-<text class="ink" x="555" y="593" font-size="17" text-anchor="end" font-weight="600">3,261</text>
+<rect class="bar" x="299" y="581" width="19.57" height="12"><title>MLOps 与 AI 基础设施</title></rect>
+<text class="ink" x="555" y="593" font-size="17" text-anchor="end" font-weight="600">3,225</text>
 <text class="muted" x="644" y="593" font-size="16" text-anchor="end">4.0%</text>
 <text class="muted" x="1027" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">14</text>
-<rect class="heat5" x="677" y="574" width="24.00" height="26"><title>MLOps 与 AI 基础设施 × 智能体与大模型应用 · 1,174</title></rect>
-<rect class="heat4" x="703" y="574" width="24.00" height="26"><title>MLOps 与 AI 基础设施 × 大语言模型与基础模型 · 325</title></rect>
-<rect class="heat3" x="729" y="574" width="24.00" height="26"><title>MLOps 与 AI 基础设施 × 综合、学习资源与论文复现 · 142</title></rect>
-<rect class="heat3" x="755" y="574" width="24.00" height="26"><title>MLOps 与 AI 基础设施 × 计算机视觉 · 177</title></rect>
+<rect class="heat5" x="677" y="574" width="24.00" height="26"><title>MLOps 与 AI 基础设施 × 智能体与大模型应用 · 1,171</title></rect>
+<rect class="heat4" x="703" y="574" width="24.00" height="26"><title>MLOps 与 AI 基础设施 × 大语言模型与基础模型 · 318</title></rect>
+<rect class="heat3" x="729" y="574" width="24.00" height="26"><title>MLOps 与 AI 基础设施 × 综合、学习资源与论文复现 · 138</title></rect>
+<rect class="heat3" x="755" y="574" width="24.00" height="26"><title>MLOps 与 AI 基础设施 × 计算机视觉 · 175</title></rect>
 <rect class="heat2" x="781" y="574" width="24.00" height="26"><title>MLOps 与 AI 基础设施 × 生成式图像与视频 · 56</title></rect>
-<rect class="heat2" x="807" y="574" width="24.00" height="26"><title>MLOps 与 AI 基础设施 × 数据集与数据工程 · 53</title></rect>
-<rect class="heat4" x="833" y="574" width="24.00" height="26"><title>MLOps 与 AI 基础设施 × 推理、部署与加速 · 284</title></rect>
-<rect class="heat3" x="859" y="574" width="24.00" height="26"><title>MLOps 与 AI 基础设施 × 自然语言处理 · 159</title></rect>
-<rect class="heat2" x="885" y="574" width="24.00" height="26"><title>MLOps 与 AI 基础设施 × 语音与音频 · 38</title></rect>
-<rect class="heat3" x="911" y="574" width="24.00" height="26"><title>MLOps 与 AI 基础设施 × 经典机器学习与数据科学 · 199</title></rect>
+<rect class="heat2" x="807" y="574" width="24.00" height="26"><title>MLOps 与 AI 基础设施 × 数据集与数据工程 · 55</title></rect>
+<rect class="heat4" x="833" y="574" width="24.00" height="26"><title>MLOps 与 AI 基础设施 × 推理、部署与加速 · 286</title></rect>
+<rect class="heat3" x="859" y="574" width="24.00" height="26"><title>MLOps 与 AI 基础设施 × 自然语言处理 · 158</title></rect>
+<rect class="heat2" x="885" y="574" width="24.00" height="26"><title>MLOps 与 AI 基础设施 × 语音与音频 · 39</title></rect>
+<rect class="heat3" x="911" y="574" width="24.00" height="26"><title>MLOps 与 AI 基础设施 × 经典机器学习与数据科学 · 197</title></rect>
 <rect class="heat3" x="937" y="574" width="24.00" height="26"><title>MLOps 与 AI 基础设施 × 评测、可解释与安全 · 221</title></rect>
-<rect class="heat2" x="963" y="574" width="24.00" height="26"><title>MLOps 与 AI 基础设施 × 强化学习与机器人 · 46</title></rect>
-<rect class="heat3" x="989" y="574" width="24.00" height="26"><title>MLOps 与 AI 基础设施 × 深度学习框架与训练 · 141</title></rect>
+<rect class="heat2" x="963" y="574" width="24.00" height="26"><title>MLOps 与 AI 基础设施 × 强化学习与机器人 · 45</title></rect>
+<rect class="heat3" x="989" y="574" width="24.00" height="26"><title>MLOps 与 AI 基础设施 × 深度学习框架与训练 · 143</title></rect>
 <path class="axis" d="M1019 579L1035 595" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat2" x="1041" y="574" width="24.00" height="26"><title>MLOps 与 AI 基础设施 × 图学习与科学智能 · 40</title></rect>
+<rect class="heat2" x="1041" y="574" width="24.00" height="26"><title>MLOps 与 AI 基础设施 × 图学习与科学智能 · 41</title></rect>
 <text class="muted" x="32" y="620" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">15</text>
 <text class="ink" x="66" y="621" font-size="16.5" text-anchor="start">图学习与科学智能</text>
-<rect class="bar" x="299" y="609" width="18.35" height="12"><title>图学习与科学智能</title></rect>
-<text class="ink" x="555" y="621" font-size="17" text-anchor="end" font-weight="600">3,024</text>
-<text class="muted" x="644" y="621" font-size="16" text-anchor="end">3.7%</text>
+<rect class="bar" x="299" y="609" width="17.94" height="12"><title>图学习与科学智能</title></rect>
+<text class="ink" x="555" y="621" font-size="17" text-anchor="end" font-weight="600">2,957</text>
+<text class="muted" x="644" y="621" font-size="16" text-anchor="end">3.6%</text>
 <text class="muted" x="1053" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">15</text>
-<rect class="heat3" x="677" y="602" width="24.00" height="26"><title>图学习与科学智能 × 智能体与大模型应用 · 225</title></rect>
-<rect class="heat3" x="703" y="602" width="24.00" height="26"><title>图学习与科学智能 × 大语言模型与基础模型 · 219</title></rect>
-<rect class="heat4" x="729" y="602" width="24.00" height="26"><title>图学习与科学智能 × 综合、学习资源与论文复现 · 279</title></rect>
-<rect class="heat4" x="755" y="602" width="24.00" height="26"><title>图学习与科学智能 × 计算机视觉 · 384</title></rect>
-<rect class="heat3" x="781" y="602" width="24.00" height="26"><title>图学习与科学智能 × 生成式图像与视频 · 116</title></rect>
-<rect class="heat4" x="807" y="602" width="24.00" height="26"><title>图学习与科学智能 × 数据集与数据工程 · 330</title></rect>
+<rect class="heat3" x="677" y="602" width="24.00" height="26"><title>图学习与科学智能 × 智能体与大模型应用 · 229</title></rect>
+<rect class="heat3" x="703" y="602" width="24.00" height="26"><title>图学习与科学智能 × 大语言模型与基础模型 · 208</title></rect>
+<rect class="heat4" x="729" y="602" width="24.00" height="26"><title>图学习与科学智能 × 综合、学习资源与论文复现 · 268</title></rect>
+<rect class="heat4" x="755" y="602" width="24.00" height="26"><title>图学习与科学智能 × 计算机视觉 · 372</title></rect>
+<rect class="heat3" x="781" y="602" width="24.00" height="26"><title>图学习与科学智能 × 生成式图像与视频 · 106</title></rect>
+<rect class="heat4" x="807" y="602" width="24.00" height="26"><title>图学习与科学智能 × 数据集与数据工程 · 335</title></rect>
 <rect class="heat2" x="833" y="602" width="24.00" height="26"><title>图学习与科学智能 × 推理、部署与加速 · 59</title></rect>
-<rect class="heat3" x="859" y="602" width="24.00" height="26"><title>图学习与科学智能 × 自然语言处理 · 131</title></rect>
+<rect class="heat3" x="859" y="602" width="24.00" height="26"><title>图学习与科学智能 × 自然语言处理 · 129</title></rect>
 <rect class="heat1" x="885" y="602" width="24.00" height="26"><title>图学习与科学智能 × 语音与音频 · 16</title></rect>
-<rect class="heat3" x="911" y="602" width="24.00" height="26"><title>图学习与科学智能 × 经典机器学习与数据科学 · 249</title></rect>
-<rect class="heat3" x="937" y="602" width="24.00" height="26"><title>图学习与科学智能 × 评测、可解释与安全 · 157</title></rect>
-<rect class="heat2" x="963" y="602" width="24.00" height="26"><title>图学习与科学智能 × 强化学习与机器人 · 93</title></rect>
-<rect class="heat3" x="989" y="602" width="24.00" height="26"><title>图学习与科学智能 × 深度学习框架与训练 · 176</title></rect>
-<rect class="heat2" x="1015" y="602" width="24.00" height="26"><title>图学习与科学智能 × MLOps 与 AI 基础设施 · 40</title></rect>
+<rect class="heat3" x="911" y="602" width="24.00" height="26"><title>图学习与科学智能 × 经典机器学习与数据科学 · 246</title></rect>
+<rect class="heat3" x="937" y="602" width="24.00" height="26"><title>图学习与科学智能 × 评测、可解释与安全 · 160</title></rect>
+<rect class="heat2" x="963" y="602" width="24.00" height="26"><title>图学习与科学智能 × 强化学习与机器人 · 90</title></rect>
+<rect class="heat3" x="989" y="602" width="24.00" height="26"><title>图学习与科学智能 × 深度学习框架与训练 · 175</title></rect>
+<rect class="heat2" x="1015" y="602" width="24.00" height="26"><title>图学习与科学智能 × MLOps 与 AI 基础设施 · 41</title></rect>
 <path class="axis" d="M1045 607L1061 623" fill="none" stroke="currentColor" stroke-width="1.4"/>
 <path class="rule" d="M32 648L1068 648" fill="none" stroke="currentColor" stroke-width="1"/>
 <text class="ink" x="32" y="679" font-size="16" text-anchor="start" font-weight="600">共同收录条数</text>
@@ -349,5 +349,5 @@
 <text class="muted" x="474" y="679" font-size="15" text-anchor="start">250–499</text>
 <rect class="heat5" x="560" y="665" width="16.00" height="16"></rect>
 <text class="muted" x="583" y="679" font-size="15" text-anchor="start">≥500</text>
-<text class="accent" x="676" y="679" font-size="16" text-anchor="start" font-weight="600">最大交集 · 01 × 02 · 1,778 条</text>
+<text class="accent" x="676" y="679" font-size="16" text-anchor="start" font-weight="600">最大交集 · 01 × 02 · 1,757 条</text>
 </svg>

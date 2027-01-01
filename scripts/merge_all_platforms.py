@@ -520,8 +520,8 @@ def cap_owner_floods(
 # Catalog size governor. The browser downloads repos.json in one request, and verify_catalog fails above
 # 32 MB raw / 12 MB gzip. Calibrated on the second full crawl (2026-12-18): 112,736 records came to
 # 36.7 MB raw / 12.7 MB gzip, so the long tail of the lowest-quality GitHub repos is trimmed until the
-# estimated catalog fits this budget, leaving room for weekly growth.
-CATALOG_RAW_BUDGET_BYTES = int(29.0 * 1024 * 1024)
+# estimated catalog fits this budget, leaving room for weekly growth while keeping the hard gates clear.
+CATALOG_RAW_BUDGET_BYTES = int(31.0 * 1024 * 1024)
 ROW_OVERHEAD_BYTES = 36  # numeric columns, separators and brackets of one columnar row (measured on 112,736 rows)
 PROTECTED_SOURCE_BITS = SOURCE_BIT["seed"] | SOURCE_BIT["joss"]
 # Quality decays with staleness, so without this guard the budget would cut landmark repos such as

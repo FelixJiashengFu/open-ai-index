@@ -44,10 +44,10 @@ OpenAIIndex 是一个确定性的开源人工智能软件、模型与数据集�
 c_i = \operatorname{popcount}(\sigma_i) \ge 1.
 ```
 
-当前目录共有 **81,502** 条已核验记录：GitHub 上 **49,555** 条，GitHub 之外 **31,947** 条。捕获-再捕获重数 $`c_i`$ 衡量各通道的互补程度：
+当前目录共有 **85,749** 条已核验记录：GitHub 上 **44,610** 条，GitHub 之外 **41,139** 条。捕获-再捕获重数 $`c_i`$ 衡量各通道的互补程度：
 
-- **62,471 条记录（`76.6%`）** 只被单一通道发现（$`c_i = 1`$），少了这个通道就会漏掉。例如 Hugging Face 上的模型权重、Ollama 的模型标签、CRAN 包，以及只在论文里被链接的仓库。
-- **19,031 条记录（`23.4%`）** 被两个或更多通道确认：$`c_i=2`$ 的 12,878 条，$`c_i=3`$ 的 4,394 条，$`c_i \ge 4`$ 的 1,759 条。
+- **66,893 条记录（`78.0%`）** 只被单一通道发现（$`c_i = 1`$），少了这个通道就会漏掉。例如 Hugging Face 上的模型权重、Ollama 的模型标签、CRAN 包，以及只在论文里被链接的仓库。
+- **18,856 条记录（`22.0%`）** 被两个或更多通道确认：$`c_i=2`$ 的 12,126 条，$`c_i=3`$ 的 4,608 条，$`c_i \ge 4`$ 的 2,122 条。
 
 外部爬虫找到的 GitHub 链接还会回流给 GitHub 爬虫。因此被 PyPI 页面、Hugging Face 模型卡或 Zenodo 记录链接的 GitHub 仓库，会在其规范卡片上保留这些来源位。
 
@@ -99,7 +99,7 @@ S_{\mathrm{rel}}(r) ={}& 35\,\mathbf{1}_{\mathrm{AI\ org}} + 15\,\mathbf{1}_{\ma
 
 3. 某个话题若有至少 75% 的使用来自农场仓库，就成为该活动的标记。同一时期带有两个标记的仓库并入该农场，拥有十个以上带标记仓库的账号也一并并入，反复执行直到不再增加。
 
-自然形成的相似仓库不会误伤：同一宿主应用的插件也共享话题、集中出现，但星数跨越几个数量级。人工种子、可信 AI 组织，以及比活动早 60 天以上创建的仓库都豁免，所以厂商早年的正牌 SDK 不会被自家营销拖下水。被移除的仓库名保存在 [`star_farms.json`](../data/state/star_farms.json)（目前 1,748 个）。这一判断针对的是整个群组，不能证明任何单个账号有问题；把仓库名加入同一文件的 `allow` 即可永久放行。
+自然形成的相似仓库不会误伤：同一宿主应用的插件也共享话题、集中出现，但星数跨越几个数量级。人工种子、可信 AI 组织，以及比活动早 60 天以上创建的仓库都豁免，所以厂商早年的正牌 SDK 不会被自家营销拖下水。被移除的仓库名保存在 [`star_farms.json`](../data/state/star_farms.json)（目前 1,763 个）。这一判断针对的是整个群组，不能证明任何单个账号有问题；把仓库名加入同一文件的 `allow` 即可永久放行。
 
 
 ---
@@ -114,15 +114,15 @@ m_i^{\mathrm{dom}} = \sum_{d \in D_i} 2^d \neq 0,
 \bigl(m_i^{\mathrm{dom}} \mathbin{\&} 2^{d_i^\star}\bigr) \neq 0.
 ```
 
-在全部 **81,502** 条记录与 **95 个子方向**上，领域归属总数为 $`\sum_{d} N_d = 110{,}296`$，即**平均每条记录 1.353 个领域**。记领域占比 $`p_d = N_d / \sum_{k} N_k`$，香农熵为：
+在全部 **85,749** 条记录与 **95 个子方向**上，领域归属总数为 $`\sum_{d} N_d = 113{,}882`$，即**平均每条记录 1.328 个领域**。记领域占比 $`p_d = N_d / \sum_{k} N_k`$，香农熵为：
 
 ```math
-H(D) = -\sum_{d} p_d \log_2 p_d = 3.637\text{ bits}
+H(D) = -\sum_{d} p_d \log_2 p_d = 3.643\text{ bits}
 \qquad
-\left(\frac{H(D)}{\log_2 15} = 93.1\%\text{ of maximum uniformity}\right).
+\left(\frac{H(D)}{\log_2 15} = 93.2\%\text{ of maximum uniformity}\right).
 ```
 
-归一化熵达到 $`93.1\%`$，说明覆盖在各领域间是均衡的：从大模型、推理与智能体，到深度学习框架、经典机器学习、视觉、生成式媒体、语音、自然语言处理、强化学习与机器人、MLOps、评测与安全、数据集、图学习与科学智能，再到学习资源与论文代码。
+归一化熵达到 $`93.2\%`$，说明覆盖在各领域间是均衡的：从大模型、推理与智能体，到深度学习框架、经典机器学习、视觉、生成式媒体、语音、自然语言处理、强化学习与机器人、MLOps、评测与安全、数据集、图学习与科学智能，再到学习资源与论文代码。
 
 ### 3.1 证据、提及与文件格式
 
@@ -183,19 +183,19 @@ GitHub 之外日期未知的记录，若是种子或官网则固定得 `10` 分�
 - **来源 $`P_{\mathrm{prov}} \in [0, 13]`$**：$`\min(13.0, S_{\mathrm{rel}} / 10.0)`$。
 - **归档惩罚**：`is_archived` 为真时扣 `18.0` 分。第 4 项核验检查这个精确值。
 
-全部 81,502 条记录的质量分落在 $`[7.0, 100.0]`$ 之间，中位数 **60.0**，均值 **60.60**。
+全部 85,749 条记录的质量分落在 $`[6.9, 100.0]`$ 之间，中位数 **59.0**，均值 **58.97**。
 
 ---
 
 ## 5. 星标长尾集中度（洛伦兹曲线、基尼系数）与小众宝藏
 
-把 GitHub 仓库按星标非降序排列，$`s_{(1)} \le s_{(2)} \le \dots \le s_{(N)}`$，$`N = 49{,}555`$。基尼系数为：
+把 GitHub 仓库按星标非降序排列，$`s_{(1)} \le s_{(2)} \le \dots \le s_{(N)}`$，$`N = 44{,}610`$。基尼系数为：
 
 ```math
-G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.8354.
+G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.8336.
 ```
 
-分布极度偏斜（$`G = 0.8354`$）：**前 1% 的仓库占有 37.8% 的星标**，而 **37.0% 的 GitHub 人工智能仓库不足 150 星**。所以 OpenAIIndex 设有**小众宝藏**检测（`flags & 4`）：
+分布极度偏斜（$`G = 0.8336`$）：**前 1% 的仓库占有 36.8% 的星标**，而 **36.0% 的 GitHub 人工智能仓库不足 150 星**。所以 OpenAIIndex 设有**小众宝藏**检测（`flags & 4`）：
 
 ```math
 \begin{aligned}
@@ -204,7 +204,7 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.83
 \end{aligned}
 ```
 
-精选信号指种子、JOSS 论文、可信人工智能组织成员身份，或来自 arXiv、Hugging Face Papers 的代码链接。10 星的下限把空的实验仓库挡在外面；只靠宽泛检索找到的仓库大多要 50 星才能入库，所以它们的小众窗口是 $`50 \le s < 150`$。对 GitHub 之外的记录，规则是点赞或星标 $`5 \le s < 150`$、下载量 $`d < 50{,}000`$、活跃窗口 $`\Delta t \le 365`$ 天（有发布、是种子或是 Zenodo 存档也算活跃），并且 $`S_{\mathrm{rel}} \ge 45`$ 或是种子。当前目录中有 **20,503 条记录（`25.2%`）**属于活跃的小众宝藏。
+精选信号指种子、JOSS 论文、可信人工智能组织成员身份，或来自 arXiv、Hugging Face Papers 的代码链接。10 星的下限把空的实验仓库挡在外面；只靠宽泛检索找到的仓库大多要 50 星才能入库，所以它们的小众窗口是 $`50 \le s < 150`$。对 GitHub 之外的记录，规则是点赞或星标 $`5 \le s < 150`$、下载量 $`d < 50{,}000`$、活跃窗口 $`\Delta t \le 365`$ 天（有发布、是种子或是 Zenodo 存档也算活跃），并且 $`S_{\mathrm{rel}} \ge 45`$ 或是种子。当前目录中有 **21,178 条记录（`24.7%`）**属于活跃的小众宝藏。
 
 ---
 
@@ -219,13 +219,13 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.83
    - 具体的项目主页
    - `(platform, id)` 对
 
-   [`normalizers.py`](../scripts/normalizers.py) 还规范化 SPDX 许可证（不区分大小写）、语言别名与 URL。因此全部 $`81{,}502`$ 条记录中**没有重复的 `full_name` 键**（第 15 项核验）。
+   [`normalizers.py`](../scripts/normalizers.py) 还规范化 SPDX 许可证（不区分大小写）、语言别名与 URL。因此全部 $`85{,}749`$ 条记录中**没有重复的 `full_name` 键**（第 15 项核验）。
 
 三道上限防止任何单一来源刷屏，也防止整个目录无限增长：
 
 - **账号刷屏上限。** 不是可信人工智能组织的账号，最多保留 `20` 个不足 `5` 星的仓库；种子不受限。这样一个账号就无法用几百个近乎空的实验仓库塞满索引。
 - **模型库上限。** Hugging Face 爬虫按 $`2\log_{10}(\ell+1) + \log_{10}(d+1)`$（点赞 $`\ell`$、下载量 $`d`$）给候选排序，最多保留 `14,000` 个模型、`5,000` 个数据集与 `2,000` 个 Spaces。点赞不足 `10` 且下载量不足 `5,000` 的模型、点赞不足 `5` 且下载量不足 `2,000` 的数据集、点赞不足 `30` 的 Spaces，以及重复量化镜像、测试夹具和 NSFW 标签，会先被剔除。
-- **目录体积预算。** 浏览器一次请求下载整个 `repos.json`，所以合并后的目录保持在约 `29 MB`（硬性校验在原始大小超过 `32 MB` 或 gzip 后超过 `12 MB` 时失败）。当全部行的估计大小 $`\sum_j b_j`$ 超出预算时，按质量分 $`Q`$ 从低到高（同分时星标少的先去）依次去掉 GitHub 仓库，直到符合预算。非 GitHub 记录已按平台设了上限，精选仓库（种子列表或 JOSS）和星标不少于 `1,000` 的仓库也从不被去掉；星标保护是为了留住 `openai/gpt-2` 这类时效分已经衰减的里程碑项目。在 2026-12-18 的完整抓取中，这一步把质量分最低的 GitHub 长尾去掉后，目录从 112,736 条降到 81,878 条。被去掉的仓库仍保留在星标历史里，所以之后重新越过门槛时不会被标成新发现。
+- **目录体积预算。** 浏览器一次请求下载整个 `repos.json`，所以合并后的目录保持在约 `31 MB`（硬性校验在原始大小超过 `32 MB` 或 gzip 后超过 `12 MB` 时失败）。当全部行的估计大小 $`\sum_j b_j`$ 超出预算时，按质量分 $`Q`$ 从低到高（同分时星标少的先去）依次去掉 GitHub 仓库，直到符合预算。非 GitHub 记录已按平台设了上限，精选仓库（种子列表或 JOSS）和星标不少于 `1,000` 的仓库也从不被去掉；星标保护是为了留住 `openai/gpt-2` 这类时效分已经衰减的里程碑项目。在 2026-12-18 的完整抓取中，这一步把质量分最低的 GitHub 长尾去掉后，目录从 112,736 条降到 81,878 条。被去掉的仓库仍保留在星标历史里，所以之后重新越过门槛时不会被标成新发现。
 
 **这些数字是谁的？** 软件包索引会把包所链接仓库的星数当作包的星数，而任何人都可以链接到 `huggingface/transformers`。[`package_metrics.py`](../scripts/package_metrics.py) 因此执行四条规则：
 
@@ -239,9 +239,9 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.83
 
 ## 7. 列式位掩码编码与前端检索（`loadCatalog.ts`、`searchEngine.ts`）
 
-浏览器无需后端即可瞬时筛选全部 81,502 条记录。`public/data/repos.json` 把每条记录压成一个 **21 元组**：语言（`langIdx`）、许可证（`licIdx`）与平台（`platformIdx`）用字典编码，`flags`、`domMask` 与 `srcMask` 是整数位掩码。在当前目录上实测：
+浏览器无需后端即可瞬时筛选全部 85,749 条记录。`public/data/repos.json` 把每条记录压成一个 **21 元组**：语言（`langIdx`）、许可证（`licIdx`）与平台（`platformIdx`）用字典编码，`flags`、`domMask` 与 `srcMask` 是整数位掩码。在当前目录上实测：
 
-- 列式 `repos.json` 为 **`28.99 MB`**，键值对象 JSON 为 **`46.0 MB`**，压缩比 **1.61×**（**小 37.7%**，gzip 传输约 `9.8 MB`）。
+- 列式 `repos.json` 为 **`31.00 MB`**，键值对象 JSON 为 **`48.9 MB`**，压缩比 **1.60×**（**小 37.3%**，gzip 传输约 `10.2 MB`）。
 - 前端加载（[`hydrateCatalog`](../src/data/loadCatalog.ts)）会：
   - 一次性把字符串转成小写
   - 把每条记录自身的文本（名称、描述、话题、精选中文）打包成约 1,024 条一块；含中日韩或其他宽字符的记录单独成块，其余块在 V8 中保持单字节
@@ -292,7 +292,7 @@ M_{\mathrm{Q4}} = 0.61 \times 1.15 \times P \;\text{GB},
 | 多标签位掩码 | $`m_i^{\mathrm{dom}} \neq 0`$，$`(m_i^{\mathrm{dom}} \mathbin{\&} 2^{d_i^\star}) \neq 0`$ | [`taxonomy.py`](../scripts/taxonomy.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) 第 9、17 项 |
 | 影响力饱和 | $`I_{\mathrm{GH}} = \min(45, 11.5\log_{10}(s+1))`$（$`s^\star = 8{,}184`$） | [`taxonomy.py`](../scripts/taxonomy.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) 第 1、3 项 |
 | 时效半衰期 | $`R(\Delta t) = 22 e^{-\Delta t/270}`$（$`t_{1/2} = 187\text{ d}`$） | [`taxonomy.py`](../scripts/taxonomy.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) 第 2、4 项 |
-| 星标洛伦兹曲线与基尼系数 | $`G = \frac{\sum (2i-N-1)s_{(i)}}{N\sum s_{(i)}} = 0.8354`$ | [`InsightsView.tsx`](../src/components/InsightsView.tsx) | [`verify_methodology.py`](../scripts/verify_methodology.py) 第 11、12 项 |
-| 分区守恒 | 平台 = 语言 = 许可证 = $`81{,}502`$ | [`merge_all_platforms.py`](../scripts/merge_all_platforms.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) 第 5–7、15 项 |
-| 规范去重与上限 | `extract_github_slug` + DOI + 规范 URL/主页；账号刷屏上限 20；模型库上限；29 MB 目录预算 | [`normalizers.py`](../scripts/normalizers.py)、[`merge_all_platforms.py`](../scripts/merge_all_platforms.py) | [`test_merge_dedup.py`](../scripts/tests/test_merge_dedup.py)、第 13 项 |
-| 列式检索 | 21 列元组（`1.61×`），运算符 + 位掩码筛选（单次查询 < 60 ms） | [`loadCatalog.ts`](../src/data/loadCatalog.ts)、[`searchEngine.ts`](../src/data/searchEngine.ts) | [`verify_frontend.mjs`](../scripts/verify_frontend.mjs)、第 19 项 |
+| 星标洛伦兹曲线与基尼系数 | $`G = \frac{\sum (2i-N-1)s_{(i)}}{N\sum s_{(i)}} = 0.8336`$ | [`InsightsView.tsx`](../src/components/InsightsView.tsx) | [`verify_methodology.py`](../scripts/verify_methodology.py) 第 11、12 项 |
+| 分区守恒 | 平台 = 语言 = 许可证 = $`85{,}749`$ | [`merge_all_platforms.py`](../scripts/merge_all_platforms.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) 第 5–7、15 项 |
+| 规范去重与上限 | `extract_github_slug` + DOI + 规范 URL/主页；账号刷屏上限 20；模型库上限；31 MB 目录预算 | [`normalizers.py`](../scripts/normalizers.py)、[`merge_all_platforms.py`](../scripts/merge_all_platforms.py) | [`test_merge_dedup.py`](../scripts/tests/test_merge_dedup.py)、第 13 项 |
+| 列式检索 | 21 列元组（`1.60×`），运算符 + 位掩码筛选（单次查询 < 60 ms） | [`loadCatalog.ts`](../src/data/loadCatalog.ts)、[`searchEngine.ts`](../src/data/searchEngine.ts) | [`verify_frontend.mjs`](../scripts/verify_frontend.mjs)、第 19 项 |

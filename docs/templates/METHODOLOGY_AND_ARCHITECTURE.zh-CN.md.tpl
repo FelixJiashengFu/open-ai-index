@@ -223,7 +223,7 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = {{gi
 
 - **账号刷屏上限。** 不是可信人工智能组织的账号，最多保留 `20` 个不足 `5` 星的仓库；种子不受限。这样一个账号就无法用几百个近乎空的实验仓库塞满索引。
 - **模型库上限。** Hugging Face 爬虫按 $`2\log_{10}(\ell+1) + \log_{10}(d+1)`$（点赞 $`\ell`$、下载量 $`d`$）给候选排序，最多保留 `14,000` 个模型、`5,000` 个数据集与 `2,000` 个 Spaces。点赞不足 `10` 且下载量不足 `5,000` 的模型、点赞不足 `5` 且下载量不足 `2,000` 的数据集、点赞不足 `30` 的 Spaces，以及重复量化镜像、测试夹具和 NSFW 标签，会先被剔除。
-- **目录体积预算。** 浏览器一次请求下载整个 `repos.json`，所以合并后的目录保持在约 `29 MB`（硬性校验在原始大小超过 `32 MB` 或 gzip 后超过 `12 MB` 时失败）。当全部行的估计大小 $`\sum_j b_j`$ 超出预算时，按质量分 $`Q`$ 从低到高（同分时星标少的先去）依次去掉 GitHub 仓库，直到符合预算。非 GitHub 记录已按平台设了上限，精选仓库（种子列表或 JOSS）和星标不少于 `1,000` 的仓库也从不被去掉；星标保护是为了留住 `openai/gpt-2` 这类时效分已经衰减的里程碑项目。在 2026-12-18 的完整抓取中，这一步把质量分最低的 GitHub 长尾去掉后，目录从 112,736 条降到 81,878 条。被去掉的仓库仍保留在星标历史里，所以之后重新越过门槛时不会被标成新发现。
+- **目录体积预算。** 浏览器一次请求下载整个 `repos.json`，所以合并后的目录保持在约 `31 MB`（硬性校验在原始大小超过 `32 MB` 或 gzip 后超过 `12 MB` 时失败）。当全部行的估计大小 $`\sum_j b_j`$ 超出预算时，按质量分 $`Q`$ 从低到高（同分时星标少的先去）依次去掉 GitHub 仓库，直到符合预算。非 GitHub 记录已按平台设了上限，精选仓库（种子列表或 JOSS）和星标不少于 `1,000` 的仓库也从不被去掉；星标保护是为了留住 `openai/gpt-2` 这类时效分已经衰减的里程碑项目。在 2026-12-18 的完整抓取中，这一步把质量分最低的 GitHub 长尾去掉后，目录从 112,736 条降到 81,878 条。被去掉的仓库仍保留在星标历史里，所以之后重新越过门槛时不会被标成新发现。
 
 **这些数字是谁的？** 软件包索引会把包所链接仓库的星数当作包的星数，而任何人都可以链接到 `huggingface/transformers`。[`package_metrics.py`](../scripts/package_metrics.py) 因此执行四条规则：
 
@@ -292,5 +292,5 @@ M_{\mathrm{Q4}} = 0.61 \times 1.15 \times P \;\text{GB},
 | 时效半衰期 | $`R(\Delta t) = 22 e^{-\Delta t/270}`$（$`t_{1/2} = 187\text{ d}`$） | [`taxonomy.py`](../scripts/taxonomy.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) 第 2、4 项 |
 | 星标洛伦兹曲线与基尼系数 | $`G = \frac{\sum (2i-N-1)s_{(i)}}{N\sum s_{(i)}} = {{gini}}`$ | [`InsightsView.tsx`](../src/components/InsightsView.tsx) | [`verify_methodology.py`](../scripts/verify_methodology.py) 第 11、12 项 |
 | 分区守恒 | 平台 = 语言 = 许可证 = $`{{total_tex}}`$ | [`merge_all_platforms.py`](../scripts/merge_all_platforms.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) 第 5–7、15 项 |
-| 规范去重与上限 | `extract_github_slug` + DOI + 规范 URL/主页；账号刷屏上限 20；模型库上限；29 MB 目录预算 | [`normalizers.py`](../scripts/normalizers.py)、[`merge_all_platforms.py`](../scripts/merge_all_platforms.py) | [`test_merge_dedup.py`](../scripts/tests/test_merge_dedup.py)、第 13 项 |
+| 规范去重与上限 | `extract_github_slug` + DOI + 规范 URL/主页；账号刷屏上限 20；模型库上限；31 MB 目录预算 | [`normalizers.py`](../scripts/normalizers.py)、[`merge_all_platforms.py`](../scripts/merge_all_platforms.py) | [`test_merge_dedup.py`](../scripts/tests/test_merge_dedup.py)、第 13 项 |
 | 列式检索 | {{fields_n}} 列元组（`{{compression}}×`），运算符 + 位掩码筛选（单次查询 < 60 ms） | [`loadCatalog.ts`](../src/data/loadCatalog.ts)、[`searchEngine.ts`](../src/data/searchEngine.ts) | [`verify_frontend.mjs`](../scripts/verify_frontend.mjs)、第 19 项 |

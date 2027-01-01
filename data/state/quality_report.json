@@ -1,94 +1,405 @@
 {
-  "generated_at": "2026-12-28T13:48:50Z",
+  "generated_at": "2027-01-01T04:29:14Z",
   "mode": "weekly",
-  "reclassified": false,
-  "total_repos": 81502,
-  "github_count": 49555,
-  "non_github_count": 31947,
-  "github_before_reclassify": 61499,
-  "github_purged_count": 0,
-  "carried_over_non_github": 20275,
-  "carried_over_purged": 0,
-  "filtered_out_count": 12713,
+  "reclassified": true,
+  "total_repos": 85749,
+  "github_count": 44610,
+  "non_github_count": 41139,
+  "github_before_reclassify": 50065,
+  "github_purged_count": 450,
+  "carried_over_non_github": 7290,
+  "carried_over_purged": 9,
+  "filtered_out_count": 8983,
   "top_reject_reasons": {
-    "catalog_budget": 11843,
-    "insufficient_evidence": 544,
-    "non_github_no_ai_evidence": 199,
-    "star_farm": 101,
-    "empty_record": 8,
-    "spam:nsfw": 4,
-    "trap:type inference": 3,
-    "spam:ai humanizer": 2,
-    "spam:jailbreak prompts": 2,
+    "catalog_budget": 4923,
+    "non_github_no_ai_evidence": 2375,
+    "insufficient_evidence": 1233,
+    "no_ai_evidence": 156,
+    "star_farm": 82,
+    "awesome_non_ai": 73,
+    "trap:typescript transformer": 25,
+    "trap:type inference": 24,
+    "trap:json transformer": 13,
+    "empty_record": 7,
+    "spam:nsfw": 7,
+    "spam:ai humanizer": 6,
+    "spam:captcha solver": 5,
+    "trap:babel transformer": 5,
+    "trap:type checker": 5,
+    "spam:jailbreak prompts": 4,
+    "spam:reverse engineered api": 4,
+    "spam:jailbreak prompt": 3,
+    "trap:gpt partition": 3,
+    "spam:adult content": 2,
+    "spam:memecoin": 2,
     "spam:pump.fun": 2,
-    "spam:aimbot": 1,
-    "spam:like bot": 1,
-    "spam:memecoin": 1,
-    "spam:reverse engineered api": 1,
-    "spam:rug pull": 1
+    "trap:robotframework": 2,
+    "trap:user-agent": 2,
+    "trap:vector drawing": 2
   },
   "star_farms": [
     {
       "marker": "ai-api-gateway",
-      "repos": 80,
-      "owners": 66,
-      "stars_p25": 72.8,
-      "stars_p75": 82.2,
+      "repos": 39,
+      "owners": 28,
+      "stars_p25": 58.5,
+      "stars_p75": 79.5,
       "samples": [
         "apimart-API-Gateway/grok-image-api",
         "apimart-awesome-ai-api-proxy/nano-banana-pro-api",
-        "apimartafuez/unified-ai-api-catalog"
+        "apimartbv/gemini-3-pro-image-preview-official-api-cn"
+      ]
+    },
+    {
+      "marker": "converts merges splits and compresses pdf files ",
+      "repos": 1,
+      "owners": 1,
+      "stars_p25": 169.0,
+      "stars_p75": 169.0,
+      "samples": [
+        "querysouth/pdf24-creator-pro"
+      ]
+    },
+    {
+      "marker": "for developers extracting text from scanned docu",
+      "repos": 1,
+      "owners": 1,
+      "stars_p25": 175.0,
+      "stars_p75": 175.0,
+      "samples": [
+        "Kprice72/anyline-ocr-portable"
+      ]
+    },
+    {
+      "marker": "for mac users editing pdfs pdf expert mac pro is",
+      "repos": 1,
+      "owners": 1,
+      "stars_p25": 167.0,
+      "stars_p75": 167.0,
+      "samples": [
+        "CarlosSoft813/pdf-expert-mac-pro"
+      ]
+    },
+    {
+      "marker": "for offices digitizing paper documents readiris ",
+      "repos": 1,
+      "owners": 1,
+      "stars_p25": 188.0,
+      "stars_p75": 188.0,
+      "samples": [
+        "rafaelmedia56/readiris-pro-23"
+      ]
+    },
+    {
+      "marker": "for teams and individuals digitizing printed doc",
+      "repos": 1,
+      "owners": 1,
+      "stars_p25": 178.0,
+      "stars_p75": 178.0,
+      "samples": [
+        "nabilm277/freeocr-pro"
+      ]
+    },
+    {
+      "marker": "for users with oversized pdf documents pdf reduc",
+      "repos": 1,
+      "owners": 1,
+      "stars_p25": 176.0,
+      "stars_p75": 176.0,
+      "samples": [
+        "bayu-santos/pdf-reducer-pro-4"
+      ]
+    },
+    {
+      "marker": "foxit pdf editor pro is a pdf editing applicatio",
+      "repos": 1,
+      "owners": 1,
+      "stars_p25": 164.0,
+      "stars_p75": 164.0,
+      "samples": [
+        "Farai-williams/foxit-pdf-editor-pro-2026"
+      ]
+    },
+    {
+      "marker": "kofax power pdf standard is a pdf editor and con",
+      "repos": 1,
+      "owners": 1,
+      "stars_p25": 173.0,
+      "stars_p75": 173.0,
+      "samples": [
+        "snaidu696/kofax-power-pdf-standard-5"
+      ]
+    },
+    {
+      "marker": "nitro sign enterprise is an esignature platform ",
+      "repos": 1,
+      "owners": 1,
+      "stars_p25": 171.0,
+      "stars_p75": 171.0,
+      "samples": [
+        "abhishekmonteiro53/nitro-sign-enterprise"
+      ]
+    },
+    {
+      "marker": "pdfforge pdfcreator business is a pdf creation a",
+      "repos": 1,
+      "owners": 1,
+      "stars_p25": 166.0,
+      "stars_p75": 166.0,
+      "samples": [
+        "ortizemily/pdfforge-pdfcreator-business"
+      ]
+    },
+    {
+      "marker": "pdfsam enhanced pro is a desktop pdf editor and ",
+      "repos": 1,
+      "owners": 1,
+      "stars_p25": 176.0,
+      "stars_p75": 176.0,
+      "samples": [
+        "moreira-santiago/pdfsam-enhanced-pro"
+      ]
+    },
+    {
+      "marker": "puma pdf ocr pro is built for offices that digit",
+      "repos": 1,
+      "owners": 1,
+      "stars_p25": 171.0,
+      "stars_p75": 171.0,
+      "samples": [
+        "luprakash/puma-pdf-ocr-pro"
+      ]
+    },
+    {
+      "marker": "readiris corporate ocr and document conversion f",
+      "repos": 1,
+      "owners": 1,
+      "stars_p25": 165.0,
+      "stars_p75": 165.0,
+      "samples": [
+        "Sand-cool/readiris-corporate-23"
+      ]
+    },
+    {
+      "marker": "soda pdf pro is desktop software for opening and",
+      "repos": 1,
+      "owners": 1,
+      "stars_p25": 172.0,
+      "stars_p75": 172.0,
+      "samples": [
+        "datagitbyte/soda-pdf-pro-12"
+      ]
+    },
+    {
+      "marker": "topocr pro is windows ocr software that converts",
+      "repos": 1,
+      "owners": 1,
+      "stars_p25": 169.0,
+      "stars_p75": 169.0,
+      "samples": [
+        "jagdishye10/topocr-pro-4"
       ]
     }
   ],
   "package_metrics": {
-    "kept": 1931,
-    "zeroed": 160,
-    "folded": 6,
-    "placeholders": 0,
+    "kept": 5865,
+    "zeroed": 1854,
+    "folded": 155,
+    "placeholders": 1,
     "mirrors": 0,
-    "foreign_installs": 385,
-    "official_installs": 187
+    "foreign_installs": 685,
+    "official_installs": 186
   },
-  "top_dropped_github_samples": [],
+  "top_dropped_github_samples": [
+    {
+      "full_name": "Snailclimb/JavaGuide",
+      "stars": 160141,
+      "reason": "insufficient_evidence"
+    },
+    {
+      "full_name": "hacksider/Deep-Live-Cam",
+      "stars": 103678,
+      "reason": "no_ai_evidence"
+    },
+    {
+      "full_name": "fighting41love/funNLP",
+      "stars": 85345,
+      "reason": "awesome_non_ai"
+    },
+    {
+      "full_name": "netdata/netdata",
+      "stars": 82094,
+      "reason": "awesome_non_ai"
+    },
+    {
+      "full_name": "KeygraphHQ/shannon",
+      "stars": 56051,
+      "reason": "awesome_non_ai"
+    },
+    {
+      "full_name": "jeecgboot/JeecgBoot",
+      "stars": 48941,
+      "reason": "awesome_non_ai"
+    },
+    {
+      "full_name": "apache/airflow",
+      "stars": 48134,
+      "reason": "awesome_non_ai"
+    },
+    {
+      "full_name": "gogs/gogs",
+      "stars": 48104,
+      "reason": "awesome_non_ai"
+    },
+    {
+      "full_name": "gitroomhq/postiz-app",
+      "stars": 44939,
+      "reason": "insufficient_evidence"
+    },
+    {
+      "full_name": "Kong/kong",
+      "stars": 44596,
+      "reason": "awesome_non_ai"
+    },
+    {
+      "full_name": "medusajs/medusa",
+      "stars": 37980,
+      "reason": "insufficient_evidence"
+    },
+    {
+      "full_name": "conductor-oss/conductor",
+      "stars": 32624,
+      "reason": "insufficient_evidence"
+    },
+    {
+      "full_name": "AtsushiSakai/PythonRobotics",
+      "stars": 31286,
+      "reason": "awesome_non_ai"
+    },
+    {
+      "full_name": "kestra-io/kestra",
+      "stars": 30636,
+      "reason": "insufficient_evidence"
+    },
+    {
+      "full_name": "onlook-dev/onlook",
+      "stars": 28848,
+      "reason": "no_ai_evidence"
+    },
+    {
+      "full_name": "Budibase/budibase",
+      "stars": 28513,
+      "reason": "insufficient_evidence"
+    },
+    {
+      "full_name": "OtterMind/Chat2DB",
+      "stars": 28401,
+      "reason": "awesome_non_ai"
+    },
+    {
+      "full_name": "ahmedkhaleel2004/gitdiagram",
+      "stars": 20913,
+      "reason": "awesome_non_ai"
+    },
+    {
+      "full_name": "keploy/keploy",
+      "stars": 20511,
+      "reason": "awesome_non_ai"
+    },
+    {
+      "full_name": "nukeop/nuclear",
+      "stars": 19261,
+      "reason": "awesome_non_ai"
+    },
+    {
+      "full_name": "larksuite/cli",
+      "stars": 18554,
+      "reason": "insufficient_evidence"
+    },
+    {
+      "full_name": "Tracer-Cloud/opensre",
+      "stars": 18472,
+      "reason": "awesome_non_ai"
+    },
+    {
+      "full_name": "playcanvas/engine",
+      "stars": 17694,
+      "reason": "no_ai_evidence"
+    },
+    {
+      "full_name": "kubesphere/kubesphere",
+      "stars": 17109,
+      "reason": "awesome_non_ai"
+    },
+    {
+      "full_name": "budtmo/docker-android",
+      "stars": 16362,
+      "reason": "insufficient_evidence"
+    },
+    {
+      "full_name": "open-metadata/OpenMetadata",
+      "stars": 16222,
+      "reason": "insufficient_evidence"
+    },
+    {
+      "full_name": "doocs/md",
+      "stars": 13683,
+      "reason": "awesome_non_ai"
+    },
+    {
+      "full_name": "NangoHQ/nango",
+      "stars": 13583,
+      "reason": "awesome_non_ai"
+    },
+    {
+      "full_name": "anomalyco/hex",
+      "stars": 12752,
+      "reason": "insufficient_evidence"
+    },
+    {
+      "full_name": "BishopFox/sliver",
+      "stars": 12635,
+      "reason": "insufficient_evidence"
+    }
+  ],
   "hygiene": {
-    "unspecified_license_count": 19343,
-    "unspecified_license_pct": 23.73,
-    "other_language_count": 12974,
-    "other_language_pct": 15.92,
+    "unspecified_license_count": 19490,
+    "unspecified_license_pct": 22.73,
+    "other_language_count": 13436,
+    "other_language_pct": 15.67,
     "malformed_homepage_count": 0,
     "case_duplicate_licenses": 0,
     "case_duplicate_languages": 0,
-    "unique_full_names": 81502
+    "unique_full_names": 85749
   },
   "platforms": {
-    "github": 49555,
-    "huggingface": 14347,
-    "hf-datasets": 6454,
-    "hf-spaces": 2246,
-    "model-hubs": 1101,
-    "pypi": 2801,
-    "packages": 2938,
-    "gitlab": 1265,
-    "zenodo": 790,
+    "github": 44610,
+    "huggingface": 15326,
+    "hf-datasets": 6746,
+    "hf-spaces": 2260,
+    "model-hubs": 1139,
+    "pypi": 6759,
+    "packages": 6447,
+    "gitlab": 1636,
+    "zenodo": 821,
     "academic-web": 5
   },
   "domains": {
-    "llm-foundation": 14108,
-    "inference-serving": 7313,
-    "agents-apps": 22741,
-    "dl-frameworks": 3322,
-    "classical-ml": 4765,
-    "computer-vision": 8542,
-    "generative-media": 8091,
-    "speech-audio": 5006,
-    "nlp": 5348,
-    "rl-robotics": 3610,
-    "mlops-data": 3225,
-    "evaluation-safety": 4634,
-    "datasets-data": 7588,
-    "graph-science-ml": 2957,
-    "general-education": 9046
+    "llm-foundation": 15116,
+    "inference-serving": 7858,
+    "agents-apps": 22892,
+    "dl-frameworks": 3765,
+    "classical-ml": 4976,
+    "computer-vision": 8445,
+    "generative-media": 7894,
+    "speech-audio": 5529,
+    "nlp": 5939,
+    "rl-robotics": 3526,
+    "mlops-data": 3298,
+    "evaluation-safety": 4604,
+    "datasets-data": 7858,
+    "graph-science-ml": 2866,
+    "general-education": 9316
   },
   "thinnest_subcategories": [
     {
@@ -97,40 +408,40 @@
     },
     {
       "id": "scientific-ml",
-      "count": 252
+      "count": 246
     },
     {
       "id": "distributed-training",
-      "count": 260
-    },
-    {
-      "id": "experiment-tracking",
-      "count": 273
+      "count": 261
     },
     {
       "id": "data-collection-tools",
-      "count": 277
+      "count": 271
     },
     {
       "id": "adversarial-robustness",
-      "count": 302
+      "count": 279
+    },
+    {
+      "id": "experiment-tracking",
+      "count": 288
     },
     {
       "id": "weather-earth-ml",
-      "count": 310
+      "count": 292
+    },
+    {
+      "id": "autonomous-driving",
+      "count": 314
     },
     {
       "id": "data-labeling",
-      "count": 335
-    },
-    {
-      "id": "anomaly-detection",
-      "count": 339
+      "count": 349
     },
     {
       "id": "game-ai-multiagent",
-      "count": 367
+      "count": 360
     }
   ],
-  "repos_json_bytes": 30401927
+  "repos_json_bytes": 32508849
 }
